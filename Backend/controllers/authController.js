@@ -41,3 +41,51 @@ export const register = async (req, res) => {
   }
 };
 
+// ================== Verify OTP ==================
+export const verifyOtp = async (req, res) => {
+  try {
+    const { phone, otp } = req.body;
+
+    const user = await User.findOne({ phone });
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    if (user.verifyOtp !== otp || user.verifyOtpExpireAt < Date.now()) {
+      return res.status(400).json({ message: "Invalid or expired OTP" });
+    }
+
+    user.isAccountVerified = true;
+    user.verifyOtp = "";
+    user.verifyOtpExpireAt = 0;
+    await user.save();
+
+    res.json({ message: "Account verified successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+
+// ================== Resend OTP ==================
+export const resendOtp = async (req, res) => {
+  try {
+    const { phone } = req.body;
+
+    const user = await User.findOne({ phone });
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    const otp = generateOtp();
+    const otpExpire = Date.now() + 5 * 60 * 1000;
+
+    user.verifyOtp = otp;
+    user.verifyOtpExpireAt = otpExpire;
+    await user.save();
+
+    await sendSms(phone, `Your new OTP is ${otp}`);
+
+    res.json({ message: "OTP resent successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+
