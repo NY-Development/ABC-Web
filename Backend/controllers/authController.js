@@ -88,4 +88,51 @@ export const resendOtp = async (req, res) => {
   }
 };
 
+// ================== Request Password Reset ==================
+export const requestPasswordReset = async (req, res) => {
+  try {
+    const { phone } = req.body;
+
+    const user = await User.findOne({ phone });
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    const otp = generateOtp();
+    const otpExpire = Date.now() + 5 * 60 * 1000;
+
+    user.resetOtp = otp;
+    user.resetOtpExpireAt = otpExpire;
+    await user.save();
+
+    await sendSms(phone, `Your password reset OTP is ${otp}`);
+
+    res.json({ message: "Password reset OTP sent" });
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+// ================== Reset Password ==================
+export const resetPassword = async (req, res) => {
+  try {
+    const { phone, otp, newPassword } = req.body;
+
+    const user = await User.findOne({ phone });
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    if (user.resetOtp !== otp || user.resetOtpExpireAt < Date.now()) {
+      return res.status(400).json({ message: "Invalid or expired OTP" });
+    }
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    user.resetOtp = "";
+    user.resetOtpExpireAt = 0;
+    await user.save();
+
+    res.json({ message: "Password reset successful" });
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+
 
