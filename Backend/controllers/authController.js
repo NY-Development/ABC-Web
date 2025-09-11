@@ -1,7 +1,8 @@
 import User from "../models/Users.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { sendSms } from "../utils/sendSms.js";
+import { sendEmail } from "../utils/email.js";
+//import { sendSms } from "../utils/sendSms.js";
 import { generateOtp } from "../utils/otp.js";
 
 // ================== Register ==================
@@ -32,9 +33,10 @@ export const register = async (req, res) => {
     await newUser.save();
 
     // Send OTP SMS
-    await sendSms(phone, `Your verification OTP is ${otp}`);
+   // await sendSms(phone, `Your verification OTP is ${otp}`);
+    await sendEmail(email, "Verify Your Account", `Your OTP is: ${otp}`);
 
-    res.status(201).json({ message: "User registered. OTP sent to phone." });
+    res.status(201).json({ message: "User registered. Please check your email for OTP."  });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Server error" });
@@ -44,9 +46,9 @@ export const register = async (req, res) => {
 // ================== Verify OTP ==================
 export const verifyOtp = async (req, res) => {
   try {
-    const { phone, otp } = req.body;
+    const { email, otp } = req.body;
 
-    const user = await User.findOne({ phone });
+    const user = await User.findOne({ email});
     if (!user) return res.status(404).json({ message: "User not found" });
 
     if (user.verifyOtp !== otp || user.verifyOtpExpireAt < Date.now()) {
@@ -68,9 +70,9 @@ export const verifyOtp = async (req, res) => {
 // ================== Resend OTP ==================
 export const resendOtp = async (req, res) => {
   try {
-    const { phone } = req.body;
+    const {email } = req.body;
 
-    const user = await User.findOne({ phone });
+    const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
 
     const otp = generateOtp();
@@ -80,7 +82,8 @@ export const resendOtp = async (req, res) => {
     user.verifyOtpExpireAt = otpExpire;
     await user.save();
 
-    await sendSms(phone, `Your new OTP is ${otp}`);
+    //await sendSms(phone, `Your new OTP is ${otp}`);
+    await sendEmail(email, "Resend OTP", `Your new OTP is: ${otp}`);
 
     res.json({ message: "OTP resent successfully" });
   } catch (err) {
@@ -91,9 +94,9 @@ export const resendOtp = async (req, res) => {
 // ================== Request Password Reset ==================
 export const requestPasswordReset = async (req, res) => {
   try {
-    const { phone } = req.body;
+    const { email} = req.body;
 
-    const user = await User.findOne({ phone });
+    const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
 
     const otp = generateOtp();
@@ -103,7 +106,7 @@ export const requestPasswordReset = async (req, res) => {
     user.resetOtpExpireAt = otpExpire;
     await user.save();
 
-    await sendSms(phone, `Your password reset OTP is ${otp}`);
+    await sendEmail(email, "Password Reset OTP", `Your password reset OTP is ${otp}`);
 
     res.json({ message: "Password reset OTP sent" });
   } catch (err) {
@@ -114,9 +117,9 @@ export const requestPasswordReset = async (req, res) => {
 // ================== Reset Password ==================
 export const resetPassword = async (req, res) => {
   try {
-    const { phone, otp, newPassword } = req.body;
+    const { email, otp, newPassword } = req.body;
 
-    const user = await User.findOne({ phone });
+    const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
 
     if (user.resetOtp !== otp || user.resetOtpExpireAt < Date.now()) {
@@ -137,9 +140,9 @@ export const resetPassword = async (req, res) => {
 // ================== Login ==================
 export const login = async (req, res) => {
   try {
-    const { phone, password } = req.body;
+    const { email, password } = req.body;
 
-    const user = await User.findOne({ phone });
+    const user = await User.findOne({ email});
     if (!user) return res.status(404).json({ message: "User not found" });
 
     if (!user.isAccountVerified) {
