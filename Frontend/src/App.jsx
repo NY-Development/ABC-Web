@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react'
+import Login from './pages/Login'
 
 function App() {
 
   return (
     <>
-      APP
+      <Login />
     </>
   )
 }
