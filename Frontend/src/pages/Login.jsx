@@ -83,7 +83,7 @@ const Login = () => {
             </div>
             <button 
               type="submit" 
-              className="w-full py-4 rounded-xl bg-orange-500 text-white border-2 border-white text-lg font-bold transition-colors hover:bg-orange-600 disabled:opacity-50"
+              className="cp w-full py-4 rounded-xl bg-orange-500 text-white border-2 border-white text-lg font-bold transition-colors hover:bg-orange-600 disabled:opacity-50"
               disabled={loading}
             >
               {loading ? 'Logging in...' : 'Login'}

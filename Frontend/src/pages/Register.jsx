@@ -93,7 +93,7 @@ const Register = () => {
             </div>
             <button 
               type="submit" 
-              className="w-full py-4 rounded-xl bg-orange-500 text-white text-lg font-bold transition-colors hover:bg-orange-600"
+              className="cp w-full border-2 border-white py-4 rounded-xl bg-orange-500 text-white text-lg font-bold transition-colors hover:bg-orange-600"
             >
               Register
             </button>

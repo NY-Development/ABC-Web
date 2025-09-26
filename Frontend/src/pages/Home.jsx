@@ -7,6 +7,7 @@ import product3 from '../assets/product3.png';
 import product4 from '../assets/product4.png';
 import product5 from '../assets/product5.png';
 import CustomerFeedback from "../components/CustometFeedback";
+import { Link } from "react-router-dom";
 
 // Mock data for the products section
 const products = [
@@ -40,14 +41,14 @@ const Home = () => {
             Indulge in the Sweetest Delights of{" "}
             <span className="text-orange-500">Adama</span> Town!
           </h1>
-          <p className="text-gray-600 mt-4">
+          <p className="text-gray-600 my-4">
             Explore the finest bakeries and cakes in Adama. From freshly baked
             bread and pastries, to custom-made cakes for your special events,
             we’ve got everything to make your day sweet.
           </p>
-          <button className="cp mt-6 bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-md">
+          <Link to='/contact' className="cp mt-6 bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-md">
             About Us
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -79,14 +80,17 @@ const Home = () => {
           <h2 className="text-2xl font-bold">
             <span className="text-orange-500">Special</span> Orders
           </h2>
-          <p className="text-gray-600 mt-4">
+          <p className="text-gray-600 my-4">
             Order your dream cake for birthdays, weddings, and special events.
             Customize flavors, colors, and decorations — we’ll make it just
             right for your big day.
           </p>
-          <button className="cp mt-6 bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-md">
+          <Link 
+          to='/order'
+          className="cp mt-6 bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-md">
             Place An Order
-          </button>
+          </Link>
+
         </div>
         <div className="md:w-1/2 mt-6 md:mt-0">
           <img
