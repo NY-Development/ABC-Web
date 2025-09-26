@@ -1,1 +1,25 @@
 @import 'tailwindcss';
+/* --- Custom layers --- */
+
+/* Utility-style classes (small helpers) */
+@layer utilities {
+  .cp {
+    @apply cursor-pointer;
+  }
+
+  /* Hide scrollbar but keep scrolling (works in Chrome/Safari/Edge/Firefox) */
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+  }
+}
+
+/* Custom keyframes (used by .spinner-border) */
+@keyframes custom-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
