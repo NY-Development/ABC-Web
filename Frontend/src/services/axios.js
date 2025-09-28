@@ -2,7 +2,7 @@ import axios from 'axios';
 import { toast } from 'react-hot-toast';
 
 const API = axios.create({
-//  baseURL: 'https://deployedsite.vercel.app/api',
+//  baseURL: 'https://abc.vercel.app/api',
   baseURL: 'http://localhost:5000/api',
   withCredentials: true,
 });

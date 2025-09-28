@@ -1,29 +1,27 @@
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useContext } from 'react';
 import { loginUser, getUserProfile } from '../services/auth';
-import API from '../services/axios';
+import { use } from 'react';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null); // Error state
 
   // Load user from local storage on initial render
   useEffect(() => {
-    const storedToken = localStorage.getItem('token');
+    const storedToken = sessionStorage.getItem('token');
     if (storedToken) {
-      setToken(storedToken);
-      API.defaults.headers.common['Authorization'] = `Bearer ${storedToken}`;
-      fetchProfile();
+      fetchUserProfile(storedToken);
     } else {
       setLoading(false);
     }
-  }, []);
+  }, [user]);
 
-  const fetchProfile = async () => {
+  const fetchUserProfile = async (token) => {
     try {
-      const profile = await getUserProfile();
+      const profile = await getUserProfile(token);
       setUser(profile);
     } catch (error) {
       console.error('Failed to fetch user profile:', error);
@@ -33,33 +31,31 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Login function
   const login = async (email, password) => {
+    setLoading(true);
+    setError(null); // Reset error state
     try {
       const data = await loginUser({ email, password });
-      localStorage.setItem('token', data.token);
-      setToken(data.token);
-      API.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
-      fetchProfile();
-      return { success: true };
+      console.log(data);
+      sessionStorage.setItem('token', data.token);
     } catch (error) {
       console.error('Login failed:', error);
+      setError(error.response?.data?.message || 'Login failed');
       return { success: false, message: error.response?.data?.message || 'Login failed' };
+    } finally {
+      setLoading(false);
     }
   };
 
-  // Logout function
   const logout = () => {
-    localStorage.removeItem('token');
-    setToken(null);
+    sessionStorage.removeItem('token');
     setUser(null);
-    delete API.defaults.headers.common['Authorization'];
   };
 
   const authContextValue = {
     user,
-    token,
     loading,
+    error,
     login,
     logout,
   };
@@ -71,4 +67,5 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+export const useAuth = () => useContext(AuthContext);
 export default AuthContext;

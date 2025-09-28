@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
 import { FaFacebookF, FaGoogle, FaInstagram } from 'react-icons/fa';
+import { registerUser } from '../services/auth';
 import registerImage from '../assets/Register.jpg';
+import { toast } from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
 
 const Register = () => {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -15,10 +20,21 @@ const Register = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Add registration logic here
-    console.log('Registration Data:', formData);
+    setLoading(true);
+    try {
+      const response = await registerUser(formData);
+      toast.success("User Registered Successfully.");
+      navigate('/verifyOTP');
+      console.log('Registration Data:', response);
+    } catch (error) {
+      console.error('Registration failed:', error);
+      toast.error("Registration failed. Please try again."); // Added error feedback
+    }
+    finally{
+      setLoading(false)
+    }
   };
 
   return (
@@ -75,7 +91,7 @@ const Register = () => {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="Phone Number" 
+                placeholder="Phone Number(+251xxxxxxxxx)" 
                 className="w-full px-5 py-4 rounded-xl border border-transparent focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white text-orange-500 placeholder-gray-400"
               />
             </div>
@@ -95,7 +111,7 @@ const Register = () => {
               type="submit" 
               className="cp w-full border-2 border-white py-4 rounded-xl bg-orange-500 text-white text-lg font-bold transition-colors hover:bg-orange-600"
             >
-              Register
+              {loading ? 'Registering' : 'Register'}
             </button>
           </form>
           <div className="text-center my-6 text-gray-400 text-sm">

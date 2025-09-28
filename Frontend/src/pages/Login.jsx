@@ -1,7 +1,6 @@
-import React, { useState, useContext } from 'react';
-import { loginUser } from '../services/auth';
-import AuthContext from '../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import AuthContext, { useAuth } from '../context/AuthContext';
+import { useNavigate, Link } from 'react-router-dom'; // Import Link
 import { toast } from 'react-hot-toast';
 import { FaFacebookF, FaGoogle, FaInstagram } from 'react-icons/fa';
 import loginImage from '../assets/Login.jpg';
@@ -12,7 +11,7 @@ const Login = () => {
     password: '',
   });
   const [loading, setLoading] = useState(false);
-  const { login } = useContext(AuthContext);
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -23,16 +22,10 @@ const Login = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const { email, password } = formData;
-      const response = await loginUser({ email, password });
-
-      if (response.token) {
-        login(response.token);
-        toast.success("Login successful!");
-        navigate('/dashboard');
-      } else {
-        toast.error("Login failed. Please try again.");
-      }
+      await login(formData.email, formData.password);
+      toast.success("Login successful!");
+      navigate('/bakeries');
+      window.location.reload();
     } catch (error) {
       console.error('Login failed:', error);
       toast.error(error.response?.data?.message || 'Login failed. Please try again.');
@@ -98,7 +91,10 @@ const Login = () => {
             <a href="#" className="flex items-center justify-center w-12 h-12 rounded-xl bg-gray-700 text-white text-xl transition-colors hover:text-orange-500"><FaInstagram /></a>
           </div>
           <div className="text-center text-sm text-gray-400">
-            New to this platform? <a href="/register" className="text-orange-500 font-semibold hover:underline">Sign Up here</a>
+            New to this platform? <Link to="/register" className="text-orange-500 font-semibold hover:underline">Sign Up here</Link>
+          </div>
+          <div className="text-center text-sm text-gray-400 mt-4">
+            <Link to="/forgot" className="text-orange-500 font-semibold hover:underline">Forgot Password?</Link>
           </div>
         </div>
       </div>

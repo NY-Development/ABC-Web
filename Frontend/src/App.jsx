@@ -9,6 +9,11 @@ import Register from "./pages/Register";
 import Order from "./pages/Order";
 import Contact from "./pages/Contact";
 import { AuthProvider } from "./context/AuthContext";
+import Admin from "./pages/Admin";
+import VerifyOTP from "./pages/VerifyOTP";
+import Bakeries from "./pages/Bakeries";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 const App = () => {
   return (
@@ -24,6 +29,11 @@ const App = () => {
               <Route path="/register" element={<Register />} />
               <Route path="/order" element={<Order />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/admin" element={<Admin />} />
+              <Route path="/verifyOTP" element={<VerifyOTP />} />
+              <Route path="/bakeries" element={<Bakeries />} />
+              <Route path="/forgot" element={<ForgotPassword />} />
+              <Route path="/reset" element={<ResetPassword />} />
             </Routes>
           </main>
           <Footer />
