@@ -28,6 +28,7 @@ passport.use(
             password: "", // no password since Google login
             phone: "", // optional, can be updated later
             role: "owner", // default role for Google signups
+            googleId,
             isAccountVerified: true, // Google is trusted
           });
           await user.save();
