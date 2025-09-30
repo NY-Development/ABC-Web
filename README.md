@@ -84,6 +84,13 @@ The app will be available at:
 
 ---
 
+## Figma Design
+```
+https://www.figma.com/design/Y4Z45xzqdKZgNbDLYZS1ir/Adama-Bakery---Cake?node-id=0-1&p=f&t=yHQRiiLfBtXIoFzc-0
+```
+
+---
+
 ## 📜 License
 
 This project is licensed under the MIT License.
