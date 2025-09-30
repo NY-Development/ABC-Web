@@ -1,5 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
+import passport from "passport";
 import cors from "cors";
 import connectDB from "./configs/db.js";
 import authRoutes from "./routes/authRoutes.js";
@@ -10,6 +11,8 @@ connectDB();
 
 const app = express();
 app.use(express.json());
+
+app.use(passport.initialize());
 
 const allowedOrigins = [
   "http://localhost:5173",          // local dev
