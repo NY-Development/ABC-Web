@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 
+const options = { discriminatorKey: "kind", timestamps: true };
+
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
@@ -16,7 +18,8 @@ const userSchema = new mongoose.Schema(
       enum: ["customer", "owner", "admin"],
       default: "customer",
     },
-    googleId: { type: String, unique: true, sparse: true }, // NEW
+    googleId: { type: String, unique: true, sparse: true },
+    image: { type: String }, 
 
     verifyOtp: { type: String, default: "" },
     verifyOtpExpireAt: { type: Number, default: 0 },
@@ -24,7 +27,8 @@ const userSchema = new mongoose.Schema(
     resetOtp: { type: String, default: "" },
     resetOtpExpireAt: { type: Number, default: 0 },
   },
-  { timestamps: true }
+  options
 );
 
-export default mongoose.model("User", userSchema);
+const User = mongoose.model("User", userSchema);
+export default User;
