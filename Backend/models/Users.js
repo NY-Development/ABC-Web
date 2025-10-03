@@ -26,7 +26,21 @@ const userSchema = new mongoose.Schema(
     isAccountVerified: { type: Boolean, default: false },
     resetOtp: { type: String, default: "" },
     resetOtpExpireAt: { type: Number, default: 0 },
+    firstLoginDone: { type: Boolean, default: false },
+    subscription: {
+      plan: { type: String, enum: ["monthly", "yearly"], default: "monthly" },
+      isActive: { type: Boolean, default: false },
+      startDate: { type: Date },
+      endDate: { type: Date },
+      amountPaid: { type: Number }, // amount paid in ETB   
+      paidAt: { type: Date },       // payment timestamp
+      paymentScreenshot: {
+        type: String,   // will hold URL (ImageKit / Cloudinary / S3)
+        default: "",
+      },
+    },
   },
+
   options
 );
 
