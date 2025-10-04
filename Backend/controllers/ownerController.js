@@ -53,3 +53,48 @@ export const createOwner = async (req, res) => {
     return res.status(500).json({ message: err.message || "Server error" });
   }
 };
+
+// ================== Update Owner ==================
+export const updateOwner = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const owner = await Owner.findById(id);
+    if (!owner) return res.status(404).json({ message: "Owner not found" });
+
+    // Upload new files if provided
+    const companyImageFile = req.files?.companyImage?.[0];
+    const tradingLicenseFile = req.files?.tradingLicense?.[0];
+
+    if (companyImageFile) {
+      owner.companyImage = await uploadToImageKit(companyImageFile);
+    }
+    if (tradingLicenseFile) {
+      owner.tradingLicense = await uploadToImageKit(tradingLicenseFile);
+    }
+
+    //  Update User-inherited fields (name, email, phone)
+    if (req.body.name) owner.name = req.body.name;
+    if (req.body.email) owner.email = req.body.email;
+    if (req.body.phone) owner.phone = req.body.phone;
+
+    // Update Owner-specific fields
+    const updatableFields = ["companyName", "branches", "location", "address"];
+    updatableFields.forEach((field) => {
+      if (req.body[field] !== undefined) {
+        if (field === "branches") {
+          owner[field] = JSON.parse(req.body[field]);
+        } else {
+          owner[field] = req.body[field];
+        }
+      }
+    });
+
+    await owner.save();
+
+    return res.json({ message: "Owner updated successfully", owner });
+  } catch (err) {
+    console.error("updateOwner error:", err);
+    return res.status(500).json({ message: err.message || "Server error" });
+  }
+};
