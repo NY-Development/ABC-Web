@@ -4,6 +4,7 @@ import passport from "passport";
 import cors from "cors";
 import connectDB from "./configs/db.js";
 import authRoutes from "./routes/authRoutes.js";
+import ownerRoutes from "./routes/ownerRoutes.js";
 
 
 dotenv.config();
@@ -36,6 +37,7 @@ app.use(
 
 // Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/owners", ownerRoutes);
 
 
 

@@ -10,7 +10,7 @@ import {
   login,
   profile,
 } from "../controllers/authController.js";
-import { protect } from "../middelwares/auth.js";
+import { protect } from "../middlewares/auth.js";
 
 const router = express.Router();
 
