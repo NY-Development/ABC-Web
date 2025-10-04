@@ -1,5 +1,5 @@
 import express from "express";
-import { getAllUsers } from "../controllers/adminController.js";
+import { getAllOwners, getAllUsers, getOwnerById } from "../controllers/adminController.js";
 import { protect, adminOnly} from "../middlewares/auth.js";
 
 
@@ -10,5 +10,7 @@ router.use(protect, adminOnly);
 
 
 router.get("/",  getAllUsers);
+router.get("/owners",  getAllOwners);
+router.get("/owners/:id",  getOwnerById);
 
 export default router;
