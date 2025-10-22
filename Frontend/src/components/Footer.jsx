@@ -18,7 +18,7 @@ const Footer = () => {
           <nav className="flex space-x-6 text-sm">
             <a href="/about" className="hover:text-gray-900 transition-colors">About</a>
             <a href="/contact" className="hover:text-gray-900 transition-colors">Support</a>
-            <button className="hover:text-gray-900 transition-colors" onClick={() => setIsOpen(true)}>Privacy</button>
+            <button className="cp hover:text-gray-900 transition-colors" onClick={() => setIsOpen(true)}>Privacy</button>
           </nav>
         </div>
 

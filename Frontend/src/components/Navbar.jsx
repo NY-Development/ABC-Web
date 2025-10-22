@@ -71,7 +71,7 @@ const Navbar = () => {
                 <Mail size={18} />
                 <span>Contact</span>
               </Link>
-              <Link to="/orders" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+              <Link to="/notification" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
                 <ShoppingBag size={18} />
                 <span>Manage Orders</span>
               </Link>
@@ -91,7 +91,7 @@ const Navbar = () => {
                 <Mail size={18} />
                 <span>Contact</span>
               </Link>
-              <Link to="/login" className="flex items-center space-x-2 text-black hover:text-white font-medium px-3 py-1 rounded-full bg-white hover:bg-gray-900 transition-colors">
+              <Link to="/login" className="flex items-center space-x-2 text-black hover:text-white font-medium px-3 py-1 rounded-full bg-white hover:bg-orange-600 transition-colors">
                 <LogIn size={18} />
                 <span>Login</span>
               </Link>

@@ -123,11 +123,11 @@ const Contact = () => {
             <h3 className="text-xl font-semibold text-gray-800">Direct Contact</h3>
             <div className="flex items-center text-gray-600 space-x-3">
               <Phone size={20} className="text-orange-600" />
-              <span>+251 987 654 321 (Support Hotline)</span>
+              <span>+251 973 626 204 (Support Hotline)</span>
             </div>
             <div className="flex items-center text-gray-600 space-x-3">
               <Mail size={20} className="text-orange-600" />
-              <span>support@adamabc.et</span>
+              <span>support@nydev.org</span>
             </div>
             <div className="flex items-center text-gray-600 space-x-3">
               <MapPin size={20} className="text-orange-600" />

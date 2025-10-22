@@ -24,7 +24,7 @@ const About = () => {
     { 
       icon: Users, 
       title: "Role-Based Access", 
-      description: "Dedicated portals for Customers, Owners, and Admins for efficient management." 
+      description: "Dedicated portals for Customers, and Owners for efficient management."
     },
     { 
       icon: MapPin, 

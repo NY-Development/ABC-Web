@@ -17,6 +17,8 @@ import ResetPassword from "./pages/ResetPassword";
 import About from "./pages/About";
 import AdditionalInfo from "./pages/AdditionalInfo";
 import { OwnerProvider } from "./context/OwnerContext";
+import Owner from "./pages/Owner"
+import Orders from "./pages/Orders"
 
 const App = () => {
   return (
@@ -40,6 +42,9 @@ const App = () => {
               <Route path="/bakeries" element={<Bakeries />} />
               <Route path="/forgot" element={<ForgotPassword />} />
               <Route path="/reset" element={<ResetPassword />} />
+
+              <Route path="/owner" element={<Owner />} />
+              <Route path="/notification" element={<Orders />} />
             </Routes>
           </main>
           <Footer />
