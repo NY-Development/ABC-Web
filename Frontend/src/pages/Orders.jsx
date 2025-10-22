@@ -134,7 +134,7 @@ const Orders = () => {
           <div className="text-center py-12 bg-white rounded-xl shadow-lg border-t-4 border-gray-200">
             <Bell size={32} className="mx-auto text-gray-400" />
             <p className="mt-4 text-xl font-medium text-gray-600 capitalize">
-              No **{activeTab}** orders found.
+              No {activeTab} orders found.
             </p>
           </div>
         ) : (
