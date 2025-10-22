@@ -1,11 +1,12 @@
 import React, { useState } from "react"; 
 import { Link, useNavigate } from "react-router-dom";
-import { Menu, X } from "lucide-react"; 
+// Importing all necessary icons for the links and the menu toggle
+import { Menu, X, User, ShoppingBag, Mail, LogIn, UserPlus, LogOut, Info } from "lucide-react"; 
 import { useAuth } from "../context/AuthContext";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { user, logout } = useAuth();
+  const { user, logout } = useAuth(); // Keeping original AuthContext usage
   const navigate = useNavigate();
 
   // Function to toggle the menu state
@@ -21,76 +22,124 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="w-full bg-gray-100 shadow-sm">
+    // Background changed to bg-orange-500, text is white for high contrast
+    <nav className="w-full bg-orange-400 shadow-xl sticky top-0 z-50">
+      
       {/* Top Bar (Always Visible) */}
-      <div className="py-4 px-6 flex justify-between items-center">
+      <div className="py-4 px-6 max-w-7xl mx-auto flex justify-between items-center">
+        
         {/* Logo */}
         <Link 
           to={user && user?.role === 'customer' ? '/bakeries' : '/'}
-          className="text-lg font-bold text-gray-800"
-          onClick={() => setIsMenuOpen(false)} // Close menu on logo click
+          className="text-2xl font-bold text-white"
+          onClick={() => setIsMenuOpen(false)}
         >
-          <span className="text-orange-500">Adama</span> Bakery & Cake
+          <span className="text-gray-900">Adama</span> Bakery & Cake
         </Link>
 
         {/* Desktop Links - Hidden on mobile, visible from md */}
-        <div className="space-x-6 hidden md:flex">
+        <div className="space-x-8 hidden md:flex items-center">
+          
           {user && user?.role === 'customer' ? (
             <>
-              <Link to="/profile" className="text-gray-700 hover:text-orange-500">Profile</Link>
-              <Link to="/contact" className="text-gray-700 hover:text-orange-500">Contact</Link>
-              <Link to="/orders" className="text-gray-700 hover:text-orange-500">Special Orders</Link>
-              <button onClick={handleLogout} className="cp text-gray-700 hover:text-orange-500">Logout</button>
+              {/* Customer Links with Icons */}
+              <Link to="/profile" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <User size={18} />
+                <span>Profile</span>
+              </Link>
+              <Link to="/contact" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <Mail size={18} />
+                <span>Contact</span>
+              </Link>
+              <Link to="/orders" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <ShoppingBag size={18} />
+                <span>My Orders</span>
+              </Link>
+              <button onClick={handleLogout} className="cp flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <LogOut size={18} />
+                <span>Logout</span>
+              </button>
             </>
           ) : user?.role === 'owner' ? (
             <>
-              <Link to="/profile" className="text-gray-700 hover:text-orange-500">Profile</Link>
-              <Link to="/contact" className="text-gray-700 hover:text-orange-500">Contact</Link>
-              <Link to="/orders" className="text-gray-700 hover:text-orange-500">Special Orders</Link>
-              <button onClick={handleLogout} className="cp text-gray-700 hover:text-orange-500">Logout</button>
+              {/* Owner Links with Icons */}
+              <Link to="/profile" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <User size={18} />
+                <span>Profile</span>
+              </Link>
+              <Link to="/contact" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <Mail size={18} />
+                <span>Contact</span>
+              </Link>
+              <Link to="/orders" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <ShoppingBag size={18} />
+                <span>Manage Orders</span>
+              </Link>
+              <button onClick={handleLogout} className="cp flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <LogOut size={18} />
+                <span>Logout</span>
+              </button>
             </>
           ) : (
             <>
-              <Link to="/" className="text-gray-700 hover:text-orange-500">About Us</Link>
-              <Link to="/login" className="text-gray-700 hover:text-orange-500">Login</Link>
-              <Link to="/register" className="text-gray-700 hover:text-orange-500">Register</Link>
-              <Link to="/contact" className="text-gray-700 hover:text-orange-500">Contact</Link>
+              {/* Unauthenticated Links with Icons */}
+              <Link to="/about" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <Info size={18} />
+                <span>About Us</span>
+              </Link>
+              <Link to="/contact" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <Mail size={18} />
+                <span>Contact</span>
+              </Link>
+              <Link to="/login" className="flex items-center space-x-2 text-black hover:text-white font-medium px-3 py-1 rounded-full bg-white hover:bg-gray-900 transition-colors">
+                <LogIn size={18} />
+                <span>Login</span>
+              </Link>
+              <Link to="/register" className="flex items-center space-x-2 text-white font-medium px-3 py-1 rounded-full bg-gray-900 hover:bg-orange-600 transition-colors">
+                <UserPlus size={18} />
+                <span>Register</span>
+              </Link>
             </>
           )}
         </div>
 
         {/* Mobile Menu Button - Visible on mobile, hidden from md */}
         <button 
-          className="cp md:hidden text-gray-800 hover:text-orange-500 p-2 rounded-md"
+          className="cp md:hidden text-white hover:text-gray-900 p-2 rounded-md transition-colors"
           onClick={toggleMenu}
         >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
       </div>
 
       {/* Mobile Menu Dropdown */}
-      <div className={`md:hidden ${isMenuOpen ? 'block' : 'hidden'} bg-gray-100 border-t border-gray-200`}>
-        <div className="flex flex-col space-y-2 p-4">
+      {/* Background is white for mobile drop-down contrast */}
+      <div className={`md:hidden ${isMenuOpen ? 'block' : 'hidden'} bg-white border-t border-orange-600 shadow-lg`}>
+        <div className="flex flex-col space-y-1 p-4">
+          
           {user && user?.role === 'customer' ? (
             <>
-              <Link to="/profile" className="text-gray-700 hover:text-orange-500 p-2" onClick={toggleMenu}>Profile</Link>
-              <Link to="/contact" className="text-gray-700 hover:text-orange-500 p-2" onClick={toggleMenu}>Contact</Link>
-              <Link to="/orders" className="text-gray-700 hover:text-orange-500 p-2" onClick={toggleMenu}>Special Orders</Link>
-              <button onClick={handleLogout} className="cp text-gray-700 hover:text-orange-500 p-2">Logout</button>
+              {/* Customer Mobile Links */}
+              <Link to="/profile" className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors" onClick={toggleMenu}><User size={20} className="text-orange-500" /><span>Profile</span></Link>
+              <Link to="/contact" className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors" onClick={toggleMenu}><Mail size={20} className="text-orange-500" /><span>Contact</span></Link>
+              <Link to="/orders" className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors" onClick={toggleMenu}><ShoppingBag size={20} className="text-orange-500" /><span>My Orders</span></Link>
+              <button onClick={handleLogout} className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"><LogOut size={20} /><span>Logout</span></button>
             </>
           ) : user?.role === 'owner' ? (
             <>
-              <Link to="/profile" className="text-gray-700 hover:text-orange-500 p-2" onClick={toggleMenu}>Profile</Link>
-              <Link to="/contact" className="text-gray-700 hover:text-orange-500 p-2" onClick={toggleMenu}>Contact</Link>
-              <Link to="/track-orders" className="text-gray-700 hover:text-orange-500 p-2" onClick={toggleMenu}>Special Orders</Link>
-              <button onClick={handleLogout} className="cp text-gray-700 hover:text-orange-500 p-2">Logout</button>
+              {/* Owner Mobile Links */}
+              <Link to="/profile" className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors" onClick={toggleMenu}><User size={20} className="text-orange-500" /><span>Profile</span></Link>
+              <Link to="/contact" className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors" onClick={toggleMenu}><Mail size={20} className="text-orange-500" /><span>Contact</span></Link>
+              <Link to="/orders" className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors" onClick={toggleMenu}><ShoppingBag size={20} className="text-orange-500" /><span>Manage Orders</span></Link>
+              <button onClick={handleLogout} className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"><LogOut size={20} /><span>Logout</span></button>
             </>
-          ): (
+          ) : (
             <>
-              <Link to="/" className="text-gray-700 hover:text-orange-500 p-2" onClick={toggleMenu}>About Us</Link>
-              <Link to="/login" className="text-gray-700 hover:text-orange-500 p-2" onClick={toggleMenu}>Login</Link>
-              <Link to="/register" className="text-gray-700 hover:text-orange-500 p-2" onClick={toggleMenu}>Register</Link>
-              <Link to="/contact" className="text-gray-700 hover:text-orange-500 p-2" onClick={toggleMenu}>Contact</Link>
+              {/* Unauthenticated Mobile Links */}
+              <Link to="/about" className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors" onClick={toggleMenu}><Info size={20} className="text-orange-500" /><span>About Us</span></Link>
+              <Link to="/login" className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors" onClick={toggleMenu}><LogIn size={20} className="text-orange-500" /><span>Login</span></Link>
+              <Link to="/register" className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors" onClick={toggleMenu}><UserPlus size={20} className="text-orange-500" /><span>Register</span></Link>
+              <Link to="/contact" className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors" onClick={toggleMenu}><Mail size={20} className="text-orange-500" /><span>Contact</span></Link>
             </>
           )}
         </div>

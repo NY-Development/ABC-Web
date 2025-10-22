@@ -99,7 +99,7 @@ const Home = () => {
           </p>
           <Link 
             to='/order'
-            className="inline-block px-8 py-3 mt-4 text-white font-semibold rounded-full bg-blue-600 hover:bg-blue-700 transition duration-300 shadow-lg transform hover:scale-105"
+            className="inline-block px-8 py-3 mt-4 text-white font-semibold rounded-full bg-orange-600 hover:bg-blue-700 transition duration-300 shadow-lg transform hover:scale-105"
           >
             Place An Order
           </Link>

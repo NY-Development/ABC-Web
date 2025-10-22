@@ -1,50 +1,79 @@
 import React from "react";
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+// Removed import for 'react-icons/fa' to prevent compilation error
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-100 py-6 text-gray-700">
-      <div className="container mx-auto px-4 flex flex-col md:flex-row md:p-4 justify-between items-center">
+    // Updated background to bg-orange-500 and text to white for contrast
+    <footer className="bg-orange-400 py-8 text-white font-sans">
+      
+      {/* Footer Content Wrapper */}
+      <div className="container mx-auto px-4 flex flex-col md:flex-row md:p-4 justify-between items-center max-w-7xl">
+        
+        {/* Branding and Links Section (can be expanded) */}
+        <div className="flex flex-col items-center md:items-start mb-6 md:mb-0 space-y-4">
+          <h1 className="text-3xl font-extrabold text-white">ABC</h1>
+          <nav className="flex space-x-6 text-sm">
+            <a href="/about" className="hover:text-gray-900 transition-colors">About</a>
+            <a href="/contact" className="hover:text-gray-900 transition-colors">Support</a>
+            <a href="/policy" className="hover:text-gray-900 transition-colors">Privacy</a>
+          </nav>
+        </div>
+
         {/* Visit Us and Contact Info */}
-        <div className="flex flex-col items-center md:items-start mb-4 md:mb-0">
-          <h3 className="text-xl font-bold mb-2">Visit Us</h3>
+        <div className="flex flex-col items-center md:items-end mb-6 md:mb-0">
+          <h3 className="text-xl font-bold mb-3">Contact Us</h3>
+          
           <div className="flex items-center mb-1">
-            <span className="mr-2">📍</span>
+            <span className="mr-2 text-2xl">📍</span>
             <p>College Adama, Ethiopia</p>
           </div>
           <div className="flex items-center">
-            <span className="mr-2">📞</span>
-            <p>+251902142767</p>
+            <span className="mr-2 text-xl">📞</span>
+            <p>+251 902 142 767</p>
           </div>
         </div>
         
         {/* Social Media Links */}
-        <div className="flex items-center">
-          <p className="mr-4">Follow Us</p>
+        <div className="flex flex-col items-center md:items-end">
+          <p className="text-lg font-semibold mb-3">Follow Us</p>
           <div className="flex space-x-4">
+            
+            {/* Facebook (F) */}
             <a 
               href="#" 
               aria-label="Facebook"
-              className="text-gray-600 hover:text-orange-500 transition-colors duration-300"
+              // Styled with white background and orange text for pop, with a dark hover
+              className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-orange-500 text-lg font-bold transition-colors duration-300 hover:bg-gray-900 hover:text-white"
             >
-              <FaFacebookF size={24} />
+              F
             </a>
+            
+            {/* Instagram (I) */}
             <a 
               href="#" 
               aria-label="Instagram"
-              className="text-gray-600 hover:text-orange-500 transition-colors duration-300"
+              className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-orange-500 text-lg font-bold transition-colors duration-300 hover:bg-gray-900 hover:text-white"
             >
-              <FaInstagram size={24} />
+              I
             </a>
+            
+            {/* LinkedIn (L) */}
             <a 
               href="#" 
               aria-label="LinkedIn"
-              className="text-gray-600 hover:text-orange-500 transition-colors duration-300"
+              className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-orange-500 text-lg font-bold transition-colors duration-300 hover:bg-gray-900 hover:text-white"
             >
-              <FaLinkedinIn size={24} />
+              L
             </a>
           </div>
         </div>
+      </div>
+      
+      {/* Copyright Bar */}
+      <div className="mt-8 pt-4 border-t border-orange-600">
+        <p className="text-center text-sm text-gray-200">
+          &copy; {new Date().getFullYear()} Adama Bakery & Cake (ABC). All rights reserved.
+        </p>
       </div>
     </footer>
   );
