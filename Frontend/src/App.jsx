@@ -14,6 +14,7 @@ import VerifyOTP from "./pages/VerifyOTP";
 import Bakeries from "./pages/Bakeries";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import About from "./pages/About";
 
 const App = () => {
   return (
@@ -25,6 +26,7 @@ const App = () => {
           <main className="flex-grow">
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/order" element={<Order />} />
