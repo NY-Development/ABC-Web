@@ -15,18 +15,22 @@ import Bakeries from "./pages/Bakeries";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import About from "./pages/About";
+import AdditionalInfo from "./pages/AdditionalInfo";
+import { OwnerProvider } from "./context/OwnerContext";
 
 const App = () => {
   return (
     <>
       <Toaster position="top-right" reverseOrder={false} />
       <AuthProvider>
+        <OwnerProvider>
         <div className="min-h-screen bg-gray-50 flex flex-col">
           <Navbar />
           <main className="flex-grow">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
+              <Route path="/additionalInfo" element={<AdditionalInfo />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/order" element={<Order />} />
@@ -40,6 +44,7 @@ const App = () => {
           </main>
           <Footer />
         </div>
+        </OwnerProvider>
       </AuthProvider>
     </>
   );

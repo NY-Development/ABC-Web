@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { useNavigate, Link } from 'react-router-dom';
-import { User, Mail, Lock, Phone, ChevronDown, Facebook, Instagram, Aperture, Store } from 'lucide-react'; 
+import { User, Mail, Lock, Phone, ChevronDown, Facebook, Instagram, Aperture, Store, Eye, EyeOff} from 'lucide-react'; 
 import { FaGoogle } from "react-icons/fa";
 import { useAuth } from '../context/AuthContext'; 
 import RegisterImage from "../assets/Register.jpg";
@@ -10,6 +10,7 @@ const Register = () => {
   const navigate = useNavigate();
   const { register } = useAuth(); 
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -33,8 +34,8 @@ const Register = () => {
     }
 
     try {
-      await register(formData); 
-      toast.success("Registration successful! Check your email for verification.");
+      const res = await register(formData); 
+      toast.success(res?.message);
       navigate('/verify-otp'); 
     } catch (error) {
       toast.error(error.message || "Registration failed. Please try again.");
@@ -111,7 +112,7 @@ const Register = () => {
             <div className="relative">
               <IconWrapper><Lock size={20} /></IconWrapper>
               <input 
-                type="password" 
+                type={showPassword ? 'text' : 'password'} 
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
@@ -120,6 +121,9 @@ const Register = () => {
                 minLength={8}
                 className="w-full px-5 pl-10 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
               />
+              <div onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
+                {showPassword ? <EyeOff size={20} className='text-orange-500'/> : <Eye size={20} className='text-orange-500'/>} {/* Toggle icon based on state */}
+              </div>
             </div>
             
             <div className="relative">

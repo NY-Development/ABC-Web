@@ -3,10 +3,11 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import LoginImage from "../assets/Login.jpg";
-import { Facebook, Aperture, Instagram, Mail, Lock, LogIn } from 'lucide-react'; 
+import { Facebook, Aperture, Instagram, Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react'; 
 import { FaGoogle } from 'react-icons/fa';
 
 const Login = () => {
+  const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -36,9 +37,9 @@ const handleSubmit = async (e) => {
     // Decide destination based on role
     const destination =
       loggedInUser.role === 'owner'
-        ? '/owner/dashboard'
+        ? '/additionalInfo'
         : loggedInUser.role === 'admin'
-        ? '/admin/dashboard'
+        ? '/admin'
         : '/bakeries';
 
     // ✅ Success toast
@@ -105,14 +106,18 @@ const handleSubmit = async (e) => {
             <div className="relative">
               <IconWrapper><Lock size={20} /></IconWrapper>
               <input 
-                type="password" 
+                type={showPassword ? 'text' : 'password'} 
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder="Password" 
+                placeholder="Password (Min 8 characters)" 
                 required 
-                className="w-full px-5 pl-10 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+                minLength={8}
+                className="w-full px-5 pl-10 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
               />
+              <div onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
+                {showPassword ? <EyeOff size={20} className='text-orange-500'/> : <Eye size={20} className='text-orange-500'/>} {/* Toggle icon based on state */}
+              </div>
             </div>
 
             <div className="flex justify-end text-sm">
