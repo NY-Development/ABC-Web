@@ -84,9 +84,11 @@ const AdditionalInfo = () => {
       if (image) formData.append("companyImage", image);
       if (file) formData.append("tradingLicense", file);
 
-      const result = owner
-        ? await submitAdditionalInfo(formData)
-        : await submitNewOwner(formData);
+      const result = await submitAdditionalInfo(formData);
+
+      // const result = owner
+      //   ? await submitAdditionalInfo(formData)
+      //   : await submitNewOwner(formData);
 
       if (result.success) {
         toast.success(result.message || "Information saved successfully!");

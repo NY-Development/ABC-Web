@@ -13,7 +13,7 @@ let hasShownUnauthorizedToast = false;
 // Attach token automatically
 API.interceptors.request.use(
   (config) => {
-    const token = sessionStorage.getItem('token');
+    const token = localStorage.getItem('token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }

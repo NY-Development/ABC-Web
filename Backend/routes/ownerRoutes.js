@@ -36,7 +36,7 @@ router.post(
   protect,
   upload.fields([
     { name: "companyImage", maxCount: 1 },
-    { name: "tradingLicense", maxCount: 1 },
+    { name: "tradingLicense", maxCount: 1 }
   ]),
   createOwner
 );
@@ -47,7 +47,7 @@ router.put(
   protect,
   upload.fields([
     { name: "companyImage", maxCount: 1 },
-    { name: "tradingLicense", maxCount: 1 },
+    { name: "tradingLicense", maxCount: 1 }
   ]),
   updateOwner
 );
@@ -58,7 +58,7 @@ router.post(
   protect,
   upload.fields([
     { name: "companyImage", maxCount: 1 },
-    { name: "tradingLicense", maxCount: 1 },
+    { name: "tradingLicense", maxCount: 1 }
   ]),
   updateOwnerAdditionalInfo
 );

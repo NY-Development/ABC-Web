@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShoppingCart } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 /**
  * Renders a card for a single bakery product (cake).
@@ -8,7 +9,7 @@ import { ShoppingCart } from 'lucide-react';
  * @param {string} props.description - A brief description of the product.
  * @param {string} props.imageUrl - URL for the product image placeholder.
  */
-const CakeCard = ({ title, description, imageUrl }) => {
+const CakeCard = ({ title, description, imageUrl, user }) => {
   return (
     <div className="bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-100 transform hover:scale-[1.02]">
       {/* Image Container */}
@@ -29,13 +30,15 @@ const CakeCard = ({ title, description, imageUrl }) => {
         
         <div className="flex justify-between items-center">
           <span className="text-2xl font-extrabold text-orange-600">ETB 350</span>
-          <button 
+          <Link
+            to={user ? '/order' : 'login'}
+            state={{from: "/home"}} 
             className="cp flex items-center bg-orange-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-orange-700 transition duration-300 shadow-md"
             aria-label={`Add ${title} to cart`}
           >
             <ShoppingCart size={18} className="mr-2" />
             Order
-          </button>
+          </Link>
         </div>
       </div>
     </div>

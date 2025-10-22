@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import LoginImage from "../assets/Login.jpg";
 import { Facebook, Aperture, Instagram, Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react'; 
@@ -8,6 +8,7 @@ import { FaGoogle } from 'react-icons/fa';
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const location = useLocation();
   const [formData, setFormData] = useState({
     email: '',
     password: '',

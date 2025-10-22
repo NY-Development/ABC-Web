@@ -10,7 +10,7 @@ export const AuthProvider = ({ children }) => {
 
   // // Load user from session storage once on mount
   // useEffect(() => {
-  //   const storedToken = sessionStorage.getItem('token');
+  //   const storedToken = localStorage.getItem('token');
   //   if (storedToken) {
   //     fetchUserProfile(storedToken);
   //   } else {
@@ -59,7 +59,7 @@ export const AuthProvider = ({ children }) => {
       const data = await loginUser({ email, password });
 
       if (data.token && data.user) {
-        sessionStorage.setItem('token', data.token);
+        localStorage.setItem('token', data.token);
         setUser(data.user);
       }
 
@@ -79,7 +79,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error('Logout failed:', error);
     } finally {
-      sessionStorage.removeItem('token');
+      localStorage.removeItem('token');
       setUser(null);
     }
   };

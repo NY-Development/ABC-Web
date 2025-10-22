@@ -1,6 +1,7 @@
 import React from 'react';
 import { Utensils, Zap, MapPin, DollarSign, Users, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import HomeImage from "../assets/home.png"
 
 const About = () => {
   // Utility for defining key features to map over
@@ -37,16 +38,13 @@ const About = () => {
     },
   ];
 
-  const getMockImage = (text) => 
-    `https://placehold.co/1200x500/f59e0b/ffffff?text=${encodeURIComponent(text)}`;
-
   return (
     <div className="font-sans min-h-screen bg-gray-50">
       
       {/* 1. Hero/Header Section */}
-      <section className="bg-orange-500 text-white py-20 px-4 sm:px-8 lg:px-16 text-center shadow-lg">
+      <section className="bg-gray-800 text-white py-20 px-4 sm:px-8 lg:px-16 text-center shadow-lg">
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-          The Story of <span className="text-gray-900">Adama Bakery & Cake</span>
+          The Story of <span className="text-orange-500">Adama Bakery & Cake</span>
         </h1>
         <p className="text-xl max-w-3xl mx-auto opacity-90">
           Digitizing the sweet life in Adama. We are the bridge connecting your craving to the local kitchen.
@@ -69,7 +67,7 @@ const About = () => {
 
           <div className="order-1 md:order-2 rounded-3xl overflow-hidden shadow-2xl">
             <img 
-              src={getMockImage("ABC\nOur Mission")} 
+              src={HomeImage} 
               alt="Mission Concept" 
               className="w-full h-auto object-cover" 
             />

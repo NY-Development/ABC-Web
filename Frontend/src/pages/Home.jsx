@@ -9,6 +9,7 @@ import p2 from "../assets/product2.png"
 import p3 from "../assets/product3.png"
 import p4 from "../assets/product4.png"
 import p5 from "../assets/product5.png"
+import { useAuth } from "../context/AuthContext";
 // NOTE: Replaced static image imports with a mock function for clean, runnable code.
 
 // Mock data for the products section
@@ -21,9 +22,7 @@ const products = [
 ];
 
 const Home = () => {
-  // Utility function for mock image placeholders
-  const getMockImage = (width, height, text) => 
-    `https://placehold.co/${width}x${height}/ff8800/ffffff?text=${encodeURIComponent(text)}`;
+  const {user} = useAuth();
 
   return (
     <div className="font-sans min-h-screen bg-gray-50">
@@ -41,6 +40,7 @@ const Home = () => {
           </p>
           <Link 
             to='/about' 
+            state={{from: "/home"}}
             className="inline-block px-8 py-3 mt-4 text-white font-semibold rounded-full bg-orange-600 hover:bg-orange-700 transition duration-300 shadow-md hover:shadow-lg transform hover:scale-105"
           >
             Discover ABC
@@ -71,6 +71,7 @@ const Home = () => {
                 description={product.description}
                 // Use product title for distinct placeholder images
                 imageUrl={product.img} 
+                user={user}
               />
             </div>
           ))}
@@ -78,7 +79,8 @@ const Home = () => {
 
         <div className="flex justify-center mt-12">
           <Link 
-            to="/login" 
+            to={user ? '/bakeries' : 'login'}
+            state={{from: "/home"}}
             className="inline-block px-8 py-3 text-orange-600 font-semibold border-2 border-orange-600 rounded-full hover:bg-orange-600 hover:text-white transition duration-300 transform hover:scale-105"
           >
             See All Bakeries
@@ -98,7 +100,8 @@ const Home = () => {
             right for your big day.
           </p>
           <Link 
-            to='/order'
+            to={user ? '/order' : 'login'}
+            state={{from: "/home"}}
             className="inline-block px-8 py-3 mt-4 text-white font-semibold rounded-full bg-orange-600 hover:bg-blue-700 transition duration-300 shadow-lg transform hover:scale-105"
           >
             Place An Order

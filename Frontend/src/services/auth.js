@@ -44,6 +44,6 @@ export const resetPassword = async (resetData) => {
 
 export const logoutUser = async () => {
   const res = await API.post('/auth/logout');
-  sessionStorage.removeItem('token');
+  localStorage.removeItem('token');
   return res.data;
 };
