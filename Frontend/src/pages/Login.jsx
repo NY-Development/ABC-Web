@@ -3,7 +3,6 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import LoginImage from "../assets/Login.jpg"
-// Replaced Fa icons with Lucide for consistency, adding relevant icons
 import { Facebook, Aperture, Instagram, Mail, Lock, LogIn } from 'lucide-react'; 
 import { FaGoogle } from 'react-icons/fa';
 
@@ -66,7 +65,7 @@ const Login = () => {
       <div 
         className="hidden md:flex flex-1 items-center justify-center p-8 bg-cover bg-center bg-gray-900"
       style={{ 
-        backgroundImage: `url(https://placehold.co/800x1200/f97316/ffffff?text=Adama+Bakery+%26+Cake)`, // Mocked image
+        backgroundImage: `url(${LoginImage})`, // Mocked image
         boxShadow: 'inset 0 0 0 2000px rgba(0, 0, 0, 0.4)' 
       }}
       >

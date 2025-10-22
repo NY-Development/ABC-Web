@@ -60,7 +60,7 @@ const About = () => {
           <div className="order-2 md:order-1">
             <h2 className="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-orange-500 pb-2">Our Mission</h2>
             <p className="text-gray-600 text-lg leading-relaxed">
-              Our core mission is to solve the issues of traditional cake ordering—eliminating slow phone calls and error-prone manual processes. **ABC** provides a centralized, easy-to-use platform where customers can customize and track their special orders seamlessly.
+              Our core mission is to solve the issues of traditional cake ordering—eliminating slow phone calls and error-prone manual processes. <span className='font-bold'>ABC</span> provides a centralized, easy-to-use platform where customers can customize and track their special orders seamlessly.
             </p>
             <p className="text-gray-600 text-lg leading-relaxed mt-4 italic">
               "To empower local bakery owners with digital tools while offering customers the best, most convenient ordering experience possible."

@@ -1,8 +1,11 @@
-import React from "react";
-// Removed import for 'react-icons/fa' to prevent compilation error
+import React, { useState } from "react";
+import { FaFacebook, FaGoogle, FaInstagram, FaLinkedin } from "react-icons/fa";
+import PrivacyModal from "./PrivacyModal";
 
 const Footer = () => {
+  const [isPolicyOpen, setIsOpen] = useState(false);
   return (
+    
     // Updated background to bg-orange-500 and text to white for contrast
     <footer className="bg-orange-400 py-8 text-white font-sans">
       
@@ -15,7 +18,7 @@ const Footer = () => {
           <nav className="flex space-x-6 text-sm">
             <a href="/about" className="hover:text-gray-900 transition-colors">About</a>
             <a href="/contact" className="hover:text-gray-900 transition-colors">Support</a>
-            <a href="/policy" className="hover:text-gray-900 transition-colors">Privacy</a>
+            <button className="hover:text-gray-900 transition-colors" onClick={() => setIsOpen(true)}>Privacy</button>
           </nav>
         </div>
 
@@ -45,7 +48,7 @@ const Footer = () => {
               // Styled with white background and orange text for pop, with a dark hover
               className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-orange-500 text-lg font-bold transition-colors duration-300 hover:bg-gray-900 hover:text-white"
             >
-              F
+              <FaFacebook />
             </a>
             
             {/* Instagram (I) */}
@@ -54,20 +57,25 @@ const Footer = () => {
               aria-label="Instagram"
               className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-orange-500 text-lg font-bold transition-colors duration-300 hover:bg-gray-900 hover:text-white"
             >
-              I
+              <FaInstagram />
             </a>
             
             {/* LinkedIn (L) */}
             <a 
               href="#" 
-              aria-label="LinkedIn"
+              aria-label="Google"
               className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-orange-500 text-lg font-bold transition-colors duration-300 hover:bg-gray-900 hover:text-white"
             >
-              L
+              <FaGoogle />
             </a>
           </div>
         </div>
       </div>
+
+      <PrivacyModal 
+        isOpen = {isPolicyOpen}
+        onClose = {() => setIsOpen(false)}
+      />
       
       {/* Copyright Bar */}
       <div className="mt-8 pt-4 border-t border-orange-600">
