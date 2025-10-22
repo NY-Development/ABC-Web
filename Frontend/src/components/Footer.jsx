@@ -32,7 +32,7 @@ const Footer = () => {
           </div>
           <div className="flex items-center">
             <span className="mr-2 text-xl">📞</span>
-            <p>+251 902 142 767</p>
+            <p>+251 973 626 204</p>
           </div>
         </div>
         

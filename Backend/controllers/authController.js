@@ -172,5 +172,22 @@ export const profile = async (req, res) => {
   }
 };
 
+export const logout = async (req, res) => {
+  try {
+    res.clearCookie('token'); // if token was stored in a cookie
+    return res.status(200).json({
+      success: true,
+      message: 'You have been logged out successfully.',
+    });
+  } catch (error) {
+    console.error('Logout error:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Logout failed. Please try again.',
+    });
+  }
+};
+
+
 
 

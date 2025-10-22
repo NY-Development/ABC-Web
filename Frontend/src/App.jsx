@@ -32,7 +32,7 @@ const App = () => {
               <Route path="/order" element={<Order />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/admin" element={<Admin />} />
-              <Route path="/verifyOTP" element={<VerifyOTP />} />
+              <Route path="/verify-otp" element={<VerifyOTP />} />
               <Route path="/bakeries" element={<Bakeries />} />
               <Route path="/forgot" element={<ForgotPassword />} />
               <Route path="/reset" element={<ResetPassword />} />

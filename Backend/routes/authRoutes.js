@@ -9,6 +9,7 @@ import {
   resetPassword,
   login,
   profile,
+  logout,
 } from "../controllers/authController.js";
 import { protect } from "../middlewares/auth.js";
 
@@ -21,7 +22,7 @@ router.post("/request-password-reset", requestPasswordReset);
 router.post("/reset-password", resetPassword);
 router.post("/login", login);
 router.get("/profile", protect, profile);
-
+router.post("/logout", logout)
 
 // Start Google OAuth login
 router.get(
