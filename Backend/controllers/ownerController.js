@@ -143,6 +143,7 @@
 // };
 
 import Owner from "../models/Owner.js";
+import User from "../models/Users.js";
 import imagekit from "../configs/imagekit.js";
 
 // Helper to upload file to ImageKit
@@ -154,6 +155,8 @@ const uploadToImageKit = async (file) => {
   });
   return uploadResponse.url;
 };
+
+
 
 // ================== Create Owner ==================
 export const createOwner = async (req, res) => {
@@ -227,11 +230,12 @@ export const updateOwner = async (req, res) => {
 // ================== Update Additional Info (after registration) ==================
 export const updateOwnerAdditionalInfo = async (req, res) => {
   try {
-    const ownerId = req.user.id; // protect middleware sets req.user
+    const ownerId = req.user._id; // protect middleware sets req.user  
     const { branches, location, address, companyName } = req.body;
 
-    const owner = await Owner.findById(ownerId);
-    if (!owner) return res.status(404).json({ message: "Owner not found" });
+    const owner = await User.findById(ownerId);
+      if (!owner || owner.role !== "owner")
+      return res.status(404).json({ message: "Owner not found" });
 
     // Upload files if provided
     if (req.files?.companyImage) {
