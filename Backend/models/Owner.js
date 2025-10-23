@@ -5,7 +5,7 @@ const ownerSchema = new mongoose.Schema(
   {
     companyName: { type: String },
     companyImage: { type: String }, // logo or company photo (ImageKit URL)
-    branches: [{ type: String }],   // list of branches
+    branches: {type:Number} , // list of branches
     location: { type: String },
     address: { type: String },
     tradingLicense: { type: String }, // file URL from ImageKit
