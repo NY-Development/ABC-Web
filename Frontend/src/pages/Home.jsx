@@ -51,7 +51,7 @@ const Home = () => {
           <img
             src={HomeImage}
             alt="Bakery Display"
-            className="w-200 h-100 object-cover transition duration-500 ease-in-out hover:opacity-90"
+            className="w-full h-100 object-cover transition duration-500 ease-in-out hover:opacity-90"
           />
         </div>
       </section>

@@ -92,7 +92,7 @@ const AdditionalInfo = () => {
 
       if (result.success) {
         toast.success(result.message || "Information saved successfully!");
-        navigate("/owner/dashboard");
+        navigate("/owner");
       } else {
         toast.error(result.message || "Failed to save info.");
       }

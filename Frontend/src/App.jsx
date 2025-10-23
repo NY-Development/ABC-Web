@@ -8,7 +8,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Order from "./pages/Order";
 import Contact from "./pages/Contact";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 import Admin from "./pages/Admin";
 import VerifyOTP from "./pages/VerifyOTP";
 import Bakeries from "./pages/Bakeries";
@@ -19,8 +19,12 @@ import AdditionalInfo from "./pages/AdditionalInfo";
 import { OwnerProvider } from "./context/OwnerContext";
 import Owner from "./pages/Owner"
 import Orders from "./pages/Orders"
+import OwnerProfile from "./pages/OwnerProfile";
 
 const App = () => {
+
+  // const {user} = useAuth();
+  
   return (
     <>
       <Toaster position="top-right" reverseOrder={false} />
@@ -35,16 +39,20 @@ const App = () => {
               <Route path="/additionalInfo" element={<AdditionalInfo />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
-              <Route path="/order" element={<Order />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/verify-otp" element={<VerifyOTP />} />
               <Route path="/bakeries" element={<Bakeries />} />
               <Route path="/forgot" element={<ForgotPassword />} />
               <Route path="/reset" element={<ResetPassword />} />
-
+              {/* LOGGED IN USER */}
               <Route path="/owner" element={<Owner />} />
+              <Route path="/order" element={<Order />} />
               <Route path="/notification" element={<Orders />} />
+              <Route path="/ownerProfile" element={<OwnerProfile />} />
+              {/* {user ? <Route path="/owner" element={<Owner />} /> : <Route path="/login" element={<Login />} />}
+              {user ? <Route path="/order" element={<Order />} /> : <Route path="/login" element={<Login />} />}
+              {user ? <Route path="/notification" element={<Orders />} /> : <Route path="/login" element={<Login />} />} */}
             </Routes>
           </main>
           <Footer />

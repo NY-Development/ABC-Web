@@ -1,6 +1,5 @@
 import React, { useState } from "react"; 
 import { Link, useNavigate } from "react-router-dom";
-// Importing all necessary icons for the links and the menu toggle
 import { Menu, X, User, ShoppingBag, Mail, LogIn, UserPlus, LogOut, Info } from "lucide-react"; 
 import { useAuth } from "../context/AuthContext";
 
@@ -43,7 +42,7 @@ const Navbar = () => {
           {user && user?.role === 'customer' ? (
             <>
               {/* Customer Links with Icons */}
-              <Link to="/profile" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+              <Link to="/customerProfile" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
                 <User size={18} />
                 <span>Profile</span>
               </Link>
@@ -63,7 +62,7 @@ const Navbar = () => {
           ) : user?.role === 'owner' ? (
             <>
               {/* Owner Links with Icons */}
-              <Link to="/profile" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+              <Link to="/ownerProfile" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
                 <User size={18} />
                 <span>Profile</span>
               </Link>
