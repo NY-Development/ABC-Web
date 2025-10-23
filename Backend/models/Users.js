@@ -26,7 +26,6 @@ const userSchema = new mongoose.Schema(
     isAccountVerified: { type: Boolean, default: false },
     resetOtp: { type: String, default: "" },
     resetOtpExpireAt: { type: Number, default: 0 },
-    firstLoginDone: { type: Boolean, default: false },
     subscription: {
       plan: { type: String, enum: ["monthly", "yearly"], default: "monthly" },
       isActive: { type: Boolean, default: false },
