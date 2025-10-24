@@ -156,12 +156,11 @@ const uploadToImageKit = async (file) => {
   return uploadResponse.url;
 };
 
-
-
 // ================== Create Owner ==================
 export const createOwner = async (req, res) => {
   try {
-    const { name, email, phone, companyName, branches, location, address } = req.body;
+    const { name, email, phone, companyName, branches, location, address } =
+      req.body;
 
     // Upload files
     const companyImageFile = req.files?.companyImage?.[0];
@@ -185,7 +184,9 @@ export const createOwner = async (req, res) => {
     });
 
     await owner.save();
-    return res.status(201).json({ success: true, message: "Owner created successfully", owner });
+    return res
+      .status(201)
+      .json({ success: true, message: "Owner created successfully", owner });
   } catch (err) {
     console.error("createOwner error:", err);
     return res.status(500).json({ message: err.message || "Server error" });
@@ -204,8 +205,10 @@ export const updateOwner = async (req, res) => {
     const companyImageFile = req.files?.companyImage?.[0];
     const tradingLicenseFile = req.files?.tradingLicense?.[0];
 
-    if (companyImageFile) owner.companyImage = await uploadToImageKit(companyImageFile);
-    if (tradingLicenseFile) owner.tradingLicense = await uploadToImageKit(tradingLicenseFile);
+    if (companyImageFile)
+      owner.companyImage = await uploadToImageKit(companyImageFile);
+    if (tradingLicenseFile)
+      owner.tradingLicense = await uploadToImageKit(tradingLicenseFile);
 
     // Update User-inherited fields
     if (req.body.name) owner.name = req.body.name;
@@ -215,12 +218,17 @@ export const updateOwner = async (req, res) => {
     // Update Owner-specific fields
     ["companyName", "branches", "location", "address"].forEach((field) => {
       if (req.body[field] !== undefined) {
-        owner[field] = field === "branches" ? JSON.parse(req.body[field]) : req.body[field];
+        owner[field] =
+          field === "branches" ? JSON.parse(req.body[field]) : req.body[field];
       }
     });
 
     await owner.save();
-    return res.json({ sucess: true, message: "Owner updated successfully", owner });
+    return res.json({
+      sucess: true,
+      message: "Owner updated successfully",
+      owner,
+    });
   } catch (err) {
     console.error("updateOwner error:", err);
     return res.status(500).json({ message: err.message || "Server error" });
@@ -230,11 +238,11 @@ export const updateOwner = async (req, res) => {
 // ================== Update Additional Info (after registration) ==================
 export const updateOwnerAdditionalInfo = async (req, res) => {
   try {
-    const ownerId = req.user._id; // protect middleware sets req.user  
+    const ownerId = req.user._id; // protect middleware sets req.user
     const { branches, location, address, companyName } = req.body;
 
     const owner = await User.findById(ownerId);
-      if (!owner || owner.role !== "owner")
+    if (!owner || owner.role !== "owner")
       return res.status(404).json({ message: "Owner not found" });
 
     // Upload files if provided
@@ -254,9 +262,31 @@ export const updateOwnerAdditionalInfo = async (req, res) => {
     owner.completed = true;
 
     await owner.save();
-    return res.status(200).json({ success: true, message: "Owner info updated", owner });
+    return res
+      .status(200)
+      .json({ success: true, message: "Owner info updated", owner });
   } catch (err) {
     console.error("updateOwnerAdditionalInfo error:", err);
     return res.status(500).json({ message: "Server error" });
+  }
+};
+
+// ================== Get All Bakeries (for Customers) ==================
+export const getAllBakeries = async (req, res) => {
+  try {
+    // Fetch only the fields you want customers to see
+    const bakeries = await Owner.find(
+      {},
+      "companyName companyImage location address"
+    );
+
+    return res.status(200).json({
+      success: true,
+      count: bakeries.length,
+      bakeries,
+    });
+  } catch (err) {
+    console.error("getAllBakeries error:", err);
+    return res.status(500).json({ message: err.message || "Server error" });
   }
 };

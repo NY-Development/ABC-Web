@@ -6,7 +6,6 @@ import connectDB from "./configs/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import ownerRoutes from "./routes/ownerRoutes.js";
 
-
 dotenv.config();
 connectDB();
 
@@ -16,9 +15,9 @@ app.use(express.json());
 app.use(passport.initialize());
 
 const allowedOrigins = [
-  "http://localhost:5173",          // local dev
-  "https://abc-beta.vercel.app",   // your deployed frontend
-  "https://abc.vercel.app"
+  "http://localhost:5173", // local dev
+  "https://abc-beta.vercel.app", // your deployed frontend
+  "https://abc.vercel.app",
 ];
 
 app.use(
@@ -34,12 +33,9 @@ app.use(
   })
 );
 
-
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/owners", ownerRoutes);
-
-
 
 app.get("/", (req, res) => {
   res.send("API is running...");
