@@ -64,8 +64,3 @@ router.post(
   ]),
   updateOwnerAdditionalInfo
 );
-
-// Public route for customers to view bakeries
-router.get("/", getAllBakeries);
-
-export default router;

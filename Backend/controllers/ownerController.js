@@ -270,23 +270,3 @@ export const updateOwnerAdditionalInfo = async (req, res) => {
     return res.status(500).json({ message: "Server error" });
   }
 };
-
-// ================== Get All Bakeries (for Customers) ==================
-export const getAllBakeries = async (req, res) => {
-  try {
-    // Fetch only the fields you want customers to see
-    const bakeries = await Owner.find(
-      {},
-      "companyName companyImage location address"
-    );
-
-    return res.status(200).json({
-      success: true,
-      count: bakeries.length,
-      bakeries,
-    });
-  } catch (err) {
-    console.error("getAllBakeries error:", err);
-    return res.status(500).json({ message: err.message || "Server error" });
-  }
-};
