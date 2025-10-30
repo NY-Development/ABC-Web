@@ -1,16 +1,16 @@
 import mongoose from "mongoose";
 
-const options = { discriminatorKey: "kind", timestamps: true };
+const options = { timestamps: true };
 
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
-    password: { type: String }, // optional for OAuth users
+    password: { type: String },
     phone: {
       type: String,
       unique: true,
-      sparse: true, // allows multiple docs with null phone
+      sparse: true,
       match: [/^\+?[1-9]\d{7,14}$/, "Please enter a valid phone number"],
     },
     role: {
@@ -19,8 +19,7 @@ const userSchema = new mongoose.Schema(
       default: "customer",
     },
     googleId: { type: String, unique: true, sparse: true },
-    image: { type: String }, 
-
+    image: { type: String },
     verifyOtp: { type: String, default: "" },
     verifyOtpExpireAt: { type: Number, default: 0 },
     isAccountVerified: { type: Boolean, default: false },
@@ -31,15 +30,11 @@ const userSchema = new mongoose.Schema(
       isActive: { type: Boolean, default: false },
       startDate: { type: Date },
       endDate: { type: Date },
-      amountPaid: { type: Number }, // amount paid in ETB   
-      paidAt: { type: Date },       // payment timestamp
-      paymentScreenshot: {
-        type: String,   // will hold URL (ImageKit / Cloudinary / S3)
-        default: "",
-      },
+      amountPaid: { type: Number },
+      paidAt: { type: Date },
+      paymentScreenshot: { type: String, default: "" },
     },
   },
-
   options
 );
 
