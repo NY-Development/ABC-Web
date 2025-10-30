@@ -1,17 +1,24 @@
-// models/productModel.js
 import mongoose from "mongoose";
 
-const productSchema = new mongoose.Schema({
-  ownerId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Owner",
-    required: true,
+const productSchema = new mongoose.Schema(
+  {
+    owner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User", // reference the User model
+      required: true,
+    },
+    name: { type: String, required: true },
+    image: { type: String, required: true }, // URL from ImageKit or Cloudinary
+    size: { type: String },
+    color: { type: String },
+    shape: { type: String },
+    availableQuantity: { type: Number, required: true, default: 0 },
+    price: { type: Number, required: true },
+    description: { type: String },
+    isActive: { type: Boolean, default: true },
   },
-  name: { type: String, required: true },
-  image: { type: String },
-  price: { type: Number, required: true },
-  description: { type: String },
-  category: { type: String, default: "Cake" },
-});
+  { timestamps: true }
+);
 
-export default mongoose.model("Product", productSchema);
+const Product = mongoose.model("Product", productSchema);
+export default Product;
