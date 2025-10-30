@@ -1,5 +1,7 @@
 import Owner from "../models/Owner.js";
 import imagekit from "../configs/imageKit.js";
+import Product from "../models/Product.js";
+import User from "../models/Users.js";
 
 // Helper to upload file to ImageKit
 const uploadToImageKit = async (file) => {
@@ -53,3 +55,36 @@ export const updateOwnerAdditionalInfo = async (req, res) => {
     return res.status(500).json({ message: "Server error" });
   }
 };
+
+// Add a new product 
+export const addProduct = async (req, res) => {
+  try {
+    const { ownerId, name, image, size, color, shape, availableQuantity, price, description } = req.body;
+
+    // Verify the owner exists and has "owner" role
+    const owner = await User.findById(ownerId);
+    if (!owner || owner.role !== "owner") {
+      return res.status(403).json({ message: "Only owners can add products." });
+    }
+
+    const newProduct = new Product({
+      owner: ownerId,
+      name,
+      image,
+      size,
+      color,
+      shape,
+      availableQuantity,
+      price,
+      description,
+    });
+
+    await newProduct.save();
+
+    res.status(201).json({ message: "Product added successfully.", product: newProduct });
+  } catch (error) {
+    console.error("Error adding product:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
