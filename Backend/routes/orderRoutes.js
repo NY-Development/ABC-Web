@@ -1,6 +1,6 @@
 // routes/order.js
 import express from "express";
-import { createOrder } from "../controllers/orderController.js";
+import { createOrder, getOrderStatus } from "../controllers/orderController.js";
 
 const router = express.Router();
 

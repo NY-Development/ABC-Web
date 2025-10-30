@@ -1,8 +1,8 @@
-import Payment from "../models/Payment.js";
+{/*import Payment from "../models/Payment.js";
 import Order from "../models/Order.js";
 import Product from "../models/Product.js";
 import Owner from "../models/Owner.js";
-import { uploadToImageKit } from "../utils/imageKitUpload.js";
+import { uploadToImageKit } from "../configs/imageKit.js";
 
 // ================== Get Payment Info ==================
 export const getPaymentInfo = async (req, res) => {
@@ -56,3 +56,4 @@ export const submitPayment = async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 };
+*/}

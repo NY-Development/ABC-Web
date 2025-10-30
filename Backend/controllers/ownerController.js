@@ -1,5 +1,5 @@
 import Owner from "../models/Owner.js";
-import imagekit from "../configs/imagekit.js";
+import imagekit from "../configs/imageKit.js";
 
 // Helper to upload file to ImageKit
 const uploadToImageKit = async (file) => {
