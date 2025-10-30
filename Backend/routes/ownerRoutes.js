@@ -3,7 +3,7 @@
 import express from "express";
 import upload from "../middlewares/upload.js";
 import { protect } from "../middlewares/auth.js";
-import {  updateOwnerAdditionalInfo } from "../controllers/ownerController.js";
+import {  addProduct, updateOwnerAdditionalInfo } from "../controllers/ownerController.js";
 
 const router = express.Router();
 
@@ -17,5 +17,6 @@ router.post(
   ]),
   updateOwnerAdditionalInfo
 );
+router.post("/add",protect, addProduct);
 
 export default router;
