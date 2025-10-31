@@ -164,3 +164,15 @@ export const getAllProducts = async (req, res) => {
   }
 };
 
+/** Get all products by owner */
+export const getOwnerProducts = async (req, res) => {
+  try {
+    const { ownerId } = req.params;
+    const products = await Product.find({ owner: ownerId });
+    res.status(200).json(products);
+  } catch (error) {
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+
