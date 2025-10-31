@@ -2,6 +2,7 @@ import Owner from "../models/Owner.js";
 import imagekit from "../configs/imageKit.js";
 import Product from "../models/Product.js";
 import User from "../models/Users.js";
+import Order from "../models/Order.js";
 
 // Helper to upload file to ImageKit
 const uploadToImageKit = async (file) => {
@@ -175,13 +176,45 @@ export const getOwnerProducts = async (req, res) => {
   }
 };
 
-/**  Delete product */
+/**  Delete product safely */
 export const deleteProduct = async (req, res) => {
   try {
     const { productId } = req.params;
+
+    // Check if product exists
+    const product = await Product.findById(productId);
+    if (!product) {
+      return res.status(404).json({ message: "Product not found." });
+    }
+
+    // Check for active orders (not delivered/cancelled)
+    const activeOrders = await Order.find({
+      product: productId,
+      status: { $in: ["pending", "in-progress"] },
+    });
+
+    if (activeOrders.length > 0) {
+      return res.status(400).json({
+        message:
+          "Cannot delete product. There are active or in-progress orders for this item.",
+      });
+    }
+
+    // Optional: Delete related delivered/cancelled orders if desired
+    await Order.deleteMany({
+      product: productId,
+      status: { $in: ["delivered", "cancelled"] },
+    });
+
+    // Delete the product
     await Product.findByIdAndDelete(productId);
-    res.status(200).json({ message: "Product deleted successfully." });
+
+    res.status(200).json({
+      message: "Product deleted successfully.",
+      productId,
+    });
   } catch (error) {
+    console.error("❌ Error deleting product:", error);
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
