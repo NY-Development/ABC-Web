@@ -1,28 +1,33 @@
-// models/orderModel.js
+
 import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema(
   {
-    productId: {
+    product: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Product",
       required: true,
     },
-    ownerId: {
+    customer: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Owner",
+      ref: "User",
       required: true,
     },
-    customerPhone: { type: String, required: true },
-    date: { type: String, required: true },
-    messageOnCake: { type: String },
+    owner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    quantity: { type: Number, required: true },
+    totalPrice: { type: Number, required: true },
     status: {
       type: String,
-      enum: ["pending", "accepted", "rejected"],
+      enum: ["pending", "in-progress", "delivered", "cancelled"],
       default: "pending",
     },
   },
   { timestamps: true }
 );
 
-export default mongoose.model("Order", orderSchema);
+const Order = mongoose.model("Order", orderSchema);
+export default Order;
