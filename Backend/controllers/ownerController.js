@@ -175,4 +175,15 @@ export const getOwnerProducts = async (req, res) => {
   }
 };
 
+/**  Delete product */
+export const deleteProduct = async (req, res) => {
+  try {
+    const { productId } = req.params;
+    await Product.findByIdAndDelete(productId);
+    res.status(200).json({ message: "Product deleted successfully." });
+  } catch (error) {
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
 
