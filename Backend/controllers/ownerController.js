@@ -124,3 +124,33 @@ export const updateProduct = async (req, res) => {
   }
 };
 
+
+/** Reduce stock when customer orders */
+export const reduceStockOnOrder = async (req, res) => {
+  try {
+    const { productId, quantity } = req.body;
+
+    const product = await Product.findById(productId);
+    if (!product) return res.status(404).json({ message: "Product not found." });
+    if (!product.isActive) return res.status(400).json({ message: "Product is unavailable." });
+
+    // Check available quantity
+    if (product.availableQuantity < quantity) {
+      return res.status(400).json({ message: "Insufficient stock." });
+    }
+
+    // Reduce quantity
+    product.availableQuantity -= quantity;
+    if (product.availableQuantity <= 0) {
+      product.availableQuantity = 0;
+      product.isActive = false; // hide when out of stock
+    }
+
+    await product.save();
+    res.status(200).json({ message: "Stock updated successfully.", product });
+  } catch (error) {
+    console.error("Error reducing stock:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
