@@ -3,7 +3,7 @@
 import express from "express";
 import upload from "../middlewares/upload.js";
 import { protect } from "../middlewares/auth.js";
-import {  addProduct, updateOwnerAdditionalInfo } from "../controllers/ownerController.js";
+import {  addProduct, reduceStockOnOrder, updateOwnerAdditionalInfo, updateProduct } from "../controllers/ownerController.js";
 
 const router = express.Router();
 
@@ -18,5 +18,8 @@ router.post(
   updateOwnerAdditionalInfo
 );
 router.post("/add",protect, addProduct);
+router.put("/update/:productId",protect, updateProduct);
+router.post("/reduce-stock", reduceStockOnOrder);// Reduce stock when order placed by customer
+
 
 export default router;
