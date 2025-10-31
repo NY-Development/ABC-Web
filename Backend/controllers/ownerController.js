@@ -77,6 +77,7 @@ export const addProduct = async (req, res) => {
       availableQuantity,
       price,
       description,
+      isActive: availableQuantity > 0,
     });
 
     await newProduct.save();
@@ -84,6 +85,41 @@ export const addProduct = async (req, res) => {
     res.status(201).json({ message: "Product added successfully.", product: newProduct });
   } catch (error) {
     console.error("Error adding product:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+// Update product (owner can edit image, quantity, etc.) 
+export const updateProduct = async (req, res) => {
+  try {
+    const { productId } = req.params;
+    const { ownerId, image, availableQuantity, name, size, color, shape, price, description } = req.body;
+
+    const product = await Product.findById(productId);
+    if (!product) return res.status(404).json({ message: "Product not found." });
+
+    // Verify owner
+    if (String(product.owner) !== ownerId) {
+      return res.status(403).json({ message: "You are not authorized to edit this product." });
+    }
+
+    // Update fields
+    if (image) product.image = image;
+    if (availableQuantity !== undefined) product.availableQuantity = availableQuantity;
+    if (name) product.name = name;
+    if (size) product.size = size;
+    if (color) product.color = color;
+    if (shape) product.shape = shape;
+    if (price) product.price = price;
+    if (description) product.description = description;
+
+    // Automatically hide product if stock = 0
+    product.isActive = product.availableQuantity > 0;
+
+    await product.save();
+    res.status(200).json({ message: "Product updated successfully.", product });
+  } catch (error) {
+    console.error("Error updating product:", error);
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
