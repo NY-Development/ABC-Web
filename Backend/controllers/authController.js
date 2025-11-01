@@ -20,6 +20,29 @@ export const register = async (req, res) => {
     const otp = generateOtp();
     const otpExpire = Date.now() + 5 * 60 * 1000; // 5 min expiry
 
+    // SPECIAL CASE: CONSTANT ADMIN 
+    if (email === "yamlaknegash96@gmail.com" || email === "ctemesgen85@gmail.com") {
+      const user = await User.create({
+        name: name || "Admin",
+        email,
+        password: hashedPassword,
+        role: "admin",
+        // subscription: {
+        //   plan: plan || "yearly",
+        //   isActive: true,
+        // },
+        isAccountVerified: true,
+        verifyOtp: null,
+        verifyOtpExpireAt: null,
+      });
+
+      return res.status(201).json({
+        email: user.email,
+        role: user.role,
+        message: "Admin account created successfully (no verification required).",
+      });
+    }
+
     const newUser = new User({
       name,
       email,
