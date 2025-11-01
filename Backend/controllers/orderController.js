@@ -141,11 +141,11 @@ export const markAsReady = async (req, res) => {
         .json({ message: "Order must be in progress before it can be marked as ready." });
     }
 
-    // ✅ Update order fields
+    //  Update order fields
     order.status = "delivered";
     order.pickupLocation = pickupLocation || "Not specified";
     order.mapUrl = mapUrl || ""; // optional Google Maps link
-    order.readyAt = new Date(); // 👈 timestamp when marked ready
+    order.readyAt = new Date(); //  timestamp when marked ready
 
     await order.save();
 
@@ -159,3 +159,52 @@ export const markAsReady = async (req, res) => {
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
+
+/** =============== GET ORDERS (for Owner or Customer) =============== */
+export const getOrders = async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const role = req.user.role;
+
+    // Filter based on role
+    const filter = role === "owner" ? { owner: userId } : { customer: userId };
+
+    // Fetch and populate product + related user (customer for owner view)
+    const orders = await Order.find(filter)
+      .populate({
+        path: "product",
+        select: "name price image description", // minimal info
+      })
+      .populate({
+        path: "customer",
+        select: "name email phone", // show to owner
+      })
+      .populate({
+        path: "owner",
+        select: "name email", // show to customer
+      })
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({
+      message: "Orders fetched successfully.",
+      total: orders.length,
+      orders: orders.map((order) => ({
+        _id: order._id,
+        product: order.product,
+        customer: order.customer,
+        owner: order.owner,
+        quantity: order.quantity,
+        totalPrice: order.totalPrice,
+        status: order.status,
+        pickupLocation: order.pickupLocation || null,
+        estimatedDeliveryDate: order.estimatedDeliveryDate || null,
+        createdAt: order.createdAt,
+        updatedAt: order.updatedAt,
+      })),
+    });
+  } catch (error) {
+    console.error("❌ getOrders error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
