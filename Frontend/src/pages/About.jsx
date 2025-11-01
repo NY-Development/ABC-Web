@@ -65,11 +65,11 @@ const About = () => {
             </p>
           </div>
 
-          <div className="order-1 md:order-2 rounded-3xl overflow-hidden shadow-2xl">
+          <div className="order-1 md:order-2 rounded-[55px] overflow-hidden shadow-2xl">
             <img 
               src={HomeImage} 
               alt="Mission Concept" 
-              className="w-full h-auto object-cover" 
+              className="w-full h-auto object-cover rounded-3xl" 
             />
           </div>
         </div>

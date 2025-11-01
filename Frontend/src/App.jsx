@@ -20,6 +20,8 @@ import { OwnerProvider } from "./context/OwnerContext";
 import Owner from "./pages/Owner"
 import Orders from "./pages/Orders"
 import OwnerProfile from "./pages/OwnerProfile";
+import CustomerProfile from "./components/CustomerProfile";
+import OAuthSuccess from "./pages/OAuthSuccess";
 
 const App = () => {
 
@@ -46,10 +48,10 @@ const App = () => {
               <Route path="/forgot" element={<ForgotPassword />} />
               <Route path="/reset" element={<ResetPassword />} />
               {/* LOGGED IN USER */}
+              <Route path="/oauth-success" element={<OAuthSuccess />} />
               <Route path="/owner" element={<Owner />} />
               <Route path="/order" element={<Order />} />
               <Route path="/notification" element={<Orders />} />
-              <Route path="/ownerProfile" element={<OwnerProfile />} />
               {/* {user ? <Route path="/owner" element={<Owner />} /> : <Route path="/login" element={<Login />} />}
               {user ? <Route path="/order" element={<Order />} /> : <Route path="/login" element={<Login />} />}
               {user ? <Route path="/notification" element={<Orders />} /> : <Route path="/login" element={<Login />} />} */}

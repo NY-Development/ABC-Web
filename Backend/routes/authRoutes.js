@@ -35,13 +35,14 @@ router.get(
   "/google/callback",
   passport.authenticate("google", { session: false }),
   (req, res) => {
-    // Send JWT + user back to client
-    res.json({
-      message: "Google login successful",
-      token: req.user.token,
-      user: req.user.user,
-    });
+    const { token } = req.user;
+
+    const frontendURL = process.env.FRONTEND_URL || "http://localhost:5173";
+    const redirectURL = `${frontendURL}/oauth-success?token=${token}`;
+
+    return res.redirect(redirectURL);
   }
 );
+
 
 export default router;

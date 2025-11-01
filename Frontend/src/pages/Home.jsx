@@ -46,7 +46,7 @@ const Home = () => {
             Discover ABC
           </Link>
         </div>
-        <div className="rounded-3xl md:w-1/2 overflow-hidden mt-8 md:mt-0 shadow-2xl">
+        <div className="rounded-[55px] md:w-1/2 overflow-hidden mt-8 md:mt-0 shadow-2xl">
           {/* Mock image placeholder for home/hero image */}
           <img
             src={HomeImage}
@@ -102,7 +102,7 @@ const Home = () => {
           <Link 
             to={user ? '/order' : 'login'}
             state={{from: "/home"}}
-            className="inline-block px-8 py-3 mt-4 text-white font-semibold rounded-full bg-orange-600 hover:bg-blue-700 transition duration-300 shadow-lg transform hover:scale-105"
+            className="inline-block px-8 py-3 mt-4 text-white font-semibold rounded-full bg-orange-600 hover:bg-orange-700 transition duration-300 shadow-lg transform hover:scale-105"
           >
             Place An Order
           </Link>

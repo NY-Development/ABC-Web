@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { uploadProfileImage } from '../services/profileAPI'; // Adjust the import path as necessary
+import { uploadProfileImage } from '../services/auth'; // Adjust the import path as necessary
 import toast from 'react-hot-toast';
 
 const Profile = ({ onClose, user }) => {

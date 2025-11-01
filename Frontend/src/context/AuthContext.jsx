@@ -1,27 +1,35 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import React, { createContext, useState, useEffect, useContext, useRef } from 'react';
 import { registerUser, loginUser, getUserProfile, logoutUser } from '../services/auth';
+import { useLocation } from 'react-router-dom';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
+  const location = useLocation();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // // Load user from session storage once on mount
-  // useEffect(() => {
-  //   const storedToken = localStorage.getItem('token');
-  //   if (storedToken) {
-  //     fetchUserProfile(storedToken);
-  //   } else {
-  //     setLoading(false);
-  //   }
-  // }, []); // ✅ only run once
+  useEffect(() => {
+    const allowedPaths = ['/bakeries', '/additionalInfo', '/owner'];
+    const currentPath = location.pathname;
+
+    // Run only when the current path is one of the allowed ones
+    if (allowedPaths.includes(currentPath)) {
+      const storedToken = localStorage.getItem('token');
+      if (storedToken) {
+        fetchUserProfile(storedToken);
+      } else {
+        setLoading(false);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
 
   const fetchUserProfile = async (token) => {
     try {
       const profile = await getUserProfile(token);
-      setProf(profile); // ✅ fixed typo
+      setUser(profile); // ✅ fixed typo
     } catch (error) {
       console.error('Failed to fetch user profile:', error);
       logout(); // clear session if invalid token
@@ -29,6 +37,16 @@ export const AuthProvider = ({ children }) => {
       setLoading(false);
     }
   };
+
+  const setTokenAndFetchUser = async (token) => {
+    try {
+      localStorage.setItem("token", token);
+      await fetchUserProfile(token);
+    } catch (err) {
+      console.error("OAuth token setup failed:", err);
+    }
+  };
+
 
   const register = async (userData) => {
     setLoading(true);
@@ -60,7 +78,7 @@ export const AuthProvider = ({ children }) => {
 
       if (data.token && data.user) {
         localStorage.setItem('token', data.token);
-        setUser(data.user);
+        // setUser(data.user);
       }
 
       return data.user; // ✅ return user to Login.jsx
@@ -79,7 +97,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error('Logout failed:', error);
     } finally {
-      localStorage.removeItem('token');
+      localStorage.clear('token');
       setUser(null);
     }
   };
@@ -91,6 +109,7 @@ export const AuthProvider = ({ children }) => {
     register,
     login,
     logout,
+    setTokenAndFetchUser,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

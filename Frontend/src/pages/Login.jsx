@@ -1,68 +1,60 @@
-import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { useNavigate, Link, useLocation } from 'react-router-dom';
-import { toast } from 'react-hot-toast';
+import React, { useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate, Link } from "react-router-dom";
+import { toast } from "react-hot-toast";
 import LoginImage from "../assets/Login.jpg";
-import { Facebook, Aperture, Instagram, Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react'; 
-import { FaGoogle } from 'react-icons/fa';
+import { Mail, Lock, LogIn, Eye, EyeOff } from "lucide-react";
+import { FaGoogle } from "react-icons/fa";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const location = useLocation();
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  });
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
-  const { login, user } = useAuth(); 
+  const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleChange = (e) => {
+  const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const loggedInUser = await login(formData);
+
+      if (!loggedInUser || !loggedInUser.role) {
+        toast.error("Invalid credentials or unverified account.");
+        return;
+      }
+
+      const destination =
+        loggedInUser.role === "owner"
+          ? "/owner/dashboard"
+          : loggedInUser.role === "admin"
+          ? "/admin"
+          : "/bakeries";
+
+      toast.success(`Welcome back, ${loggedInUser.name || "User"}!`);
+      navigate(destination);
+    } catch (error) {
+      console.error("Login failed:", error);
+      const errorMsg =
+        error.response?.data?.message ||
+        error.message ||
+        "Something went wrong during login.";
+      toast.error(errorMsg);
+    } finally {
+      setLoading(false);
+    }
   };
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
-  setLoading(true);
+  const handleGoogleSignIn = () => {
+    const baseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+    const googleURL = `${baseURL}/api/auth/google`;
 
-  try {
-    // Call the login function from AuthContext
-    const loggedInUser = await login(formData);
-
-    // If login() failed (returns object with success:false)
-    if (!loggedInUser || !loggedInUser.role) {
-      toast.error("Invalid credentials or unverified account.");
-      return;
-    }
-
-    // Decide destination based on role
-    const destination =
-      loggedInUser.role === 'owner'
-        ? '/additionalInfo'
-        : loggedInUser.role === 'admin'
-        ? '/admin'
-        : '/bakeries';
-
-    // ✅ Success toast
-    toast.success(`Welcome back, ${loggedInUser.name || 'User'}!`);
-
-    // Redirect user
-    navigate(destination);
-  } catch (error) {
-    console.error('Login failed:', error);
-    const errorMsg =
-      error.response?.data?.message ||
-      error.message ||
-      'Something went wrong during login.';
-    toast.error(errorMsg);
-  } finally {
-    setLoading(false);
-  }
-};
-
-
-  const handleSocialSignIn = (platform) => {
-    toast.info(`Initiating ${platform} sign-in (requires external configuration).`);
+    toast.loading("Redirecting to Google...", { duration: 1000 });
+    window.location.href = googleURL; // Redirect to backend OAuth route
   };
 
   const IconWrapper = ({ children }) => (
@@ -73,67 +65,88 @@ const handleSubmit = async (e) => {
 
   return (
     <div className="flex min-h-screen bg-gray-50 font-sans">
-      <div 
+      {/* Left section with background */}
+      <div
         className="hidden md:flex flex-1 items-center justify-center p-8 bg-cover bg-center bg-gray-900"
-        style={{ 
+        style={{
           backgroundImage: `url(${LoginImage})`,
-          boxShadow: 'inset 0 0 0 2000px rgba(0, 0, 0, 0.4)' 
+          boxShadow: "inset 0 0 0 2000px rgba(0, 0, 0, 0.4)",
         }}
       >
         <div className="text-center p-6 rounded-xl">
-            <h1 className="text-5xl font-extrabold text-white">ABC</h1>
-            <p className="text-xl text-orange-400 mt-2">The Sweetest Way to Order</p>
+          <h1 className="text-5xl font-extrabold text-white">ABC</h1>
+          <p className="text-xl text-orange-400 mt-2">
+            The Sweetest Way to Order
+          </p>
         </div>
       </div>
-      
+
+      {/* Right login form */}
       <div className="flex-1 flex items-center justify-center bg-white p-6 sm:p-8">
-        <div className="w-full max-w-lg mx-auto bg-white p-8 rounded-2xl shadow-2xl">
-          <h2 className="text-4xl font-extrabold text-center mb-10 text-gray-800">Welcome Back</h2>
-          
+        <div className="w-full max-w-lg mx-auto bg-white p-8 rounded-2xl">
+          <h2 className="text-4xl font-extrabold text-center mb-10 text-gray-800">
+            Welcome Back
+          </h2>
+
+          {/* Login form */}
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div className="relative">
-              <IconWrapper><Mail size={20} /></IconWrapper>
-              <input 
-                type="email" 
+              <IconWrapper>
+                <Mail size={20} />
+              </IconWrapper>
+              <input
+                type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Email Address" 
-                required 
+                placeholder="Email Address"
+                required
                 className="w-full px-5 pl-10 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
               />
             </div>
-            
+
             <div className="relative">
-              <IconWrapper><Lock size={20} /></IconWrapper>
-              <input 
-                type={showPassword ? 'text' : 'password'} 
+              <IconWrapper>
+                <Lock size={20} />
+              </IconWrapper>
+              <input
+                type={showPassword ? "text" : "password"}
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder="Password (Min 8 characters)" 
-                required 
+                placeholder="Password (Min 8 characters)"
+                required
                 minLength={8}
                 className="w-full px-5 pl-10 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
               />
-              <div onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
-                {showPassword ? <EyeOff size={20} className='text-orange-500'/> : <Eye size={20} className='text-orange-500'/>} {/* Toggle icon based on state */}
+              <div
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer"
+              >
+                {showPassword ? (
+                  <EyeOff size={20} className="text-orange-500" />
+                ) : (
+                  <Eye size={20} className="text-orange-500" />
+                )}
               </div>
             </div>
 
             <div className="flex justify-end text-sm">
-                <Link to="/forgot" className="text-orange-600 hover:text-orange-700 font-medium transition-colors">
-                    Forgot Password?
-                </Link>
+              <Link
+                to="/forgot"
+                className="text-orange-600 hover:text-orange-700 font-medium transition-colors"
+              >
+                Forgot Password?
+              </Link>
             </div>
-            
-            <button 
-              type="submit" 
+
+            <button
+              type="submit"
               className="cp w-full py-3 rounded-xl bg-orange-600 text-white text-lg font-bold transition-colors shadow-md hover:bg-orange-700 disabled:opacity-50 mt-8 flex items-center justify-center space-x-2"
               disabled={loading}
             >
               {loading ? (
-                'Logging in...'
+                "Logging in..."
               ) : (
                 <>
                   <LogIn size={20} />
@@ -142,25 +155,35 @@ const handleSubmit = async (e) => {
               )}
             </button>
           </form>
-          
-          <div className="text-center my-6 text-gray-500 text-sm">
-            Or Sign In with
-          </div>
-          
-          <div className="flex justify-center space-x-5 mb-8">
-            <button onClick={() => handleSocialSignIn('Facebook')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 text-blue-600 text-xl transition-colors hover:bg-blue-600 hover:text-white border border-gray-200">
-              <Facebook size={20} />
-            </button>
-            <button onClick={() => handleSocialSignIn('Google')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 text-red-600 text-xl transition-colors hover:bg-red-600 hover:text-white border border-gray-200">
-              <FaGoogle size={20} />
-            </button>
-            <button onClick={() => handleSocialSignIn('Instagram')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 text-pink-600 text-xl transition-colors hover:bg-pink-600 hover:text-white border border-gray-200">
-              <Instagram size={20} />
-            </button>
+
+          {/* Divider */}
+          <div className="flex items-center my-6">
+            <div className="flex-grow border-t border-gray-300"></div>
+            <span className="flex-shrink mx-4 text-gray-500 text-sm font-medium">
+              OR
+            </span>
+            <div className="flex-grow border-t border-gray-300"></div>
           </div>
 
-          <div className="text-center text-sm text-gray-600">
-            New to this platform? <Link to="/register" className="text-orange-600 font-bold hover:underline">Sign Up here</Link>
+          {/* Google Sign In Button */}
+          <button
+            onClick={handleGoogleSignIn}
+            className="w-full flex items-center justify-center space-x-3 py-3 rounded-xl border border-gray-300 cp hover:bg-orange-600 hover:text-white transition"
+          >
+            <FaGoogle className="text-black hover:text-white" size={20} />
+            <span className="font-medium">
+              Continue with Google
+            </span>
+          </button>
+
+          <div className="text-center text-sm text-gray-600 mt-8">
+            New to this platform?{" "}
+            <Link
+              to="/register"
+              className="text-orange-600 font-bold hover:underline"
+            >
+              Sign Up here
+            </Link>
           </div>
         </div>
       </div>
