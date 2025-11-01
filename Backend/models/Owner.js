@@ -1,20 +1,20 @@
 import mongoose from "mongoose";
-import User from "./Users.js"; // base User model
 
 const ownerSchema = new mongoose.Schema(
   {
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     companyName: { type: String },
-    companyImage: { type: String }, // logo or company photo (ImageKit URL)
-    branches: {type:Number} , // list of branches
+    companyImage: { type: String },
+    branches: { type: Number },
     location: { type: String },
     address: { type: String },
-    tradingLicense: { type: String }, // file URL from ImageKit
+    tradingLicense: { type: String },
     companyVerified: { type: Boolean, default: false },
-    completed: { type: Boolean, default: false }, // true after additional info added
-    firstLogin: { type: Boolean, default: true }, // true on first login, can be set to false later
+    completed: { type: Boolean, default: false },
+    firstLogin: { type: Boolean, default: true },
   },
   { timestamps: true }
 );
 
-const Owner = User.discriminator("Owner", ownerSchema);
+const Owner = mongoose.model("Owner", ownerSchema, "owners"); // explicit collection
 export default Owner;

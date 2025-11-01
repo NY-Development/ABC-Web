@@ -1,150 +1,8 @@
-// import Owner from "../models/Owner.js";
-// import imagekit from "../configs/imagekit.js";
-
-// // Helper: upload to ImageKit
-// const uploadToImageKit = async (file) => {
-//   if (!file) return null;
-//   const uploadResponse = await imagekit.upload({
-//     file: file.buffer,
-//     fileName: `${Date.now()}-${file.originalname}`,
-//   });
-//   return uploadResponse.url;
-// };
-
-// // ================== Create Owner ==================
-// export const createOwner = async (req, res) => {
-//   try {
-//     const {
-//       name,
-//       email,
-//       phone,
-//       companyName,
-//       branches,
-//       location,
-//       address,
-//     } = req.body;
-
-//     // Upload files
-//     const companyImageFile = req.files?.companyImage?.[0];
-//     const tradingLicenseFile = req.files?.tradingLicense?.[0];
-
-//     const companyImageUrl = await uploadToImageKit(companyImageFile);
-//     const tradingLicenseUrl = await uploadToImageKit(tradingLicenseFile);
-
-//     //  Create Owner (inherits name, email, phone from User schema)
-//     const owner = new Owner({
-//       name,
-//       email,
-//       phone,
-//       role: "owner", // from User schema
-//       companyName,
-//       branches: branches ? JSON.parse(branches) : [],
-//       location,
-//       address,
-//       companyImage: companyImageUrl || "",
-//       tradingLicense: tradingLicenseUrl || "",
-//     });
-
-//     await owner.save();
-
-//     return res.status(201).json({ message: "Owner created successfully", owner });
-//   } catch (err) {
-//     console.error("createOwner error:", err);
-//     return res.status(500).json({ message: err.message || "Server error" });
-//   }
-// };
-
-// // ================== Update Owner ==================
-// export const updateOwner = async (req, res) => {
-//   try {
-//     const { id } = req.params;
-
-//     const owner = await Owner.findById(id);
-//     if (!owner) return res.status(404).json({ message: "Owner not found" });
-
-//     // Upload new files if provided
-//     const companyImageFile = req.files?.companyImage?.[0];
-//     const tradingLicenseFile = req.files?.tradingLicense?.[0];
-
-//     if (companyImageFile) {
-//       owner.companyImage = await uploadToImageKit(companyImageFile);
-//     }
-//     if (tradingLicenseFile) {
-//       owner.tradingLicense = await uploadToImageKit(tradingLicenseFile);
-//     }
-
-//     //  Update User-inherited fields (name, email, phone)
-//     if (req.body.name) owner.name = req.body.name;
-//     if (req.body.email) owner.email = req.body.email;
-//     if (req.body.phone) owner.phone = req.body.phone;
-
-//     // Update Owner-specific fields
-//     const updatableFields = ["companyName", "branches", "location", "address"];
-//     updatableFields.forEach((field) => {
-//       if (req.body[field] !== undefined) {
-//         if (field === "branches") {
-//           owner[field] = JSON.parse(req.body[field]);
-//         } else {
-//           owner[field] = req.body[field];
-//         }
-//       }
-//     });
-
-//     await owner.save();
-
-//     return res.json({ message: "Owner updated successfully", owner });
-//   } catch (err) {
-//     console.error("updateOwner error:", err);
-//     return res.status(500).json({ message: err.message || "Server error" });
-//   }
-// };
-
-// export const updateOwnerAdditionalInfo = async (req, res) => {
-//   try {
-//     const ownerId = req.user.id; // assuming verifyToken sets req.user
-//     const { branches, location, address, companyName } = req.body;
-
-//     const owner = await Owner.findById(ownerId);
-//     if (!owner) return res.status(404).json({ message: "Owner not found" });
-
-//     // Upload files to ImageKit
-//     if (req.files) {
-//       if (req.files.companyImage) {
-//         const image = req.files.companyImage[0];
-//         const imgUpload = await imagekit.upload({
-//           file: image.buffer,
-//           fileName: image.originalname,
-//         });
-//         owner.companyImage = imgUpload.url;
-//       }
-//       if (req.files.tradingLicense) {
-//         const file = req.files.tradingLicense[0];
-//         const fileUpload = await imagekit.upload({
-//           file: file.buffer,
-//           fileName: file.originalname,
-//         });
-//         owner.tradingLicense = fileUpload.url;
-//       }
-//     }
-
-//     owner.branches = branches || owner.branches;
-//     owner.location = location || owner.location;
-//     owner.address = address || owner.address;
-//     owner.companyName = companyName || owner.companyName;
-//     owner.completed = true;
-
-//     await owner.save();
-
-//     res.status(200).json({ message: "Owner info updated", owner });
-//   } catch (err) {
-//     console.error(err);
-//     res.status(500).json({ message: "Server error" });
-//   }
-// };
-
 import Owner from "../models/Owner.js";
+import imagekit from "../configs/imageKit.js";
+import Product from "../models/Product.js";
 import User from "../models/Users.js";
-import imagekit from "../configs/imagekit.js";
+import Order from "../models/Order.js";
 
 // Helper to upload file to ImageKit
 const uploadToImageKit = async (file) => {
@@ -156,107 +14,209 @@ const uploadToImageKit = async (file) => {
   return uploadResponse.url;
 };
 
-
-
-// ================== Create Owner ==================
-export const createOwner = async (req, res) => {
-  try {
-    const { name, email, phone, companyName, branches, location, address } = req.body;
-
-    // Upload files
-    const companyImageFile = req.files?.companyImage?.[0];
-    const tradingLicenseFile = req.files?.tradingLicense?.[0];
-
-    const companyImageUrl = await uploadToImageKit(companyImageFile);
-    const tradingLicenseUrl = await uploadToImageKit(tradingLicenseFile);
-
-    // Create Owner (inherits fields from User)
-    const owner = new Owner({
-      name,
-      email,
-      phone,
-      role: "owner",
-      companyName,
-      branches: branches ? JSON.parse(branches) : [],
-      location,
-      address,
-      companyImage: companyImageUrl || "",
-      tradingLicense: tradingLicenseUrl || "",
-    });
-
-    await owner.save();
-    return res.status(201).json({ success: true, message: "Owner created successfully", owner });
-  } catch (err) {
-    console.error("createOwner error:", err);
-    return res.status(500).json({ message: err.message || "Server error" });
-  }
-};
-
-// ================== Update Owner ==================
-export const updateOwner = async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    const owner = await Owner.findById(id);
-    if (!owner) return res.status(404).json({ message: "Owner not found" });
-
-    // Upload new files if provided
-    const companyImageFile = req.files?.companyImage?.[0];
-    const tradingLicenseFile = req.files?.tradingLicense?.[0];
-
-    if (companyImageFile) owner.companyImage = await uploadToImageKit(companyImageFile);
-    if (tradingLicenseFile) owner.tradingLicense = await uploadToImageKit(tradingLicenseFile);
-
-    // Update User-inherited fields
-    if (req.body.name) owner.name = req.body.name;
-    if (req.body.email) owner.email = req.body.email;
-    if (req.body.phone) owner.phone = req.body.phone;
-
-    // Update Owner-specific fields
-    ["companyName", "branches", "location", "address"].forEach((field) => {
-      if (req.body[field] !== undefined) {
-        owner[field] = field === "branches" ? JSON.parse(req.body[field]) : req.body[field];
-      }
-    });
-
-    await owner.save();
-    return res.json({ sucess: true, message: "Owner updated successfully", owner });
-  } catch (err) {
-    console.error("updateOwner error:", err);
-    return res.status(500).json({ message: err.message || "Server error" });
-  }
-};
-
-// ================== Update Additional Info (after registration) ==================
+// ================== Update Additional Info ==================
 export const updateOwnerAdditionalInfo = async (req, res) => {
   try {
-    const ownerId = req.user._id; // protect middleware sets req.user  
+    const userId = req.user._id; // protect middleware
     const { branches, location, address, companyName } = req.body;
 
-    const owner = await User.findById(ownerId);
-      if (!owner || owner.role !== "owner")
-      return res.status(404).json({ message: "Owner not found" });
+    // Find Owner document by user reference
+    let owner = await Owner.findOne({ user: userId });
+
+    // If not exists, create it
+    if (!owner) {
+      owner = new Owner({ user: userId });
+    }
 
     // Upload files if provided
-    if (req.files?.companyImage) {
-      const imgUpload = await uploadToImageKit(req.files.companyImage[0]);
-      owner.companyImage = imgUpload;
+    if (req.files?.companyImage?.[0]) {
+      owner.companyImage = await uploadToImageKit(req.files.companyImage[0]);
     }
-    if (req.files?.tradingLicense) {
-      const fileUpload = await uploadToImageKit(req.files.tradingLicense[0]);
-      owner.tradingLicense = fileUpload;
+    if (req.files?.tradingLicense?.[0]) {
+      owner.tradingLicense = await uploadToImageKit(req.files.tradingLicense[0]);
     }
 
-    owner.branches = branches ? JSON.parse(branches) : owner.branches;
+    // Update fields
+    owner.branches = branches ? Number(branches) : owner.branches;
     owner.location = location || owner.location;
     owner.address = address || owner.address;
     owner.companyName = companyName || owner.companyName;
     owner.completed = true;
+    owner.firstLogin = false;
 
     await owner.save();
-    return res.status(200).json({ success: true, message: "Owner info updated", owner });
+
+    return res.status(200).json({
+      success: true,
+      message: "Owner additional info updated",
+      owner,
+    });
   } catch (err) {
     console.error("updateOwnerAdditionalInfo error:", err);
     return res.status(500).json({ message: "Server error" });
   }
 };
+
+// Add a new product 
+export const addProduct = async (req, res) => {
+  try {
+    const { ownerId, name, image, size, color, shape, availableQuantity, price, description } = req.body;
+
+    // Verify the owner exists and has "owner" role
+    const owner = await User.findById(ownerId);
+    if (!owner || owner.role !== "owner") {
+      return res.status(403).json({ message: "Only owners can add products." });
+    }
+
+    const newProduct = new Product({
+      owner: ownerId,
+      name,
+      image,
+      size,
+      color,
+      shape,
+      availableQuantity,
+      price,
+      description,
+      isActive: availableQuantity > 0,
+    });
+
+    await newProduct.save();
+
+    res.status(201).json({ message: "Product added successfully.", product: newProduct });
+  } catch (error) {
+    console.error("Error adding product:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+// Update product (owner can edit image, quantity, etc.) 
+export const updateProduct = async (req, res) => {
+  try {
+    const { productId } = req.params;
+    const { ownerId, image, availableQuantity, name, size, color, shape, price, description } = req.body;
+
+    const product = await Product.findById(productId);
+    if (!product) return res.status(404).json({ message: "Product not found." });
+
+    // Verify owner
+    if (String(product.owner) !== ownerId) {
+      return res.status(403).json({ message: "You are not authorized to edit this product." });
+    }
+
+    // Update fields
+    if (image) product.image = image;
+    if (availableQuantity !== undefined) product.availableQuantity = availableQuantity;
+    if (name) product.name = name;
+    if (size) product.size = size;
+    if (color) product.color = color;
+    if (shape) product.shape = shape;
+    if (price) product.price = price;
+    if (description) product.description = description;
+
+    // Automatically hide product if stock = 0
+    product.isActive = product.availableQuantity > 0;
+
+    await product.save();
+    res.status(200).json({ message: "Product updated successfully.", product });
+  } catch (error) {
+    console.error("Error updating product:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+
+/** Reduce stock when customer orders */
+export const reduceStockOnOrder = async (req, res) => {
+  try {
+    const { productId, quantity } = req.body;
+
+    const product = await Product.findById(productId);
+    if (!product) return res.status(404).json({ message: "Product not found." });
+    if (!product.isActive) return res.status(400).json({ message: "Product is unavailable." });
+
+    // Check available quantity
+    if (product.availableQuantity < quantity) {
+      return res.status(400).json({ message: "Insufficient stock." });
+    }
+
+    // Reduce quantity
+    product.availableQuantity -= quantity;
+    if (product.availableQuantity <= 0) {
+      product.availableQuantity = 0;
+      product.isActive = false; // hide when out of stock
+    }
+
+    await product.save();
+    res.status(200).json({ message: "Stock updated successfully.", product });
+  } catch (error) {
+    console.error("Error reducing stock:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+/**  Get all active products */
+export const getAllProducts = async (req, res) => {
+  try {
+    const products = await Product.find({ isActive: true }).populate("owner", "name email image");
+    res.status(200).json(products);
+  } catch (error) {
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+/** Get all products by owner */
+export const getOwnerProducts = async (req, res) => {
+  try {
+    const { ownerId } = req.params;
+    const products = await Product.find({ owner: ownerId });
+    res.status(200).json(products);
+  } catch (error) {
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+/**  Delete product safely */
+export const deleteProduct = async (req, res) => {
+  try {
+    const { productId } = req.params;
+
+    // Check if product exists
+    const product = await Product.findById(productId);
+    if (!product) {
+      return res.status(404).json({ message: "Product not found." });
+    }
+
+    // Check for active orders (not delivered/cancelled)
+    const activeOrders = await Order.find({
+      product: productId,
+      status: { $in: ["pending", "in-progress"] },
+    });
+
+    if (activeOrders.length > 0) {
+      return res.status(400).json({
+        message:
+          "Cannot delete product. There are active or in-progress orders for this item.",
+      });
+    }
+
+    // Optional: Delete related delivered/cancelled orders if desired
+    await Order.deleteMany({
+      product: productId,
+      status: { $in: ["delivered", "cancelled"] },
+    });
+
+    // Delete the product
+    await Product.findByIdAndDelete(productId);
+
+    res.status(200).json({
+      message: "Product deleted successfully.",
+      productId,
+    });
+  } catch (error) {
+    console.error("❌ Error deleting product:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+
