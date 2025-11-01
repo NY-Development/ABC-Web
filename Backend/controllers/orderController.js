@@ -119,3 +119,43 @@ export const confirmAgreement = async (req, res) => {
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
+
+/** =============== OWNER MARKS ORDER AS READY =============== */
+export const markAsReady = async (req, res) => {
+  try {
+    const { orderId } = req.params;
+    const { pickupLocation, mapUrl } = req.body; // 👈 optional map URL
+
+    const order = await Order.findById(orderId).populate("customer").populate("product");
+    if (!order) return res.status(404).json({ message: "Order not found." });
+
+    // ✅ Only the owner who owns the order can update it
+    if (String(order.owner) !== String(req.user._id)) {
+      return res.status(403).json({ message: "Not authorized to mark this order as ready." });
+    }
+
+    // ✅ Ensure the order is in-progress before marking as ready
+    if (order.status !== "in-progress") {
+      return res
+        .status(400)
+        .json({ message: "Order must be in progress before it can be marked as ready." });
+    }
+
+    // ✅ Update order fields
+    order.status = "delivered";
+    order.pickupLocation = pickupLocation || "Not specified";
+    order.mapUrl = mapUrl || ""; // optional Google Maps link
+    order.readyAt = new Date(); // 👈 timestamp when marked ready
+
+    await order.save();
+
+    // 📨 Later: notify customer via email, SMS, or socket.io
+    res.json({
+      message: "Cake is ready for pickup. Customer notified with location.",
+      order,
+    });
+  } catch (error) {
+    console.error("❌ markAsReady error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};

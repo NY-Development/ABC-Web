@@ -30,6 +30,10 @@ const orderSchema = new mongoose.Schema(
     customerAgreementTime: {
       type: Date, // when customer agrees to owner's estimate
     },
+    pickupLocation: { type: String },
+    mapUrl: { type: String }, // optional Google Maps link
+    readyAt: { type: Date },
+
   },
   { timestamps: true }
 );
