@@ -101,3 +101,55 @@ export const getPaymentsForOwner = async (req, res) => {
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
+
+/** =============== CUSTOMER: GET ALL PAYMENTS MADE =============== */
+export const getPaymentsForCustomer = async (req, res) => {
+  try {
+    const customerId = req.user._id; // from JWT
+    const role = req.user.role;
+
+    if (role !== "customer") {
+      return res.status(403).json({ message: "Only customers can view their payments." });
+    }
+
+    // Find all orders where this customer has paid
+    const paidOrders = await Order.find({
+      customer: customerId,
+      "payment.isPaid": true,
+    })
+      .populate("owner", "name email phone")
+      .populate("product", "name price image")
+      .sort({ "payment.paidAt": -1 });
+
+    if (paidOrders.length === 0) {
+      return res.status(200).json({ message: "No payments found.", payments: [] });
+    }
+
+    // Prepare structured response
+    const payments = paidOrders.map((order) => ({
+      orderId: order._id,
+      productName: order.product?.name,
+      productImage: order.product?.image,
+      quantity: order.quantity,
+      totalPrice: order.totalPrice,
+      ownerName: order.owner?.name,
+      ownerEmail: order.owner?.email,
+      ownerPhone: order.owner?.phone,
+      paymentScreenshot: order.payment.screenshotUrl,
+      paidAt: order.payment.paidAt,
+      orderStatus: order.status,
+      estimatedCompletionTime: order.estimatedCompletionTime,
+      customerAgreementTime: order.customerAgreementTime,
+      pickupLocation: order.pickupLocation,
+    }));
+
+    res.status(200).json({
+      message: "Payments retrieved successfully.",
+      count: payments.length,
+      payments,
+    });
+  } catch (error) {
+    console.error("❌ getPaymentsForCustomer error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
