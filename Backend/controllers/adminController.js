@@ -17,6 +17,72 @@ export const getAllUsers = async (req, res) => {
   }
 };
 
+/** =============== ADMIN: GET USER AND ALL RELATED DATA =============== */
+export const getUserAndRelatedData = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const user = await User.findById(userId).select("-password").lean();
+
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    let relatedData = {};
+
+    // 🏢 If user is an owner
+    if (user.role === "owner") {
+      const ownerProfile = await Owner.findOne({ user: user._id }).lean();
+      const products = await Product.find({ owner: user._id }).lean();
+      const orders = await Order.find({ owner: user._id })
+        .populate("customer", "name email phone")
+        .populate("product", "name price image")
+        .lean();
+      const reviews = await Review.find({ owner: user._id })
+        .populate("customer", "name email")
+        .lean();
+
+      relatedData = {
+        ownerProfile,
+        products,
+        orders,
+        reviews,
+      };
+    }
+
+    // 🧍 If user is a customer
+    else if (user.role === "customer") {
+      const orders = await Order.find({ customer: user._id })
+        .populate("owner", "name email phone")
+        .populate("product", "name price image")
+        .lean();
+      const cart = await Cart.findOne({ customer: user._id })
+        .populate("items.product", "name price image")
+        .lean();
+      const reviews = await Review.find({ customer: user._id })
+        .populate("owner", "name email")
+        .lean();
+
+      relatedData = {
+        orders,
+        cart,
+        reviews,
+      };
+    }
+
+    // 👑 If admin or delivery role
+    else {
+      relatedData = { message: "No specific related data for this role." };
+    }
+
+    res.status(200).json({
+      message: "✅ User and related data retrieved successfully.",
+      user,
+      relatedData,
+    });
+  } catch (error) {
+    console.error("❌ getUserAndRelatedData error:", error);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
 // Get all owners (includes User + Owner fields)
 export const getAllOwners = async (req, res) => {
   try {
