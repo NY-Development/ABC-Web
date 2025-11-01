@@ -1,5 +1,9 @@
 import User from "../models/User.js";
 import Owner from "../models/Owner.js";
+import Product from "../models/Product.js";
+import Order from "../models/Order.js";
+import Cart from "../models/Cart.js";
+import Review from "../models/Review.js";
 
 // Get all users (admin only)
 export const getAllUsers = async (req, res) => {
@@ -34,6 +38,60 @@ export const getOwnerById = async (req, res) => {
     res.status(200).json(owner);
   } catch (err) {
     console.error("getOwnerById error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+
+// Delete user and all related data
+export const deleteUserAndRelatedData = async (req, res) => {
+  const { userId } = req.params;
+
+  const session = await mongoose.startSession();
+  session.startTransaction();
+
+  try {
+    const user = await User.findById(userId).session(session);
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    // 1️⃣ If user is an owner, delete related Owner info
+    if (user.role === "owner") {
+      await Owner.deleteOne({ user: user._id }).session(session);
+
+      // Delete all products by this owner
+      const products = await Product.find({ owner: user._id }).session(session);
+      const productIds = products.map((p) => p._id);
+
+      await Product.deleteMany({ owner: user._id }).session(session);
+
+      // Delete all orders related to these products
+      await Order.deleteMany({ product: { $in: productIds } }).session(session);
+
+      // Delete reviews for these products
+      await Review.deleteMany({ product: { $in: productIds } }).session(session);
+    }
+
+    // 2️⃣ If user is a customer, delete orders, carts, and reviews
+    if (user.role === "customer") {
+      await Order.deleteMany({ customer: user._id }).session(session);
+      await Cart.deleteMany({ customer: user._id }).session(session);
+      await Review.deleteMany({ customer: user._id }).session(session);
+    }
+
+    // 3️⃣ Delete reviews where the user is the owner
+    await Review.deleteMany({ owner: user._id }).session(session);
+
+    // 4️⃣ Finally, delete the user
+    await User.deleteOne({ _id: user._id }).session(session);
+
+    await session.commitTransaction();
+    session.endSession();
+
+    res.status(200).json({ message: "User and all related data deleted successfully" });
+  } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
+    console.error(error);
     res.status(500).json({ message: "Server error" });
   }
 };
