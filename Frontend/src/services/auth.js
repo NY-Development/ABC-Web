@@ -47,3 +47,7 @@ export const logoutUser = async () => {
   localStorage.removeItem('token');
   return res.data;
 };
+
+export const uploadProfileImage = async () => {
+  
+}

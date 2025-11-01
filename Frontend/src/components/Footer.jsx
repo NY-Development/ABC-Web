@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { FaFacebook, FaGoogle, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaInstagram, FaTelegram, FaYoutube,  } from "react-icons/fa";
+import { Phone, MapPin } from "lucide-react";
 import PrivacyModal from "./PrivacyModal";
 
 const Footer = () => {
@@ -26,12 +27,12 @@ const Footer = () => {
         <div className="flex flex-col items-center md:items-end mb-6 md:mb-0">
           <h3 className="text-xl font-bold mb-3">Contact Us</h3>
           
-          <div className="flex items-center mb-1">
-            <span className="mr-2 text-2xl">📍</span>
+          <div className="flex items-center mb-1 hover:text-black">
+            <span className="mr-2 text-2xl"><MapPin /></span>
             <p>College Adama, Ethiopia</p>
           </div>
-          <div className="flex items-center">
-            <span className="mr-2 text-xl">📞</span>
+          <div className="flex items-center hover:text-black">
+            <span className="mr-2 text-xl"><Phone /></span>
             <p>+251 973 626 204</p>
           </div>
         </div>
@@ -48,7 +49,7 @@ const Footer = () => {
               // Styled with white background and orange text for pop, with a dark hover
               className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-orange-500 text-lg font-bold transition-colors duration-300 hover:bg-gray-900 hover:text-white"
             >
-              <FaFacebook />
+              <FaTelegram />
             </a>
             
             {/* Instagram (I) */}
@@ -66,7 +67,7 @@ const Footer = () => {
               aria-label="Google"
               className="flex items-center justify-center w-8 h-8 rounded-full bg-white text-orange-500 text-lg font-bold transition-colors duration-300 hover:bg-gray-900 hover:text-white"
             >
-              <FaGoogle />
+              <FaYoutube />
             </a>
           </div>
         </div>

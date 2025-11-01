@@ -84,7 +84,7 @@ const AdditionalInfo = () => {
       if (image) formData.append("companyImage", image);
       if (file) formData.append("tradingLicense", file);
 
-      const result = await submitAdditionalInfo(formData);
+      const result = await submitNewOwner(formData);
 
       // const result = owner
       //   ? await submitAdditionalInfo(formData)
@@ -92,7 +92,7 @@ const AdditionalInfo = () => {
 
       if (result.success) {
         toast.success(result.message || "Information saved successfully!");
-        navigate("/owner/dashboard");
+        navigate("/owner");
       } else {
         toast.error(result.message || "Failed to save info.");
       }

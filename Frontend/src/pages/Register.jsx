@@ -45,7 +45,21 @@ const Register = () => {
   };
 
   const handleSocialSignup = (platform) => {
-    toast.info(`Initiating ${platform} signup (requires external configuration).`);
+    const baseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+    const redirectMap = {
+      Google: `${baseURL}/api/auth/google`,
+      Facebook: `${baseURL}/api/auth/facebook`,
+      Instagram: `${baseURL}/api/auth/instagram`,
+    };
+
+    const signupURL = redirectMap[platform];
+
+    if (signupURL) {
+      toast.loading(`Redirecting to ${platform}...`, { duration: 1000 });
+      window.location.href = signupURL;
+    } else {
+      toast.error("Unsupported platform selected.");
+    }
   };
 
   const IconWrapper = ({ children }) => (
@@ -164,24 +178,27 @@ const Register = () => {
             </button>
           </form>
           
+          {formData.role === 'owner' && <div className="flex justify-center space-x-6 my-6">
+            {/* <button onClick={() => handleSocialSignup('Facebook')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-white text-xl transition-all shadow-md hover:shadow-lg border border-gray-200 text-blue-600 hover:bg-blue-600 hover:text-white">
+              <Facebook size={24} />
+            </button> */}
+            <button onClick={() => handleSocialSignup('Google')} className="w-full flex items-center justify-center space-x-3 py-3 rounded-xl border border-gray-300 cp hover:bg-orange-600 hover:text-white transition">
+            <FaGoogle className="text-black hover:text-white" size={20} />
+            <span className="font-medium">
+              Continue with Google
+            </span>
+            </button>
+            {/* <button onClick={() => handleSocialSignup('Instagram')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-white text-xl transition-all shadow-md hover:shadow-lg border border-gray-200 text-pink-600 hover:bg-pink-600 hover:text-white">
+              <Instagram size={24} />
+            </button> */}
+          </div>}
+
           <div className="flex items-center my-6">
             <div className="flex-grow border-t border-gray-300"></div>
             <span className="flex-shrink mx-4 text-gray-500 text-sm font-medium">
               OR Sign Up with
             </span>
             <div className="flex-grow border-t border-gray-300"></div>
-          </div>
-          
-          <div className="flex justify-center space-x-6 mb-8">
-            <button onClick={() => handleSocialSignup('Facebook')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-white text-xl transition-all shadow-md hover:shadow-lg border border-gray-200 text-blue-600 hover:bg-blue-600 hover:text-white">
-              <Facebook size={24} />
-            </button>
-            <button onClick={() => handleSocialSignup('Google')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-white text-xl transition-all shadow-md hover:shadow-lg border border-gray-200 text-red-600 hover:bg-red-600 hover:text-white">
-              <FaGoogle size={24} /> 
-            </button>
-            <button onClick={() => handleSocialSignup('Instagram')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-white text-xl transition-all shadow-md hover:shadow-lg border border-gray-200 text-pink-600 hover:bg-pink-600 hover:text-white">
-              <Instagram size={24} />
-            </button>
           </div>
 
           <div className="text-center text-sm text-gray-600">
