@@ -91,3 +91,34 @@ export const updateCartItem = async (req, res) => {
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
+
+/** =============== REMOVE ITEM FROM CART =============== */
+export const removeCartItem = async (req, res) => {
+  try {
+    const customerId = req.user._id;
+    const { productId } = req.params;
+
+    const cart = await Cart.findOne({ customer: customerId });
+    if (!cart) return res.status(404).json({ message: "Cart not found." });
+
+    cart.items = cart.items.filter((item) => String(item.product) !== String(productId));
+    await cart.save();
+
+    res.status(200).json({ message: "Item removed from cart.", cart });
+  } catch (error) {
+    console.error("❌ removeCartItem error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+/** =============== CLEAR ENTIRE CART =============== */
+export const clearCart = async (req, res) => {
+  try {
+    const customerId = req.user._id;
+    await Cart.findOneAndDelete({ customer: customerId });
+    res.status(200).json({ message: "Cart cleared successfully." });
+  } catch (error) {
+    console.error("❌ clearCart error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
