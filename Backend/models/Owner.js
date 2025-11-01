@@ -11,6 +11,7 @@ const ownerSchema = new mongoose.Schema(
     tradingLicense: { type: String },
     companyVerified: { type: Boolean, default: false },
     completed: { type: Boolean, default: false },
+    accountNumber: { type: String },
     firstLogin: { type: Boolean, default: true },
   },
   { timestamps: true }
