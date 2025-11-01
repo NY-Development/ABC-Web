@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema(
@@ -24,6 +23,12 @@ const orderSchema = new mongoose.Schema(
       type: String,
       enum: ["pending", "in-progress", "delivered", "cancelled"],
       default: "pending",
+    },
+    estimatedCompletionTime: {
+      type: Date, // owner sets this when accepting order
+    },
+    customerAgreementTime: {
+      type: Date, // when customer agrees to owner's estimate
     },
   },
   { timestamps: true }

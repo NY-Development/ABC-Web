@@ -54,28 +54,68 @@ export const placeOrder = async (req, res) => {
 export const updateOrderStatus = async (req, res) => {
   try {
     const { orderId } = req.params;
-    const { status, estimatedTime } = req.body; // estimatedTime: time needed to bake
+    const { status, estimatedCompletionTime } = req.body; // Use an actual date/time
 
-    const order = await Order.findById(orderId).populate("customer").populate("product");
+    const order = await Order.findById(orderId)
+      .populate("customer")
+      .populate("product");
+
     if (!order) return res.status(404).json({ message: "Order not found." });
 
-    // Only owner can update
+    // Only owner can update this order
     if (String(order.owner) !== String(req.user._id)) {
       return res.status(403).json({ message: "Not authorized to update this order." });
     }
 
-    // Owner updates order status
+    // Update order
     order.status = status;
-    if (estimatedTime) order.estimatedTime = estimatedTime; // e.g. "2 hours"
+
+    if (estimatedCompletionTime) {
+      order.estimatedCompletionTime = new Date(estimatedCompletionTime);
+    }
+
     await order.save();
 
-    // Notify customer (later: send email, socket.io, or push)
     res.json({
       message: `Order ${status === "in-progress" ? "accepted" : "rejected"} successfully.`,
       order,
     });
   } catch (error) {
     console.error("❌ updateOrderStatus error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+
+/** =============== CUSTOMER CONFIRMS AGREEMENT =============== */
+export const confirmAgreement = async (req, res) => {
+  try {
+    const { orderId } = req.params;
+    const { agreed } = req.body;
+
+    const order = await Order.findById(orderId);
+    if (!order) return res.status(404).json({ message: "Order not found." });
+
+    if (String(order.customer) !== String(req.user._id))
+      return res.status(403).json({ message: "You are not authorized to confirm this order." });
+
+    if (!agreed) {
+      order.status = "cancelled";
+      await order.save();
+      return res.json({ message: "Order cancelled by customer.", order });
+    }
+
+    // Customer agrees
+    order.status = "in-progress";
+    order.customerAgreementTime = new Date();
+    await order.save();
+
+    res.json({
+      message: "Customer agreed to the time. Countdown started for payment.",
+      order,
+    });
+  } catch (error) {
+    console.error("❌ confirmAgreement error:", error);
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
