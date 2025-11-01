@@ -1,61 +1,51 @@
-// controllers/orderController.js
 import Order from "../models/Order.js";
+import Product from "../models/Product.js";
+import User from "../models/Users.js";
 
-export const createOrder = async (req, res) => {
+/** =============== CUSTOMER PLACES AN ORDER =============== */
+export const placeOrder = async (req, res) => {
   try {
-    const { bakeryId, productId, phoneNumber, date, messageOnCake } = req.body;
+    const { productId, ownerId, customerId, quantity, message, date, phoneNumber } = req.body;
 
-    // Validate
-    if (!bakeryId || !productId || !phoneNumber || !date) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Missing required fields" });
-    }
+    // Verify customer and owner exist
+    const customer = await User.findById(customerId);
+    const owner = await User.findById(ownerId);
+    if (!customer || customer.role !== "customer")
+      return res.status(403).json({ message: "Invalid customer." });
+    if (!owner || owner.role !== "owner")
+      return res.status(403).json({ message: "Invalid owner." });
 
-    // Create order
-    const newOrder = await Order.create({
-      bakeryId,
-      productId,
-      phoneNumber,
+    // Check product availability
+    const product = await Product.findById(productId);
+    if (!product || product.availableQuantity < quantity)
+      return res.status(400).json({ message: "Not enough stock available." });
+
+    const totalPrice = product.price * quantity;
+
+    const newOrder = new Order({
+      product: productId,
+      owner: ownerId,
+      customer: customerId,
+      quantity,
+      totalPrice,
+      message,
       date,
-      messageOnCake,
+      phoneNumber,
     });
+
+    await newOrder.save();
+
+    // Reduce product stock immediately (optional: only after payment if you want)
+    product.availableQuantity -= quantity;
+    if (product.availableQuantity <= 0) product.isActive = false;
+    await product.save();
 
     res.status(201).json({
-      success: true,
-      message: "Order placed successfully!",
+      message: "Order placed successfully. Awaiting owner approval.",
       order: newOrder,
     });
-  } catch (err) {
-    console.error("createOrder error:", err);
-    res.status(500).json({ message: "Server error" });
-  }
-};
-
-// Owner responds to order
-export const respondToOrder = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { status } = req.body; // 'accepted' or 'rejected'
-    const order = await Order.findByIdAndUpdate(id, { status }, { new: true });
-
-    if (!order) return res.status(404).json({ message: "Order not found" });
-
-    res.json({ message: `Order ${status}`, order });
   } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-
-// Frontend checks order status
-export const getOrderStatus = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const order = await Order.findById(id);
-    if (!order) return res.status(404).json({ message: "Order not found" });
-
-    res.json({ status: order.status });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("❌ placeOrder error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
