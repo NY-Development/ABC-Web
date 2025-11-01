@@ -20,8 +20,7 @@ app.use(passport.initialize());
 
 const allowedOrigins = [
   "http://localhost:5173", // local dev
-  "https://abc-beta.vercel.app", // your deployed frontend
-  "https://abc.vercel.app",
+  "https://adama-bakery.vercel.app" //deployed url
 ];
 
 app.use(
