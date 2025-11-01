@@ -124,7 +124,7 @@ export const confirmAgreement = async (req, res) => {
 export const markAsReady = async (req, res) => {
   try {
     const { orderId } = req.params;
-    const { pickupLocation, mapUrl } = req.body; // 👈 optional map URL
+    const { pickupLocation, mapUrl } = req.body; //  optional map URL
 
     const order = await Order.findById(orderId).populate("customer").populate("product");
     if (!order) return res.status(404).json({ message: "Order not found." });
@@ -134,7 +134,7 @@ export const markAsReady = async (req, res) => {
       return res.status(403).json({ message: "Not authorized to mark this order as ready." });
     }
 
-    // ✅ Ensure the order is in-progress before marking as ready
+    // Ensure the order is in-progress before marking as ready
     if (order.status !== "in-progress") {
       return res
         .status(400)

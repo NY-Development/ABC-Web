@@ -24,16 +24,19 @@ const orderSchema = new mongoose.Schema(
       enum: ["pending", "in-progress", "delivered", "cancelled"],
       default: "pending",
     },
-    estimatedCompletionTime: {
-      type: Date, // owner sets this when accepting order
-    },
-    customerAgreementTime: {
-      type: Date, // when customer agrees to owner's estimate
-    },
+    estimatedCompletionTime: { type: Date },
+    customerAgreementTime: { type: Date },
     pickupLocation: { type: String },
-    mapUrl: { type: String }, // optional Google Maps link
+    mapUrl: { type: String },
     readyAt: { type: Date },
 
+    //  Payment fields
+    payment: {
+      screenshotUrl: { type: String, default: "" },
+      isPaid: { type: Boolean, default: false },
+      paidAt: { type: Date },
+      confirmedByOwner: { type: Boolean, default: false },
+    },
   },
   { timestamps: true }
 );
