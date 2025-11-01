@@ -10,10 +10,15 @@ import {
   login,
   profile,
   logout,
+  getAllUsers,
+  getUserById,
 } from "../controllers/authController.js";
 import { protect } from "../middlewares/auth.js";
 
 const router = express.Router();
+
+router.get("/", getAllUsers);
+router.get("/:id", getUserById);
 
 router.post("/register", register);
 router.post("/verify-otp", verifyOtp);

@@ -1,4 +1,5 @@
 import User from "../models/Users.js";
+import Owner from "../models/Owner.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { sendEmail } from "../utils/email.js";
@@ -208,6 +209,50 @@ export const logout = async (req, res) => {
       success: false,
       message: 'Logout failed. Please try again.',
     });
+  }
+};
+
+
+// Get all users with owner info
+export const getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find().lean();
+
+    // Populate owner info for owner users
+    const usersWithOwnerInfo = await Promise.all(
+      users.map(async (user) => {
+        if (user.role === "owner") {
+          const ownerInfo = await Owner.findOne({ user: user._id }).lean();
+          return { ...user, ownerInfo };
+        }
+        return user;
+      })
+    );
+
+    res.status(200).json(usersWithOwnerInfo);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+// Get single user by ID with owner info
+export const getUserById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const user = await User.findById(id).lean();
+
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    let ownerInfo = null;
+    if (user.role === "owner") {
+      ownerInfo = await Owner.findOne({ user: user._id }).lean();
+    }
+
+    res.status(200).json({ ...user, ownerInfo });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
   }
 };
 
