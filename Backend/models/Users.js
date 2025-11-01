@@ -15,7 +15,7 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["customer", "owner", "admin"],
+      enum: ["customer", "owner", "admin", "delivery"],
       default: "customer",
     },
     googleId: { type: String, unique: true, sparse: true },
