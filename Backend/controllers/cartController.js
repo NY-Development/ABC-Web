@@ -41,3 +41,25 @@ export const addToCart = async (req, res) => {
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
+
+/** =============== GET CUSTOMER CART =============== */
+export const getCart = async (req, res) => {
+  try {
+    const customerId = req.user._id;
+
+    const cart = await Cart.findOne({ customer: customerId }).populate({
+      path: "items.product",
+      select: "name price image availableQuantity description",
+    });
+
+    if (!cart) return res.status(200).json({ message: "Cart is empty.", items: [] });
+
+    res.status(200).json({
+      message: "Cart fetched successfully.",
+      cart,
+    });
+  } catch (error) {
+    console.error("❌ getCart error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
