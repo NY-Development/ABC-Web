@@ -96,6 +96,54 @@ export const deleteUserAndRelatedData = async (req, res) => {
   }
 };
 
+
+export const deleteAllUsersAndRelatedData = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
+
+  try {
+    // Get all users
+    const users = await User.find().session(session);
+
+    for (const user of users) {
+      // 1️⃣ Delete owner-specific data
+      if (user.role === "owner") {
+        await Owner.deleteOne({ user: user._id }).session(session);
+
+        const products = await Product.find({ owner: user._id }).session(session);
+        const productIds = products.map((p) => p._id);
+
+        await Product.deleteMany({ owner: user._id }).session(session);
+        await Order.deleteMany({ product: { $in: productIds } }).session(session);
+        await Review.deleteMany({ product: { $in: productIds } }).session(session);
+      }
+
+      // 2️⃣ Delete customer-specific data
+      if (user.role === "customer") {
+        await Order.deleteMany({ customer: user._id }).session(session);
+        await Cart.deleteMany({ customer: user._id }).session(session);
+        await Review.deleteMany({ customer: user._id }).session(session);
+      }
+
+      // 3️⃣ Delete reviews where the user is owner
+      await Review.deleteMany({ owner: user._id }).session(session);
+
+      // 4️⃣ Delete the user
+      await User.deleteOne({ _id: user._id }).session(session);
+    }
+
+    await session.commitTransaction();
+    session.endSession();
+
+    res.status(200).json({ message: "All users and their related data deleted successfully" });
+  } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
 // Verify owner's company license
 export const verifyCompany = async (req, res) => {
   try {
