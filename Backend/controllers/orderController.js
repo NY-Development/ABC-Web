@@ -54,7 +54,7 @@ export const placeOrder = async (req, res) => {
 export const updateOrderStatus = async (req, res) => {
   try {
     const { orderId } = req.params;
-    const { status, estimatedCompletionTime } = req.body; // Use an actual date/time
+    const { status, estimatedCompletionTime } = req.body; // status expected: "in-progress" or "rejected"
 
     const order = await Order.findById(orderId)
       .populate("customer")
@@ -67,8 +67,13 @@ export const updateOrderStatus = async (req, res) => {
       return res.status(403).json({ message: "Not authorized to update this order." });
     }
 
-    // Update order
-    order.status = status;
+    if (status === "in-progress") {
+      // Owner accepted the order
+      order.status = "in-progress";
+    } else {
+      // Any other status from owner (like "rejected") is treated as cancelled
+      order.status = "cancelled";
+    }
 
     if (estimatedCompletionTime) {
       order.estimatedCompletionTime = new Date(estimatedCompletionTime);
@@ -77,7 +82,7 @@ export const updateOrderStatus = async (req, res) => {
     await order.save();
 
     res.json({
-      message: `Order ${status === "in-progress" ? "accepted" : "rejected"} successfully.`,
+      message: `Order has been ${order.status === "in-progress" ? "accepted" : "cancelled"} successfully.`,
       order,
     });
   } catch (error) {
@@ -85,6 +90,7 @@ export const updateOrderStatus = async (req, res) => {
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
+
 
 
 /** =============== CUSTOMER CONFIRMS AGREEMENT =============== */
