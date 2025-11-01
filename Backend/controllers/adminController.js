@@ -161,3 +161,53 @@ export const verifyCompany = async (req, res) => {
     res.status(500).json({ message: "Server error during verification" });
   }
 };
+
+
+/** =============== ADMIN: GET ALL PAYMENTS =============== */
+export const getAllPaymentsForAdmin = async (req, res) => {
+  try {
+    const role = req.user.role;
+
+    if (role !== "admin") {
+      return res.status(403).json({ message: "Only admins can view all payments." });
+    }
+
+    // Find all paid orders
+    const paidOrders = await Order.find({ "payment.isPaid": true })
+      .populate("customer", "name email phone")
+      .populate("owner", "name email phone")
+      .populate("product", "name price image")
+      .sort({ "payment.paidAt": -1 });
+
+    if (paidOrders.length === 0) {
+      return res.status(200).json({ message: "No payments found.", payments: [] });
+    }
+
+    // Format structured payment data
+    const payments = paidOrders.map((order) => ({
+      orderId: order._id,
+      productName: order.product?.name,
+      productImage: order.product?.image,
+      quantity: order.quantity,
+      totalPrice: order.totalPrice,
+      customerName: order.customer?.name,
+      customerEmail: order.customer?.email,
+      customerPhone: order.customer?.phone,
+      ownerName: order.owner?.name,
+      ownerEmail: order.owner?.email,
+      ownerPhone: order.owner?.phone,
+      paymentScreenshot: order.payment?.screenshotUrl,
+      paidAt: order.payment?.paidAt,
+      orderStatus: order.status,
+    }));
+
+    res.status(200).json({
+      message: "✅ All payments retrieved successfully.",
+      count: payments.length,
+      payments,
+    });
+  } catch (error) {
+    console.error("❌ getAllPaymentsForAdmin error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
