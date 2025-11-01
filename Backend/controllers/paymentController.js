@@ -52,3 +52,52 @@ export const uploadPaymentScreenshot = async (req, res) => {
   }
 };
 
+
+/** =============== OWNER: GET ALL PAYMENTS RECEIVED =============== */
+export const getPaymentsForOwner = async (req, res) => {
+  try {
+    const ownerId = req.user._id; // from JWT
+    const role = req.user.role;
+
+    if (role !== "owner") {
+      return res.status(403).json({ message: "Only owners can view payments." });
+    }
+
+    // Find all orders where this owner was paid
+    const paidOrders = await Order.find({
+      owner: ownerId,
+      "payment.isPaid": true,
+    })
+      .populate("customer", "name email phone")
+      .populate("product", "name price image")
+      .sort({ "payment.paidAt": -1 });
+
+    if (paidOrders.length === 0) {
+      return res.status(200).json({ message: "No completed payments yet.", payments: [] });
+    }
+
+    // Prepare structured data for response
+    const payments = paidOrders.map((order) => ({
+      orderId: order._id,
+      productName: order.product?.name,
+      productImage: order.product?.image,
+      quantity: order.quantity,
+      totalPrice: order.totalPrice,
+      customerName: order.customer?.name,
+      customerEmail: order.customer?.email,
+      customerPhone: order.customer?.phone,
+      paymentScreenshot: order.payment.screenshotUrl,
+      paidAt: order.payment.paidAt,
+      orderStatus: order.status,
+    }));
+
+    res.status(200).json({
+      message: "Payments retrieved successfully.",
+      count: payments.length,
+      payments,
+    });
+  } catch (error) {
+    console.error("❌ getPaymentsForOwner error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
