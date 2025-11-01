@@ -35,7 +35,7 @@ const orderSchema = new mongoose.Schema(
       screenshotUrl: { type: String, default: "" },
       isPaid: { type: Boolean, default: false },
       paidAt: { type: Date },
-      confirmedByOwner: { type: Boolean, default: false },
+      //confirmedByOwner: { type: Boolean, default: false },
     },
   },
   { timestamps: true }

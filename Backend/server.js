@@ -7,7 +7,7 @@ import authRoutes from "./routes/authRoutes.js";
 import ownerRoutes from "./routes/ownerRoutes.js";
 import bakeryRoutes from "./routes/bakeryRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
-//import paymentRoutes from "./routes/paymentRoutes.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
 
 dotenv.config();
 connectDB();
@@ -41,7 +41,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/owners", ownerRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/bakeries", bakeryRoutes);
-//app.use("/api/payments", paymentRoutes);
+app.use("/api/payments", paymentRoutes);
 
 app.get("/", (req, res) => {
   res.send("API is running...");

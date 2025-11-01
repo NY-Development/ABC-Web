@@ -1,20 +1,13 @@
-{/*import express from "express";
-import {
-  getPaymentInfo,
-  submitPayment,
-} from "../controllers/paymentController.js";
-import { protect } from "../middlewares/auth.js";
-import multer from "multer";
+import express from "express";
+
+import { protect } from "../middlewares/auth.js"; 
+import upload from "../middlewares/upload.js";
+import { uploadPaymentScreenshot } from "../controllers/paymentController.js";
 
 const router = express.Router();
-const upload = multer({ storage: multer.memoryStorage() });
 
-router.get("/:orderId", protect, getPaymentInfo);
-router.post(
-  "/",
-  protect,
-  upload.fields([{ name: "paymentImage", maxCount: 1 }]),
-  submitPayment
-);
+// Customer uploads payment screenshot
+router.post("/:orderId/payment", protect,upload.single("screenshoot"),uploadPaymentScreenshot);
 
-export default router; */}
+
+export default router;
