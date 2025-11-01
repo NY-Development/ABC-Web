@@ -82,3 +82,65 @@ export const getReviewsForOwner = async (req, res) => {
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
+
+/** =============== GET ALL REVIEWS (PUBLIC) =============== */
+export const getAllReviews = async (req, res) => {
+  try {
+    // Fetch all reviews with detailed information
+    const reviews = await Review.find()
+      .populate("customer", "name email isAccountVerified image")
+      .populate("owner", "name email role")
+      .populate("product", "name price image")
+      .sort({ createdAt: -1 });
+
+    if (!reviews || reviews.length === 0) {
+      return res.status(404).json({ message: "No reviews found." });
+    }
+
+    // Calculate overall average rating across all reviews
+    const avgRating =
+      reviews.length > 0
+        ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
+        : 0;
+
+    // Return all detailed reviews
+    res.status(200).json({
+      message: "All reviews fetched successfully.",
+      total: reviews.length,
+      averageRating: avgRating,
+      reviews: reviews.map((r) => ({
+        id: r._id,
+        rating: r.rating,
+        comment: r.comment,
+        createdAt: r.createdAt,
+        // Customer Info
+        customer: {
+          id: r.customer?._id,
+          name: r.customer?.name,
+          email: r.customer?.email,
+          image: r.customer?.image,
+          isAccountVerified: r.customer?.isAccountVerified,
+        },
+        // Owner Info
+        owner: {
+          id: r.owner?._id,
+          name: r.owner?.name,
+          email: r.owner?.email,
+          role: r.owner?.role,
+        },
+        // Product Info
+        product: r.product
+          ? {
+              id: r.product?._id,
+              name: r.product?.name,
+              price: r.product?.price,
+              image: r.product?.image,
+            }
+          : null,
+      })),
+    });
+  } catch (error) {
+    console.error("❌ getAllReviews error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
