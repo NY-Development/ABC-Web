@@ -63,3 +63,31 @@ export const getCart = async (req, res) => {
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
+
+/** =============== UPDATE ITEM QUANTITY =============== */
+export const updateCartItem = async (req, res) => {
+  try {
+    const customerId = req.user._id;
+    const { productId, quantity } = req.body;
+
+    const cart = await Cart.findOne({ customer: customerId });
+    if (!cart) return res.status(404).json({ message: "Cart not found." });
+
+    const item = cart.items.find((i) => String(i.product) === String(productId));
+    if (!item) return res.status(404).json({ message: "Product not found in cart." });
+
+    if (quantity <= 0) {
+      // Remove item
+      cart.items = cart.items.filter((i) => String(i.product) !== String(productId));
+    } else {
+      item.quantity = quantity;
+    }
+
+    await cart.save();
+
+    res.status(200).json({ message: "Cart updated successfully.", cart });
+  } catch (error) {
+    console.error("❌ updateCartItem error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};

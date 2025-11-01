@@ -3,6 +3,7 @@ import { protect } from "../middlewares/auth.js";
 import {
   addToCart,
   getCart,
+  updateCartItem,
 
 } from "../controllers/cartController.js";
 
@@ -10,7 +11,7 @@ const router = express.Router();
 
 router.post("/add", protect, addToCart);
 router.get("/my", protect, getCart);
-//router.put("/update", protect, updateCartItem);
+router.put("/update", protect, updateCartItem);
 //router.delete("/remove/:productId", protect, removeCartItem);
 //router.delete("/clear", protect, clearCart);
 
