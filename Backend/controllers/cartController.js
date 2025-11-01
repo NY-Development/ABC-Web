@@ -1,0 +1,43 @@
+import Cart from "../models/Cart.js";
+import Product from "../models/Product.js";
+
+/** =============== ADD ITEM TO CART =============== */
+export const addToCart = async (req, res) => {
+  try {
+    const customerId = req.user._id;
+    const { productId, quantity } = req.body;
+
+    const product = await Product.findById(productId);
+    if (!product || !product.isActive) {
+      return res.status(404).json({ message: "Product not found or unavailable." });
+    }
+
+    // Find or create cart
+    let cart = await Cart.findOne({ customer: customerId });
+
+    if (!cart) {
+      cart = new Cart({ customer: customerId, items: [] });
+    }
+
+    // Check if product already in cart
+    const existingItem = cart.items.find(
+      (item) => String(item.product) === String(productId)
+    );
+
+    if (existingItem) {
+      existingItem.quantity += quantity;
+    } else {
+      cart.items.push({ product: productId, quantity });
+    }
+
+    await cart.save();
+
+    res.status(200).json({
+      message: "Product added to cart successfully.",
+      cart,
+    });
+  } catch (error) {
+    console.error("❌ addToCart error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
