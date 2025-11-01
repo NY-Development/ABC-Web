@@ -12,6 +12,7 @@ const ownerSchema = new mongoose.Schema(
     companyVerified: { type: Boolean, default: false },
     completed: { type: Boolean, default: false },
     accountNumber: { type: String },
+    mapLocation: { type: String },
     firstLogin: { type: Boolean, default: true },
   },
   { timestamps: true }
