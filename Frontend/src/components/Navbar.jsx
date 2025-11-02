@@ -10,12 +10,18 @@ const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const {isOpen, setIsOpen} = useProfileModalStore();
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/');
-    setIsMenuOpen(false);
-  };
+    const handleLogout = () => {
+        setShowLogoutModal(true);
+        setIsMenuOpen(false);
+    };
+
+    const confirmLogout = () => {
+        logout();
+        navigate('/');
+        setShowLogoutModal(false);
+    };
 
   return (
     // Background changed to bg-orange-500, text is white for high contrast
@@ -138,6 +144,10 @@ const Navbar = () => {
               {/* Owner Mobile Links */}
               <button onClick={() => {setIsOpen(true); setIsMenuOpen(false)}} className="cp flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><User size={20} className="text-orange-500" /><span>Profile</span></button>
               <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><Mail size={20} className="text-orange-500" /><span>Contact</span></Link>
+              <Link to="/owner" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors">
+                <Store size={18} className="text-orange-500"/>
+                <span>Owner</span>
+              </Link>
               <Link to="/ordercenter" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><ShoppingBag size={20} className="text-orange-500" /><span>Manage Orders</span></Link>
               <button onClick={handleLogout} className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"><LogOut size={20} /><span>Logout</span></button>
             </>
@@ -153,6 +163,35 @@ const Navbar = () => {
         </div>
       </div>
       {isOpen && <Profile  onClose={() => setIsOpen(false)} user={user}/>}
+
+            {/* --- Logout Confirmation Modal --- */}
+            {showLogoutModal && (
+                <div className="fixed inset-0 flex items-center justify-center z-[9999] backdrop-blur-xs">
+                    <div className="bg-orange-500 dark:bg-white rounded-xl shadow-lg w-80 p-6 text-center space-y-4">
+                        <h2 className="text-lg font-bold text-white dark:text-orange-500">
+                            Confirm Logout
+                        </h2>
+                        <p className="text-sm text-gray-400 dark:text-orange-400">
+                            Are you sure you want to log out of your account?
+                        </p>
+                        <div className="flex justify-center gap-3 mt-4">
+                            <button
+                                onClick={() => setShowLogoutModal(false)}
+                                className="cp px-4 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium rounded-lg transition"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={confirmLogout}
+                                className="cp px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition flex items-center gap-1"
+                            >
+                                <LogOut className="w-4 h-4" />
+                                Log Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
     </nav>
   );
 };

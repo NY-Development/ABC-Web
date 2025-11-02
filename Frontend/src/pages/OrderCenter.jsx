@@ -108,7 +108,7 @@ const OrderCenter = () => {
         </header>
 
         {/* Tabs */}
-        <div className="flex justify-center space-x-2 sm:space-x-4 mb-10 p-1 bg-white rounded-full shadow-inner max-w-xl mx-auto border border-gray-100">
+        <div className="flex flex-wrap justify-center space-x-2 sm:space-x-4 mb-10 p-1 bg-white rounded-full shadow-inner max-w-xl mx-auto border border-gray-100">
           {["pending", "accepted", "ready", "rejected", "Notifications"].map((tab) => (
             <button
               key={tab}
