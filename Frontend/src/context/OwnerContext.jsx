@@ -1,5 +1,9 @@
 import React, { createContext, useState, useContext } from "react";
-import { createOwner, updateAdditionalInfo, getOwnerProfile } from "../services/owner";
+import {
+  updateOwnerAdditionalInfo,
+  addProduct, // can be used later
+  getOwnerProducts, // optional for owner dashboard
+} from "../services/owner";
 
 const OwnerContext = createContext();
 
@@ -8,12 +12,12 @@ export const OwnerProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Fetch owner profile
-  const fetchOwnerProfile = async () => {
+  // Fetch all products of the logged-in owner (used as "profile" data)
+  const fetchOwnerProfile = async (ownerId) => {
     setLoading(true);
     try {
-      const data = await getOwnerProfile();
-      setOwner(data.owner || null);
+      const data = await getOwnerProducts(ownerId);
+      setOwner(data?.owner || null);
       return data;
     } catch (err) {
       console.error(err);
@@ -24,35 +28,18 @@ export const OwnerProvider = ({ children }) => {
     }
   };
 
-  // Submit additional info (update existing)
+  // Update owner additional info (after signup)
   const submitAdditionalInfo = async (formData) => {
     setLoading(true);
     setError(null);
     try {
-      const data = await updateAdditionalInfo(formData);
-      setOwner(data.owner);
-      return { success: true, message: data.message };
+      const data = await updateOwnerAdditionalInfo(formData);
+      if (data.success) setOwner(data.owner);
+      return data;
     } catch (err) {
       console.error(err);
       setError(err.message || "Failed to update owner info");
       return { success: false, message: err.message || "Failed to update owner info" };
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Create new owner
-  const submitNewOwner = async (formData) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await createOwner(formData);
-      setOwner(data.owner);
-      return { success: true, message: data.message };
-    } catch (err) {
-      console.error(err);
-      setError(err.message || "Failed to create owner");
-      return { success: false, message: err.message || "Failed to create owner" };
     } finally {
       setLoading(false);
     }
@@ -64,7 +51,6 @@ export const OwnerProvider = ({ children }) => {
     error,
     fetchOwnerProfile,
     submitAdditionalInfo,
-    submitNewOwner,
   };
 
   return <OwnerContext.Provider value={value}>{children}</OwnerContext.Provider>;

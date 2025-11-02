@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const Order = () => {
+const OrderForm = () => {
   const [formData, setFormData] = useState({
     email: '',
     phone: '',
@@ -139,4 +139,4 @@ const Order = () => {
   );
 };
 
-export default Order;
+export default OrderForm;

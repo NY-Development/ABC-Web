@@ -18,7 +18,7 @@ const uploadToImageKit = async (file) => {
 export const updateOwnerAdditionalInfo = async (req, res) => {
   try {
     const userId = req.user._id; // protect middleware
-    const { branches, location, address, companyName ,accountNumber} = req.body;
+    const { branches, location, address, companyName ,accountNumber, mapLink} = req.body;
 
     // Find Owner document by user reference
     let owner = await Owner.findOne({ user: userId });
@@ -42,6 +42,7 @@ export const updateOwnerAdditionalInfo = async (req, res) => {
     owner.address = address || owner.address;
     owner.companyName = companyName || owner.companyName;
     owner.accountNumber = accountNumber || owner.accountNumber;
+    owner.mapLocation = mapLink|| owner.mapLocation;
     owner.completed = true;
     owner.firstLogin = false;
 

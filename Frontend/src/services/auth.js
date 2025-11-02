@@ -30,6 +30,12 @@ export const getUserProfile = async () => {
   return res.data;
 };
 
+// Get user profile
+export const getAllUserProfile = async () => {
+  const res = await API.get('/auth');
+  return res.data;
+};
+
 // Request password reset
 export const requestPasswordReset = async (emailData) => {
   const res = await API.post('/auth/request-password-reset', emailData);

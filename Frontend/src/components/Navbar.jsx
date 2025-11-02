@@ -3,12 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { Menu, X, User, ShoppingBag, Mail, LogIn, UserPlus, LogOut, Info, Store } from "lucide-react"; 
 import { useAuth } from "../context/AuthContext";
 import {useProfileModalStore} from "../store/Store";
+import Profile from "./Profile";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { user, logout } = useAuth(); // Keeping original AuthContext usage
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const {setIsOpen} = useProfileModalStore();
+  const {isOpen, setIsOpen} = useProfileModalStore();
 
   const handleLogout = () => {
     logout();
@@ -33,7 +34,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Links - Hidden on mobile, visible from md */}
-        <div className="space-x-8 hidden md:flex items-center">
+        <div className="space-x-8 hidden md:flex md:text-sm items-center">
           
           {user && user?.role === 'customer' ? (
             <>
@@ -50,7 +51,7 @@ const Navbar = () => {
                 <Mail size={18} />
                 <span>Contact</span>
               </Link>
-              <Link to="/orders" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+              <Link to="/clientorder" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 text-sm transition-colors">
                 <ShoppingBag size={18} />
                 <span>My Orders</span>
               </Link>
@@ -70,7 +71,11 @@ const Navbar = () => {
                 <Mail size={18} />
                 <span>Contact</span>
               </Link>
-              <Link to="/notification" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+              <Link to="/owner" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
+                <Store size={18} />
+                <span>Owner</span>
+              </Link>
+              <Link to="/ordercenter" className="flex items-center space-x-2 text-white font-medium hover:text-gray-900 text-sm transition-colors">
                 <ShoppingBag size={18} />
                 <span>Manage Orders</span>
               </Link>
@@ -120,12 +125,12 @@ const Navbar = () => {
             <>
               {/* Customer Mobile Links */}
               <button onClick={() => {setIsOpen(true); setIsMenuOpen(false)}} className="cp flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><User size={20} className="text-orange-500" /><span>Profile</span></button>
-              <Link to="/bakeries" className="cp flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors">
+              <Link to="/bakeries" onClick={() => setIsMenuOpen(false)} className="cp flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors">
                 <Store size={18} className="text-orange-500"/>
                 <span>Bakeries</span>
               </Link>
               <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><Mail size={20} className="text-orange-500" /><span>Contact</span></Link>
-              <Link to="/orders" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><ShoppingBag size={20} className="text-orange-500" /><span>My Orders</span></Link>
+              <Link to="/clientorder" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><ShoppingBag size={20} className="text-orange-500" /><span>My Orders</span></Link>
               <button onClick={handleLogout} className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"><LogOut size={20} /><span>Logout</span></button>
             </>
           ) : user?.role === 'owner' ? (
@@ -133,7 +138,7 @@ const Navbar = () => {
               {/* Owner Mobile Links */}
               <button onClick={() => {setIsOpen(true); setIsMenuOpen(false)}} className="cp flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><User size={20} className="text-orange-500" /><span>Profile</span></button>
               <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><Mail size={20} className="text-orange-500" /><span>Contact</span></Link>
-              <Link to="/orders" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><ShoppingBag size={20} className="text-orange-500" /><span>Manage Orders</span></Link>
+              <Link to="/ordercenter" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><ShoppingBag size={20} className="text-orange-500" /><span>Manage Orders</span></Link>
               <button onClick={handleLogout} className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"><LogOut size={20} /><span>Logout</span></button>
             </>
           ) : (
@@ -147,6 +152,7 @@ const Navbar = () => {
           )}
         </div>
       </div>
+      {isOpen && <Profile  onClose={() => setIsOpen(false)} user={user}/>}
     </nav>
   );
 };

@@ -23,7 +23,7 @@ const getStatusInfo = (status) => {
   }
 };
 
-const Orders = () => {
+const OrderCenter = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("pending");
@@ -266,4 +266,4 @@ const Orders = () => {
   );
 };
 
-export default Orders;
+export default OrderCenter;

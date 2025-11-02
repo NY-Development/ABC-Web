@@ -6,7 +6,7 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Order from "./pages/Order";
+import OrderForm from "./pages/OrderForm";
 import Contact from "./pages/Contact";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import Admin from "./pages/Admin";
@@ -18,10 +18,13 @@ import About from "./pages/About";
 import AdditionalInfo from "./pages/AdditionalInfo";
 import { OwnerProvider } from "./context/OwnerContext";
 import Owner from "./pages/Owner"
-import Orders from "./pages/Orders"
+import OrderCenter from "./pages/OrderCenter"
 import OwnerProfile from "./pages/OwnerProfile";
 import CustomerProfile from "./components/CustomerProfile";
 import OAuthSuccess from "./pages/OAuthSuccess";
+import ClientOrder from "./pages/ClientOrder";
+import OwnerProducts from "./pages/OwnerProducts";
+// import {Analytics} from "@vercel/analytics/react"
 
 const App = () => {
 
@@ -33,6 +36,7 @@ const App = () => {
       <AuthProvider>
         <OwnerProvider>
         <div className="min-h-screen bg-gray-50 flex flex-col">
+          {/* <Analytics /> */}
           <Navbar />
           <main className="flex-grow">
             <Routes>
@@ -50,8 +54,10 @@ const App = () => {
               {/* LOGGED IN USER */}
               <Route path="/oauth-success" element={<OAuthSuccess />} />
               <Route path="/owner" element={<Owner />} />
-              <Route path="/order" element={<Order />} />
-              <Route path="/notification" element={<Orders />} />
+              <Route path="/ownerproducts" element={<OwnerProducts />} />
+              <Route path="/orderForm" element={<OrderForm />} />
+              <Route path="/ordercenter" element={<OrderCenter />} />
+              <Route path="/clientorder" element={<ClientOrder />} />
               {/* {user ? <Route path="/owner" element={<Owner />} /> : <Route path="/login" element={<Login />} />}
               {user ? <Route path="/order" element={<Order />} /> : <Route path="/login" element={<Login />} />}
               {user ? <Route path="/notification" element={<Orders />} /> : <Route path="/login" element={<Login />} />} */}

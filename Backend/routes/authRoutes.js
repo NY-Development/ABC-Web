@@ -17,6 +17,7 @@ import { protect } from "../middlewares/auth.js";
 
 const router = express.Router();
 
+router.get("/profile", protect, profile);
 router.get("/", getAllUsers);
 router.get("/:id", getUserById);
 
@@ -26,7 +27,6 @@ router.post("/resend-otp", resendOtp);
 router.post("/request-password-reset", requestPasswordReset);
 router.post("/reset-password", resetPassword);
 router.post("/login", login);
-router.get("/profile", protect, profile);
 router.post("/logout", logout)
 
 // Start Google OAuth login

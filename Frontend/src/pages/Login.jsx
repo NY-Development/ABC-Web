@@ -8,7 +8,10 @@ import { FaGoogle } from "react-icons/fa";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [formData, setFormData] = useState({ email: "", password: "" });
+  const [formData, setFormData] = useState({ 
+    email: "", 
+    password: "" 
+  });
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -29,8 +32,10 @@ const Login = () => {
       }
 
       const destination =
-        loggedInUser.role === "owner"
-          ? "/owner/dashboard"
+        loggedInUser.role === "owner" && loggedInUser.firstLogin === true
+          ? "/additionalInfo"
+          : loggedInUser.role === "owner"
+          ? "/owner"
           : loggedInUser.role === "admin"
           ? "/admin"
           : "/bakeries";
