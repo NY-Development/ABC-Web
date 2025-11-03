@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import {useOrderModalStore} from "../store/orderModalStore";
+import { useOrderModalStore } from "../store/orderModalStore";
 import toast from "react-hot-toast";
 
 const OrderModal = () => {
@@ -10,15 +10,13 @@ const OrderModal = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    // Here, you’ll connect with your API using zustand later.
     console.log("Order submitted:", { ...form, product: selectedProduct });
     toast.success("✅ Order placed successfully!");
     closeModal();
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+    <div className="fixed inset-0 backdrop-blur-xs flex justify-center items-center z-50">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
         <button
           onClick={closeModal}
@@ -36,7 +34,9 @@ const OrderModal = () => {
           />
           <div>
             <h2 className="text-lg font-semibold">{selectedProduct.name}</h2>
-            <p className="text-orange-600 font-bold">${selectedProduct.price}</p>
+            <p className="text-orange-600 font-bold">
+              ${selectedProduct.price}
+            </p>
             <p className="text-gray-500 text-sm">
               {selectedProduct.stock > 0
                 ? `${selectedProduct.stock} available`
@@ -70,7 +70,9 @@ const OrderModal = () => {
               name="amount"
               min="1"
               value={form.amount}
-              onChange={(e) => setForm({ ...form, amount: e.target.value })}
+              onChange={(e) =>
+                setForm({ ...form, amount: Math.max(1, e.target.value) })
+              }
               className="w-full border rounded-lg p-2 mt-1 focus:ring-2 focus:ring-orange-500 outline-none"
               required
             />

@@ -24,7 +24,7 @@ const Footer = () => {
         </div>
 
         {/* Visit Us and Contact Info */}
-        <div className="flex flex-col items-center md:items-end mb-6 md:mb-0">
+        <div className="flex flex-col items-center mb-6 md:mb-0">
           <h3 className="text-xl font-bold mb-3">Contact Us</h3>
           
           <div className="flex items-center mb-1 hover:text-black">
@@ -38,7 +38,7 @@ const Footer = () => {
         </div>
         
         {/* Social Media Links */}
-        <div className="flex flex-col items-center md:items-end">
+        <div className="flex flex-col items-center">
           <p className="text-lg font-semibold mb-3">Follow Us</p>
           <div className="flex space-x-4">
             

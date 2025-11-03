@@ -33,3 +33,23 @@
     animation: bounce 2s infinite;
   }
 }
+
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bg-gray-900 {
+    background-color: #1a202c; /* Dark background */
+}
+
+.bg-white {
+    background-color: #ffffff; /* Light background */
+}
+
+.text-white {
+    color: #ffffff; /* White text */
+}
+
+.text-black {
+    color: #000000; /* Black text */
+}

@@ -3,18 +3,17 @@ import { toast } from "react-hot-toast";
 import { PlusCircle, Edit, Trash2, Upload, X } from "lucide-react";
 import { useProductStore } from "../store/productStore";
 import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../store/themeStore";
 
-// Initial state for the product form
 const initialFormData = {
   name: "",
   description: "",
   category: "Cookies",
   price: "",
-  stock: "",
+  availableQuantity: "",
   size: "",
   color: "",
   shape: "",
-  availableQuantity: "",
   image: null,
 };
 
@@ -29,6 +28,7 @@ const Owner = () => {
   } = useProductStore();
 
   const { user } = useAuth();
+  const { isDark } = useTheme();
 
   const [showForm, setShowForm] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -59,7 +59,6 @@ const Owner = () => {
     setFormData({
       ...product,
       price: product.price.toString(),
-      stock: product.stock.toString(),
       availableQuantity: product.availableQuantity.toString(),
       image: null,
     });
@@ -70,16 +69,12 @@ const Owner = () => {
     e.preventDefault();
     
     const formDataToSend = new FormData();
-    formDataToSend.append("ownerId", user._id); // Get ownerId from user
+    // formDataToSend.append("ownerId", user?._id);
     formDataToSend.append("name", formData.name);
     formDataToSend.append("description", formData.description);
     formDataToSend.append("category", formData.category);
     formDataToSend.append("price", formData.price);
-    formDataToSend.append("stock", formData.stock);
-    formDataToSend.append("size", formData.size);
-    formDataToSend.append("color", formData.color);
-    formDataToSend.append("shape", formData.shape);
-    formDataToSend.append("availableQuantity", formData.availableQuantity);
+    formDataToSend.append("availableQuantity", formData.availableQuantity); // Corrected
 
     if (formData.image) {
       formDataToSend.append("image", formData.image);
@@ -105,18 +100,20 @@ const Owner = () => {
     await removeProduct(id);
   };
 
-  const StockTag = ({ stock }) => {
+  const StockTag = ({ availableQuantity }) => {
     let color, text;
-    if (stock > 10) {
-      color = "bg-green-100 text-green-700";
-      text = `In Stock: ${stock}`;
-    } else if (stock > 0) {
-      color = "bg-yellow-100 text-yellow-700";
-      text = `Low Stock: ${stock}`;
+
+    if (availableQuantity === 0) {
+      color = "bg-gray-100 text-gray-700"; // Unavailable
+      text = "Unavailable";
+    } else if (availableQuantity > 10) {
+      color = "bg-green-100 text-green-700"; // In Stock
+      text = `In Stock: ${availableQuantity}`;
     } else {
-      color = "bg-red-100 text-red-700";
-      text = "Sold Out";
+      color = "bg-red-100 text-red-700"; // Low Stock
+      text = `Low Stock: ${availableQuantity}`;
     }
+
     return <span className={`text-sm font-semibold px-3 py-1 rounded-full ${color}`}>{text}</span>;
   };
 
@@ -131,7 +128,7 @@ const Owner = () => {
           <h2 className="text-4xl font-extrabold text-gray-900">
             Product <span className="text-orange-600">Inventory</span>
           </h2>
-          <button
+          {products?.length > 0 && <button
             onClick={() => {
                 closeForm();
                 setShowForm(true); 
@@ -141,7 +138,7 @@ const Owner = () => {
           >
             <PlusCircle size={20} />
             <span>Add New Product</span>
-          </button>
+          </button>}
         </div>
 
         {loading && products.length === 0 && (
@@ -151,10 +148,21 @@ const Owner = () => {
         )}
 
         {products?.length === 0 && !loading ? (
-          <div className="text-center py-20 bg-white rounded-xl shadow-md">
+          <div className="flex flex-col items-center space-y-4 justify-center py-20 px-4 bg-white rounded-xl shadow-md">
             <p className="text-xl font-medium text-gray-500">
               You have no products yet. Click "Add New Product" to start selling!
             </p>
+              {products?.length === 0 && <button
+                onClick={() => {
+                    closeForm();
+                    setShowForm(true); 
+                }}
+                className="cp flex items-center space-x-2 px-6 py-3 bg-orange-600 text-white rounded-full font-semibold shadow-lg hover:bg-orange-700 transition transform hover:scale-[1.02]"
+                disabled={loading}
+              >
+                <PlusCircle size={20} />
+                <span>Add New Product</span>
+              </button>}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
@@ -165,7 +173,7 @@ const Owner = () => {
               >
                 <div className="relative">
                   <img
-                    src={item?.image || "/placeholder.jpg"}
+                    src={item?.image || "/home.png"}
                     alt={item?.name}
                     className="h-60 w-full object-cover"
                   />
@@ -187,7 +195,7 @@ const Owner = () => {
                         ${item?.price}
                       </span>
                     </div>
-                    <StockTag stock={item?.stock} />
+                    <StockTag availableQuantity={item?.availableQuantity} />
                   </div>
 
                   <div className="mt-5 flex justify-end space-x-3">
@@ -200,12 +208,19 @@ const Owner = () => {
                       <Edit size={18} />
                     </button>
                     <button
-                      onClick={() => handleDelete(item._id)}
+                      onClick={() => handleDelete(item?._id)}
                       className="p-2 text-red-600 bg-red-50 rounded-full hover:bg-red-100 transition shadow-sm"
                       title="Delete Product"
                       disabled={loading}
                     >
                       <Trash2 size={18} />
+                    </button>
+                    <button
+                      className={`p-2 text-green-600 ${item?.availableQuantity === 0 ? 'bg-gray-300 cursor-not-allowed' : 'bg-green-50 hover:bg-green-100'} rounded-full transition shadow-sm`}
+                      title="Order Product"
+                      disabled={item?.availableQuantity === 0}
+                    >
+                      Order
                     </button>
                   </div>
                 </div>

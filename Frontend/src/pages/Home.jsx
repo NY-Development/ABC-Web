@@ -69,7 +69,7 @@ const Home = () => {
               <CakeCard 
                 title={product.title} 
                 description={product.description}
-                // Use product title for distinct placeholder images
+                urlLink={`/ownerproducts/:ownerID`}
                 imageUrl={product.img} 
                 user={user}
               />

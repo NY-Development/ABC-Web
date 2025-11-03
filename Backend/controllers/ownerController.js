@@ -61,19 +61,21 @@ export const updateOwnerAdditionalInfo = async (req, res) => {
 
 // Add a new product 
 export const addProduct = async (req, res) => {
+
   try {
-    const { ownerId, name, image, size, color, shape, availableQuantity, price, description } = req.body;
+    const ownerId = req.user._id;
+    const { name, size, color, shape, availableQuantity, price, description } = req.body;
 
     // Verify the owner exists and has "owner" role
     const owner = await User.findById(ownerId);
     if (!owner || owner.role !== "owner") {
       return res.status(403).json({ message: "Only owners can add products." });
     }
-
+    const imageUrl = await uploadToImageKit(req.file);
     const newProduct = new Product({
       owner: ownerId,
       name,
-      image,
+      image: imageUrl,
       size,
       color,
       shape,

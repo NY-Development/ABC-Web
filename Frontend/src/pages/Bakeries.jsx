@@ -56,7 +56,7 @@ const Bakeries = () => {
             {owners.map((owner) => (
               <BakeryCard
                 key={owner._id}
-                ownerId={owner.ownerInfo?._id} // 👈 Pass ownerInfo._id
+                ownerId={owner?._id} // 👈 Pass ownerInfo._id
                 company={{
                   companyName: owner.ownerInfo?.companyName,
                   companyLogo: owner.ownerInfo?.companyImage,

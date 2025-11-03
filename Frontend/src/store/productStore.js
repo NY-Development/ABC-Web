@@ -16,8 +16,8 @@ export const useProductStore = create((set, get) => ({
     set({ loading: true, error: null });
     try {
       const res = await getOwnerProducts(ownerId);
-      set({ products: re.products, loading: false });
-      console.log(res)
+      set({ products: res.products, loading: false });
+      console.log(res);
     } catch (error) {
       const msg = error.response?.data?.message || error.message;
       set({ error: msg, loading: false });
@@ -30,7 +30,6 @@ export const useProductStore = create((set, get) => ({
     try {
       const res = await addProduct(data);
       set((state) => ({ products: [...state.products, res.product], loading: false }));
-      toast.success("✅ Product added successfully!");
     } catch (error) {
       const msg = error.response?.data?.message || error.message;
       set({ loading: false });

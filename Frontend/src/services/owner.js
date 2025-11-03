@@ -25,10 +25,8 @@ export const updateOwnerAdditionalInfo = async (formData) => {
 // ============================
 export const addProduct = async (productData) => {
   try {
-    const { data } = await API.post("/owners/add", productData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
-    return { success: true, message: data.message, product: data.product };
+    const  res = await API.post("/owners/add", productData);
+    return { success: true, message: res.data.message, product: res.data.product };
   } catch (error) {
     console.error("addProduct error:", error);
     return {

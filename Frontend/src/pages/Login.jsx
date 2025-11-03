@@ -147,7 +147,7 @@ const Login = () => {
 
             <button
               type="submit"
-              className="cp w-full py-3 rounded-xl bg-orange-600 text-white text-lg font-bold transition-colors shadow-md hover:bg-orange-700 disabled:opacity-50 mt-8 flex items-center justify-center space-x-2"
+              className={`${loading ? 'cursor-not-allowed' : 'cp'} w-full py-3 rounded-xl bg-orange-600 text-white text-lg font-bold transition-colors shadow-md hover:bg-orange-700 disabled:opacity-50 mt-8 flex items-center justify-center space-x-2`}
               disabled={loading}
             >
               {loading ? (

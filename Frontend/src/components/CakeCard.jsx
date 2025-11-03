@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
  * @param {string} props.description - A brief description of the product.
  * @param {string} props.imageUrl - URL for the product image placeholder.
  */
-const CakeCard = ({ title, description, imageUrl, user }) => {
+const CakeCard = ({ title, description, urlLink, imageUrl, user }) => {
   return (
     <div className="bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-100 transform hover:scale-[1.02]">
       {/* Image Container */}
@@ -31,7 +31,7 @@ const CakeCard = ({ title, description, imageUrl, user }) => {
         <div className="flex justify-between items-center">
           <span className="text-2xl font-extrabold text-orange-600">ETB 350</span>
           <Link
-            to={user ? '/order' : 'login'}
+            to={user ? urlLink : 'login'}
             state={{from: "/home"}} 
             className="cp flex items-center bg-orange-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-orange-700 transition duration-300 shadow-md"
             aria-label={`Add ${title} to cart`}

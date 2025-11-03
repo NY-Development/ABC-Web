@@ -17,7 +17,7 @@ router.post(
   ]),
   updateOwnerAdditionalInfo
 );
-router.post("/add",protect, addProduct);
+router.post("/add",protect, upload.single("image"), addProduct);
 router.put("/update/:productId",protect, updateProduct);
 router.post("/reduce-stock", reduceStockOnOrder);// Reduce stock when order placed by customer
 router.get("/all", getAllProducts);// Get all products of owners 
