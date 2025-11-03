@@ -14,7 +14,8 @@ export const updateOwnerAdditionalInfo = async (formData) => {
     return {
       success: false,
       message:
-        error.response?.data?.message || "Failed to update owner information.",
+        error.response?.data?.message ||
+        "Failed to update owner information.",
     };
   }
 };
@@ -24,7 +25,9 @@ export const updateOwnerAdditionalInfo = async (formData) => {
 // ============================
 export const addProduct = async (productData) => {
   try {
-    const { data } = await API.post("/owners/add", productData);
+    const { data } = await API.post("/owners/add", productData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
     return { success: true, message: data.message, product: data.product };
   } catch (error) {
     console.error("addProduct error:", error);
@@ -76,7 +79,7 @@ export const reduceStockOnOrder = async (productId, quantity) => {
 export const getAllProducts = async () => {
   try {
     const { data } = await API.get("/owners/all");
-    return { success: true, products: data };
+    return { success: true, products: data.products || data };
   } catch (error) {
     console.error("getAllProducts error:", error);
     return {
@@ -92,7 +95,7 @@ export const getAllProducts = async () => {
 export const getOwnerProducts = async (ownerId) => {
   try {
     const { data } = await API.get(`/owners/my/${ownerId}`);
-    return { success: true, products: data };
+    return { success: true, products: data.products || data };
   } catch (error) {
     console.error("getOwnerProducts error:", error);
     return {
@@ -115,6 +118,24 @@ export const deleteProduct = async (productId) => {
     return {
       success: false,
       message: error.response?.data?.message || "Failed to delete product.",
+    };
+  }
+};
+
+// ============================
+// Get Owner Info by ID
+// (Useful for bakery details and public views)
+// ============================
+export const getOwnerById = async (ownerId) => {
+  try {
+    const { data } = await API.get(`/owners/info/${ownerId}`);
+    return { success: true, owner: data.owner || data };
+  } catch (error) {
+    console.error("getOwnerById error:", error);
+    return {
+      success: false,
+      message:
+        error.response?.data?.message || "Failed to fetch owner information.",
     };
   }
 };

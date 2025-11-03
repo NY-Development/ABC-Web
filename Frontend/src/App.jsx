@@ -32,7 +32,7 @@ const App = () => {
   
   return (
     <>
-      <Toaster position="top-right" reverseOrder={false} />
+      <Toaster position="center" reverseOrder={false} />
       <AuthProvider>
         <OwnerProvider>
         <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -54,7 +54,7 @@ const App = () => {
               {/* LOGGED IN USER */}
               <Route path="/oauth-success" element={<OAuthSuccess />} />
               <Route path="/owner" element={<Owner />} />
-              <Route path="/ownerproducts" element={<OwnerProducts />} />
+              <Route path="/ownerproducts/:id" element={<OwnerProducts />} />
               <Route path="/orderForm" element={<OrderForm />} />
               <Route path="/ordercenter" element={<OrderCenter />} />
               <Route path="/clientorder" element={<ClientOrder />} />

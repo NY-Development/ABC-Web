@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Menu, X, User, ShoppingBag, Mail, LogIn, UserPlus, LogOut, Info, Store } from "lucide-react"; 
 import { useAuth } from "../context/AuthContext";
-import {useProfileModalStore} from "../store/Store";
+import {useProfileModalStore} from "../store/profileModalStore";
 import Profile from "./Profile";
 
 //In the final part, Add Cart and Delivery to the navs and put all others in the MenuBurger other than the Profile and Theme.

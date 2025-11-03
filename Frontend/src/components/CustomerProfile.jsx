@@ -1,7 +1,7 @@
 import React from 'react';
 import Profile from '../components/Profile';
 import { useAuth } from '../context/AuthContext';
-import {useProfileModalStore} from '../store/Store';
+import {useProfileModalStore} from '../store/profileModalStore';
 
 const CustomerProfile = () => {
   const { isOpen, setIsOpen } = useProfileModalStore(); // Use Zustand store
