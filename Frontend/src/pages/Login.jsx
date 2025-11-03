@@ -32,7 +32,7 @@ const Login = () => {
       }
 
       const destination =
-        loggedInUser.role === "owner" && loggedInUser.firstLogin === true
+        loggedInUser.role === "owner" && loggedInUser?.ownerInfo?.firstLogin === false
           ? "/additionalInfo"
           : loggedInUser.role === "owner"
           ? "/owner"

@@ -166,7 +166,7 @@ export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const user = await User.findOne({ email});
+    const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "User not found" });
 
     if (!user.isAccountVerified) {
@@ -180,7 +180,12 @@ export const login = async (req, res) => {
       expiresIn: "7d",
     });
 
-    res.json({ token, user });
+    let ownerInfo = null;
+    if (user.role === "owner") {
+      ownerInfo = await Owner.findOne({ user: user._id }).lean();
+    }
+
+    res.json({ token, user: { ...user.toObject(), ownerInfo } });
   } catch (err) {
     res.status(500).json({ message: "Server error" });
   }

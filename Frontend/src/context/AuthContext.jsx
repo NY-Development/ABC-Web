@@ -15,74 +15,20 @@ export const AuthProvider = ({ children }) => {
     // Initialized state is good for preventing double-fetch on strict mode mounts.
     const [initialized, setInitialized] = useState(false); 
 
-    // --- Centralized profile fetcher for persistence ---
-    // NOTE: If getUserProfile in your service requires the token as an argument, 
-    // you must pass it the token from localStorage here.
-    const fetchProfile = useCallback(async () => {
-        const token = localStorage.getItem("token");
-        if (!token) {
-            setUser(null);
-            setLoading(false);
-            setInitialized(true);
-            return;
-        }
-
-        setLoading(true);
-        try {
-            // 💡 CRITICAL FIX: The getUserProfile service function MUST be able 
-            // to retrieve and use the token from the request headers (via an Axios interceptor) 
-            // OR you must pass the token as an argument if your service requires it: 
-            // const profile = await getUserProfile(token); 
-
-            const profile = await getUserProfile(); 
-            setUser(profile);
-        } catch (error) {
-            console.error("Failed to fetch profile. Token invalid or expired.", error);
-            localStorage.removeItem("token");
-            setUser(null);
-        } finally {
-            setLoading(false);
-            setInitialized(true);
-        }
-    }, []);
-
-    // --- Fetch profile once on mount ---
-    useEffect(() => {
-        // Run fetchProfile only once
-        if (!initialized) {
-            fetchProfile();
-        }
-    }, [initialized, fetchProfile]);
-
-
-    // 🛑 REMOVED setTokenAndFetchUser as it was calling an undefined function
-
     const register = async (userData) => {
-
         setLoading(true);
-
         setError(null);
 
         try {
-
             const res = await registerUser(userData);
-
             return { success: true, message: res.message };
-
         } catch (error) {
-
             console.error('Registration failed:', error);
-
             const message = error.response?.data?.message || 'Registration failed. Please try again.';
-
             setError(message);
-
             return { success: false, message };
-
         } finally {
-
             setLoading(false);
-
         }
 
     };
@@ -118,6 +64,37 @@ export const AuthProvider = ({ children }) => {
             setUser(null);
         }
     };
+
+    const fetchProfile = useCallback(async () => {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            setUser(null);
+            setLoading(false);
+            setInitialized(true);
+            return;
+        }
+
+        setLoading(true);
+        try {
+            const profile = await getUserProfile(); 
+            setUser(profile);
+        } catch (error) {
+            console.error("Failed to fetch profile. Token invalid or expired.", error);
+            localStorage.removeItem("token");
+            setUser(null);
+        } finally {
+            setLoading(false);
+            setInitialized(true);
+        }
+    }, []);
+
+    // --- Fetch profile once on mount ---
+    useEffect(() => {
+        // Run fetchProfile only once
+        if (!initialized) {
+            fetchProfile();
+        }
+    }, [initialized, fetchProfile]);
 
     const value = {
         user,

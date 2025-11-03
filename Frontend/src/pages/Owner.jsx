@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { toast } from "react-hot-toast";
 import { PlusCircle, Edit, Trash2, Upload, X } from "lucide-react";
 import { useProductStore } from "../store/useProductStore";
-import { useAuth } from "../context/AuthContext"; // Correctly imported
+import { useAuth } from "../context/AuthContext"
 
 // Initial state for the product form
 const initialFormData = {
@@ -142,7 +142,7 @@ const Owner = () => {
   // You might also want to add a check for 'user' being null/undefined 
   // and display a loading spinner or redirect to login.
   if (!user) {
-    return <div className="text-center py-20 text-gray-600">Loading user data...</div>;
+    return <div className="text-center py-20 text-gray-600 animate-pulse font-bold">Loading user data...</div>;
   }
   
   return (

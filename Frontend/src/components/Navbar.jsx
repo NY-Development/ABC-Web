@@ -5,6 +5,8 @@ import { useAuth } from "../context/AuthContext";
 import {useProfileModalStore} from "../store/Store";
 import Profile from "./Profile";
 
+//In the final part, Add Cart and Delivery to the navs and put all others in the MenuBurger other than the Profile and Theme.
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user, logout } = useAuth();

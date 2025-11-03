@@ -44,7 +44,7 @@ export const updateOwnerAdditionalInfo = async (req, res) => {
     owner.accountNumber = accountNumber || owner.accountNumber;
     owner.mapLocation = mapLink|| owner.mapLocation;
     owner.completed = true;
-    owner.firstLogin = false;
+    owner.firstLogin = true;
 
     await owner.save();
 

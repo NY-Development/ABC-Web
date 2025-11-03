@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { getAllUserProfile } from "../services/auth";
 import { Loader2, Store } from "lucide-react"; 
-import ProductCard from "../components/ProductCard";
+import BakeryCard from "../components/BakeryCard";
 
 const Bakeries = () => {
   const [owners, setOwners] = useState([]);
@@ -51,7 +51,7 @@ const Bakeries = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {owners.map((owner) => (
-              <ProductCard
+              <BakeryCard
                 key={owner._id}
                 company={{
                   companyName: owner.ownerInfo?.companyName,
@@ -65,7 +65,7 @@ const Bakeries = () => {
                   mapLocation: owner.ownerInfo?.mapLocation,
                   description: owner.ownerInfo?.description,
                   website: owner.ownerInfo?.website, // Added website back
-                  establishedYear: owner.ownerInfo?.createdAt ? new Date(owner.ownerInfo.createdAt).getFullYear() : 'N/A',
+                  establishedYear:  owner.ownerInfo?.createdAt ? new Date(owner.ownerInfo.createdAt).getFullYear() : 'N/A',
                   owner: owner.name,
                   // account: owner.ownerInfo?.accountNumber, // Keep private, not for public display
                 }}
