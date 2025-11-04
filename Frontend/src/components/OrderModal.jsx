@@ -1,101 +1,151 @@
+// components/OrderModal.jsx
 import React, { useState } from "react";
-import { useOrderModalStore } from "../store/orderModalStore";
-import toast from "react-hot-toast";
+import { X, Loader2, ShoppingBag } from "lucide-react";
+import { toast } from "react-hot-toast";
+import {useOrderStore} from "../store/orderStore";
 
-const OrderModal = () => {
-  const { selectedProduct, isModalOpen, closeModal } = useOrderModalStore();
-  const [form, setForm] = useState({ message: "", size: "", amount: 1 });
+const OrderModal = ({ isOpen, onClose, product, ownerId }) => {
+  const [form, setForm] = useState({
+    quantity: 1,
+    deliveryOption: "pickup",
+    notes: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const {placeOrder} = useOrderStore();
 
-  if (!isModalOpen || !selectedProduct) return null;
+  if (!isOpen || !product) return null;
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Order submitted:", { ...form, product: selectedProduct });
-    toast.success("✅ Order placed successfully!");
-    closeModal();
+    setLoading(true);
+
+    try {
+      const orderData = {
+        productId: product._id,
+        ownerId,
+        quantity: Number(form.quantity),
+        deliveryOption: form.deliveryOption,
+        notes: form.notes.trim(),
+      };
+
+      const res = await placeOrder(orderData);
+      toast.success(res.message || "Order placed successfully!");
+
+      setLoading(false);
+      onClose(); // Close modal
+    } catch (error) {
+      console.error("Order creation error:", error);
+      toast.error(error.response?.data?.message || "Failed to place order");
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="fixed inset-0 backdrop-blur-xs flex justify-center items-center z-50">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
-        <button
-          onClick={closeModal}
-          className="absolute top-3 right-3 text-gray-500 hover:text-gray-800"
-        >
-          ✖
-        </button>
+    <div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50 p-4">
+      <div className="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden animate-fadeIn">
+        {/* Header */}
+        <div className="flex justify-between items-center px-6 py-4 border-b border-gray-200">
+          <h2 className="text-xl font-semibold flex items-center gap-2 text-gray-800">
+            <ShoppingBag className="text-orange-600" size={22} />
+            Place Your Order
+          </h2>
+          <button
+            onClick={onClose}
+            className="text-gray-500 hover:text-gray-700 transition"
+          >
+            <X size={22} />
+          </button>
+        </div>
 
-        {/* Product Info */}
-        <div className="flex items-center gap-4 mb-4">
+        {/* Product Details */}
+        <div className="px-6 py-4 border-b border-gray-100 flex gap-4">
           <img
-            src={selectedProduct.image || "/placeholder.jpg"}
-            alt={selectedProduct.name}
-            className="w-20 h-20 object-cover rounded-lg"
+            src={product.image}
+            alt={product.name}
+            className="w-24 h-24 object-cover rounded-lg border border-gray-200"
           />
           <div>
-            <h2 className="text-lg font-semibold">{selectedProduct.name}</h2>
-            <p className="text-orange-600 font-bold">
-              ${selectedProduct.price}
+            <h3 className="text-lg font-bold text-gray-900">{product.name}</h3>
+            <p className="text-sm text-gray-600 line-clamp-2">
+              {product.description || "No description available."}
             </p>
-            <p className="text-gray-500 text-sm">
-              {selectedProduct.stock > 0
-                ? `${selectedProduct.stock} available`
-                : "Out of stock"}
+            <p className="text-orange-600 font-semibold mt-2">
+              ${product.price.toFixed(2)}
             </p>
           </div>
         </div>
 
-        {/* Order Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="px-6 py-4 space-y-4">
+          {/* Quantity */}
           <div>
-            <label className="text-sm font-medium text-gray-700">Size</label>
-            <select
-              name="size"
-              value={form.size}
-              onChange={(e) => setForm({ ...form, size: e.target.value })}
-              className="w-full border rounded-lg p-2 mt-1 focus:ring-2 focus:ring-orange-500 outline-none"
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Quantity
+            </label>
+            <input
+              type="number"
+              name="quantity"
+              min="1"
+              value={form.quantity}
+              onChange={handleChange}
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
               required
+            />
+          </div>
+
+          {/* Delivery Option */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Delivery Option
+            </label>
+            <select
+              name="deliveryOption"
+              value={form.deliveryOption}
+              onChange={handleChange}
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
             >
-              <option value="">Select size</option>
-              <option value="small">Small</option>
-              <option value="medium">Medium</option>
-              <option value="large">Large</option>
+              <option value="pickup">Pickup</option>
+              <option value="delivery">Delivery</option>
             </select>
           </div>
 
+          {/* Notes */}
           <div>
-            <label className="text-sm font-medium text-gray-700">Amount</label>
-            <input
-              type="number"
-              name="amount"
-              min="1"
-              value={form.amount}
-              onChange={(e) =>
-                setForm({ ...form, amount: Math.max(1, e.target.value) })
-              }
-              className="w-full border rounded-lg p-2 mt-1 focus:ring-2 focus:ring-orange-500 outline-none"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="text-sm font-medium text-gray-700">Message</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Notes (optional)
+            </label>
             <textarea
-              name="message"
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-              placeholder="Write a short message..."
-              className="w-full border rounded-lg p-2 mt-1 focus:ring-2 focus:ring-orange-500 outline-none resize-none"
+              name="notes"
+              value={form.notes}
+              onChange={handleChange}
               rows={3}
-            />
+              placeholder="Add any special request..."
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
+            ></textarea>
           </div>
 
-          <button
-            type="submit"
-            className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg font-medium transition-all"
-          >
-            Submit Order
-          </button>
+          {/* Submit */}
+          <div className="pt-3">
+            <button
+              type="submit"
+              disabled={loading}
+              className="cp w-full flex justify-center items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-semibold py-2.5 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? (
+                <>
+                  <Loader2 size={18} className="animate-spin" />
+                  Processing...
+                </>
+              ) : (
+                "Confirm Order"
+              )}
+            </button>
+          </div>
         </form>
       </div>
     </div>

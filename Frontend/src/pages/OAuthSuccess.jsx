@@ -54,7 +54,7 @@ const OAuthSuccess = () => {
   const success = countdown === 0 || (!loading && user && hasStarted.current);
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-screen bg-gradient-to-br from-orange-50 via-pink-50 to-white">
+    <div className="flex flex-col justify-center items-center min-h-screen bg-gradient-to-br from-orange-50 via-orange-50 to-white">
       <div className="text-center p-8 bg-white rounded-2xl shadow-2xl w-full max-w-sm border border-orange-100 animate-in fade-in duration-500">
 
         {/* Status Icon */}
@@ -77,7 +77,7 @@ const OAuthSuccess = () => {
         {user && !loading && (
           <p className="text-xl text-gray-700 font-medium mb-3">
             Welcome,{" "}
-            <span className="text-pink-600 capitalize">
+            <span className="text-orange-600 capitalize">
               {user.name || "User"}
             </span>
           </p>
@@ -102,7 +102,7 @@ const OAuthSuccess = () => {
             className={`h-full transition-all duration-1000 ease-linear ${
               success
                 ? "bg-gradient-to-r from-green-400 via-green-500 to-green-600"
-                : "bg-gradient-to-r from-orange-400 via-pink-500 to-red-500 animate-pulse"
+                : "bg-gradient-to-r from-orange-400 via-orange-500 to-red-500 animate-pulse"
             }`}
             style={{ width: `${percentage}%` }}
           ></div>
@@ -123,7 +123,7 @@ const OAuthSuccess = () => {
               }
             }}
             disabled={!user || loading}
-            className="mt-6 w-full py-3 bg-pink-600 text-white font-semibold rounded-xl shadow-lg hover:bg-pink-700 transition-all duration-300 hover:scale-105 disabled:bg-gray-400"
+            className="mt-6 w-full py-3 bg-orange-600 text-white font-semibold rounded-xl shadow-lg hover:bg-orange-700 transition-all duration-300 hover:scale-105 disabled:bg-gray-400"
           >
             Click to Redirect Now
           </button>

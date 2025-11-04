@@ -1,52 +1,83 @@
-import React, { useEffect } from "react";
-import { useProductStore } from "../store/productStore";
-import ProductCard from "../components/ProductCard";
-import { Loader2 } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import React, { useEffect, useState } from "react";
+import { getOwnerProducts } from "../services/owner";
 import { useParams } from "react-router-dom";
+import ProductCard from "../components/ProductCard";
+import OrderModal from "../components/OrderModal";
+import { Loader } from "lucide-react";
+
+const categories = [
+  "Cake",
+  "Bread",
+  "Cookies",
+  "Cupcake",
+  "Dessert",
+  "Snacks",
+];
 
 const OwnerProducts = () => {
-  const { user } = useAuth();
-  const { products, loading, fetchOwnerProducts, removeProduct } = useProductStore();
-  const {id} = useParams();
+  const { id } = useParams();
+  const [products, setProducts] = useState([]);
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [loading, setLoading] = useState(false);
+
+  const fetchOwnerProducts = async (ownerId) => {
+    setLoading(true);
+    const res = await getOwnerProducts(ownerId);
+    if (res.success) setProducts(res.products);
+    setLoading(false);
+  };
 
   useEffect(() => {
     if (id) fetchOwnerProducts(id);
-  }, [user]);
+  }, [id]);
 
-  const handleEdit = (product) => {
-    // open edit modal or navigate to edit page
-    console.log("Edit:", product);
-  };
-
-  const handleDelete = async (id) => {
-    if (window.confirm("Are you sure you want to delete this product?")) {
-      await removeProduct(id);
-    }
-  };
+  const filteredProducts =
+    activeCategory === "All"
+      ? products
+      : products.filter(
+          (p) =>
+            p.category?.toLowerCase().trim() ===
+            activeCategory.toLowerCase().trim()
+        );
 
   return (
     <div className="p-6">
-      <h2 className="text-2xl font-bold text-gray-800 mb-4">My Products({products?.length})</h2>
+      <h1 className="text-2xl font-semibold mb-4">Your Products</h1>
 
+      {/* Category Filter */}
+      <div className="flex flex-wrap gap-3 mb-6">
+        {["All", ...categories].map((category) => (
+          <button
+            key={category}
+            onClick={() => setActiveCategory(category)}
+            className={`cp px-4 py-2 rounded-full border transition ${
+              activeCategory === category
+                ? "bg-orange-500 text-white border-orange-500"
+                : "bg-white text-gray-700 hover:bg-orange-100"
+            }`}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      {/* Products */}
       {loading ? (
-        <div className="flex justify-center items-center h-40">
-          <Loader2 className="animate-spin text-gray-600" size={30} />
+        <div className="flex justify-center items-center h-48">
+          <Loader className="animate-spin text-orange-500" size={32} />
         </div>
-      ) : products?.length === 0 ? (
-        <p className="text-gray-500">No products yet.</p>
-      ) : (
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          {products?.map((product) => (
-            <ProductCard
-              key={product._id}
-              product={product}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-            />
+      ) : filteredProducts.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {filteredProducts.map((product) => (
+            <ProductCard key={product._id} product={product} />
           ))}
         </div>
+      ) : (
+        <p className="text-gray-500 text-center">No products found.</p>
       )}
+
+      {/* Order Modal */}
+      <OrderModal />
     </div>
   );
 };

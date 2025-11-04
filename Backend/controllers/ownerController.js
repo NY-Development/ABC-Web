@@ -59,22 +59,23 @@ export const updateOwnerAdditionalInfo = async (req, res) => {
   }
 };
 
-// Add a new product 
-export const addProduct = async (req, res) => {
 
+// ================== Add Product ==================
+export const addProduct = async (req, res) => {
   try {
     const ownerId = req.user._id;
-    const { name, size, color, shape, availableQuantity, price, description } = req.body;
+    const { name, category, size, color, shape, availableQuantity, price, description } = req.body;
 
-    // Verify the owner exists and has "owner" role
     const owner = await User.findById(ownerId);
     if (!owner || owner.role !== "owner") {
       return res.status(403).json({ message: "Only owners can add products." });
     }
-    const imageUrl = await uploadToImageKit(req.file);
+
+    const imageUrl = await uploadToImageKit(req.file);
     const newProduct = new Product({
       owner: ownerId,
       name,
+      category,
       image: imageUrl,
       size,
       color,
@@ -86,11 +87,10 @@ export const addProduct = async (req, res) => {
     });
 
     await newProduct.save();
-
     res.status(201).json({ message: "Product added successfully.", product: newProduct });
   } catch (error) {
     console.error("Error adding product:", error);
-    res.status(500).json({ message: "Server error.", error: error.message });
+    res.status(500).json({ message: "Failed to add product." });
   }
 };
 
@@ -98,7 +98,8 @@ export const addProduct = async (req, res) => {
 export const updateProduct = async (req, res) => {
   try {
     const { productId } = req.params;
-    const { ownerId, image, availableQuantity, name, size, color, shape, price, description } = req.body;
+    const ownerId = req.user._id
+    const { category, image, availableQuantity, name, size, color, shape, price, description } = req.body;
 
     const product = await Product.findById(productId);
     if (!product) return res.status(404).json({ message: "Product not found." });
@@ -109,10 +110,12 @@ export const updateProduct = async (req, res) => {
     }
 
     // Update fields
-    if (image) product.image = image;
+    const imageUrl = await uploadToImageKit(req.file);
+    if (image) product.image = imageUrl;
     if (availableQuantity !== undefined) product.availableQuantity = availableQuantity;
     if (name) product.name = name;
     if (size) product.size = size;
+    if (category) product.category = category;
     if (color) product.color = color;
     if (shape) product.shape = shape;
     if (price) product.price = price;

@@ -1,54 +1,36 @@
 import React from "react";
-import { Package, Cake } from "lucide-react";
-import useOrderModalStore from "../store/orderModalStore";
+import { ShoppingCart, Tag } from "lucide-react";
+import  useOrderModalStore  from "../store/orderModalStore";
 
 const ProductCard = ({ product }) => {
   const { openModal } = useOrderModalStore();
 
   return (
-    <div className="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-xl transition p-4 flex flex-col border border-pink-200">
-      {/* Product Image */}
-      <div className="relative w-full h-48 bg-gray-100 rounded-lg overflow-hidden">
-        <img
-          src={product?.image || "/placeholder.jpg"}
-          alt={product?.name}
-          className="object-cover w-full h-full"
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src = `https://placehold.co/400x300/F472B6/FFFFFF?text=${product.name.replace(
-              /\s/g,
-              "+"
-            )}`;
-          }}
-        />
-      </div>
+    <div className="bg-white rounded-2xl shadow-md hover:shadow-lg transition p-4 flex flex-col justify-between">
+      <img
+        src={product.image || "/placeholder.jpg"}
+        alt={product.name}
+        className="w-full h-48 object-cover rounded-lg"
+      />
+      <div className="mt-3">
+        <h3 className="text-lg font-semibold">{product.name}</h3>
+        <p className="text-sm text-gray-600 truncate">{product.description}</p>
 
-      {/* Product Details */}
-      <div className="flex-1 mt-3 space-y-2">
-        <h3 className="font-semibold text-lg text-gray-800 truncate">
-          {product?.name}
-        </h3>
-        <p className="text-sm text-gray-600 line-clamp-2">
-          {product?.description || "No description available."}
-        </p>
-
-        <div className="flex justify-between items-center mt-2">
-          <span className="font-semibold text-green-600 text-lg">
-            ${product?.price.toFixed(2)}
-          </span>
+        <div className="flex items-center justify-between mt-3">
           <div className="flex items-center gap-1 text-sm text-gray-500">
-            <Package size={14} />
-            <span>{product?.availableQuantity}</span>
+            <Tag size={14} />
+            <span>{product.category || "Uncategorized"}</span>
           </div>
+          <span className="font-bold text-orange-600">Br {product.price}</span>
         </div>
       </div>
 
-      {/* Order Button */}
       <button
         onClick={() => openModal(product)}
-        className="cp mt-4 w-full py-2 bg-orange-500 text-white rounded-lg shadow-md hover:bg-orange-600 transition transform active:scale-95"
+        className="cp mt-4 flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg transition"
       >
-        <Cake size={16} className="inline-block mr-2" /> Order Now
+        <ShoppingCart size={16} />
+        Order Now
       </button>
     </div>
   );

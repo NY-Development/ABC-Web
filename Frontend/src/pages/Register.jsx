@@ -179,7 +179,7 @@ const Register = () => {
           </form>
           
           {formData.role === 'owner' && <div className="flex justify-center space-x-6 my-6">
-            {/* <button onClick={() => handleSocialSignup('Facebook')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-white text-xl transition-all shadow-md hover:shadow-lg border border-gray-200 text-blue-600 hover:bg-blue-600 hover:text-white">
+            {/* <button onClick={() => handleSocialSignup('Facebook')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-white text-xl transition-all shadow-md hover:shadow-lg border border-gray-200 text-orange-600 hover:bg-orange-600 hover:text-white">
               <Facebook size={24} />
             </button> */}
             <button onClick={() => handleSocialSignup('Google')} className="w-full flex items-center justify-center space-x-3 py-3 rounded-xl border border-gray-300 cp hover:bg-orange-600 hover:text-white transition">
@@ -188,7 +188,7 @@ const Register = () => {
               Continue with Google
             </span>
             </button>
-            {/* <button onClick={() => handleSocialSignup('Instagram')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-white text-xl transition-all shadow-md hover:shadow-lg border border-gray-200 text-pink-600 hover:bg-pink-600 hover:text-white">
+            {/* <button onClick={() => handleSocialSignup('Instagram')} className="cp flex items-center justify-center w-12 h-12 rounded-full bg-white text-xl transition-all shadow-md hover:shadow-lg border border-gray-200 text-orange-600 hover:bg-orange-600 hover:text-white">
               <Instagram size={24} />
             </button> */}
           </div>}

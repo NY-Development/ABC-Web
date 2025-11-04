@@ -7,7 +7,6 @@ const Bakeries = () => {
   const [owners, setOwners] = useState([]);
   const [loading, setLoading] = useState(true);
 
-
   useEffect(() => {
     const fetchOwners = async () => {
       try {
@@ -34,7 +33,7 @@ const Bakeries = () => {
             Explore Our <span className="text-orange-600">Bakery Partners</span>
           </h1>
           <p className="mt-3 text-xl text-gray-500">
-            Discover delightful treats from our top rated owners and bakeries.
+            Discover delightful treats from our top-rated owners and bakeries.
           </p>
         </header>
 
@@ -52,11 +51,11 @@ const Bakeries = () => {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {owners.map((owner) => (
               <BakeryCard
                 key={owner._id}
-                ownerId={owner?._id} // 👈 Pass ownerInfo._id
+                ownerId={owner._id}
                 company={{
                   companyName: owner.ownerInfo?.companyName,
                   companyLogo: owner.ownerInfo?.companyImage,

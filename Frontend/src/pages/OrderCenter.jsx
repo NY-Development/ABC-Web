@@ -11,7 +11,7 @@ const getStatusInfo = (status) => {
     case "pending":
       return { text: "text-yellow-700", bg: "bg-yellow-100", border: "border-yellow-500" };
     case "accepted":
-      return { text: "text-blue-700", bg: "bg-blue-100", border: "border-blue-500" };
+      return { text: "text-orange-700", bg: "bg-orange-100", border: "border-orange-500" };
     case "ready":
       return { text: "text-green-700", bg: "bg-green-100", border: "border-green-500" };
     case "rejected":
@@ -223,8 +223,8 @@ const OrderCenter = () => {
                   {/* Accepted Orders */}
                   {order.status === "accepted" && (
                     <div className="pt-4 border-t border-gray-100 mt-auto">
-                      <p className="text-sm text-blue-800 font-medium flex items-center gap-2 mb-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                        <Bell size={18} className="text-blue-600" /> Customer notified of baking time:{" "}
+                      <p className="text-sm text-orange-800 font-medium flex items-center gap-2 mb-4 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                        <Bell size={18} className="text-orange-600" /> Customer notified of baking time:{" "}
                         <span className="font-bold">{order.bakingTime}</span>
                       </p>
                       <button
