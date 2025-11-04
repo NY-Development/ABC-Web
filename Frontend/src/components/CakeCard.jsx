@@ -26,7 +26,9 @@ const CakeCard = ({ title, description, urlLink, imageUrl, user }) => {
       {/* Content */}
       <div className="p-6">
         <h3 className="text-xl font-bold text-gray-900 mb-2">{title}</h3>
-        <p className="text-gray-600 text-sm mb-4 line-clamp-2">{description}</p>
+        <p className="text-gray-600 text-sm mb-4 overflow-hidden whitespace-nowrap text-ellipsis">
+          {description}
+        </p>
         
         <div className="flex justify-between items-center">
           <span className="text-2xl font-extrabold text-orange-600">ETB 350</span>
