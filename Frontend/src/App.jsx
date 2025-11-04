@@ -18,6 +18,7 @@ import About from "./pages/About";
 import AdditionalInfo from "./pages/AdditionalInfo";
 import { OwnerProvider } from "./context/OwnerContext";
 import Owner from "./pages/Owner"
+// import Order from "./pages/Order"
 import OrderCenter from "./pages/OrderCenter"
 import OwnerProfile from "./pages/OwnerProfile";
 import CustomerProfile from "./components/CustomerProfile";
@@ -26,9 +27,9 @@ import ClientOrder from "./pages/ClientOrder";
 import OwnerProducts from "./pages/OwnerProducts";
 // import {Analytics} from "@vercel/analytics/react"
 
-const App = () => {
+// const {user} = useAuth();
 
-  // const {user} = useAuth();
+const App = () => {
   
   return (
     <>
@@ -42,23 +43,33 @@ const App = () => {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
-              <Route path="/additionalInfo" element={<AdditionalInfo />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/verify-otp" element={<VerifyOTP />} />
-              <Route path="/bakeries" element={<Bakeries />} />
               <Route path="/forgot" element={<ForgotPassword />} />
               <Route path="/reset" element={<ResetPassword />} />
               {/* LOGGED IN USER */}
+              <Route path="/additionalInfo" element={<AdditionalInfo />} />
+              <Route path="/bakeries" element={<Bakeries />} />
               <Route path="/oauth-success" element={<OAuthSuccess />} />
               <Route path="/owner" element={<Owner />} />
               <Route path="/ownerproducts/:id" element={<OwnerProducts />} />
               <Route path="/orderForm" element={<OrderForm />} />
               <Route path="/ordercenter" element={<OrderCenter />} />
               <Route path="/clientorder" element={<ClientOrder />} />
-              {/* {user ? <Route path="/owner" element={<Owner />} /> : <Route path="/login" element={<Login />} />}
+              <Route path="/owner" element={<Owner />} />
+              {/* <Route path="/order" element={<Order />} /> */}
+              {/* <Route path="/notification" element={<Orders />} /> */}
+
+              {/* {user ? <Route path="/oauth-success" element={<OAuthSuccess />} /> : <Route path="/login" element={<Login />} />}
+              {user ? <Route path="/owner" element={<Owner />} /> : <Route path="/login" element={<Login />} />}
+              {user ? <Route path="/ownerproducts/:id" element={<OwnerProducts />} /> : <Route path="/login" element={<Login />} />}
+              {user ? <Route path="/orderForm" element={<OrderForm />} /> : <Route path="/login" element={<Login />} />}
+              {user ? <Route path="/ordercenter" element={<OrderCenter />} /> : <Route path="/login" element={<Login />} />}
+              {user ? <Route path="/clientorder" element={<ClientOrder />} /> : <Route path="/login" element={<Login />} />}
+              {user ? <Route path="/owner" element={<Owner />} /> : <Route path="/login" element={<Login />} />}
               {user ? <Route path="/order" element={<Order />} /> : <Route path="/login" element={<Login />} />}
               {user ? <Route path="/notification" element={<Orders />} /> : <Route path="/login" element={<Login />} />} */}
             </Routes>

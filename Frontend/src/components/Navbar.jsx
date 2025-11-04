@@ -1,6 +1,6 @@
 import React, { useState } from "react"; 
 import { Link, useNavigate } from "react-router-dom";
-import { Menu, X, User, ShoppingBag, Mail, LogIn, UserPlus, LogOut, Info, Store, Sun, Moon } from "lucide-react"; 
+import { Menu, X, User, ShoppingBag, Mail, LogIn, UserPlus, LogOut, Info, Store, Sun, Moon, ShoppingCart } from "lucide-react"; 
 import { useAuth } from "../context/AuthContext";
 import { useProfileModalStore } from "../store/profileModalStore";
 import { useTheme } from "../store/themeStore"; // Import the theme store
@@ -38,7 +38,7 @@ const Navbar = () => {
 
                 {/* Profile and Theme Toggle */}
                 <div className="flex items-center space-x-4">
-                    <button onClick={toggleTheme} className="text-white">
+                    <button onClick={toggleTheme} className="cp text-white">
                         {isDark ? <Sun size={20} /> : <Moon size={20} />}
                     </button>
                     {user && <button onClick={() => setIsOpen(true)} className="cp flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors">
@@ -64,7 +64,7 @@ const Navbar = () => {
                                 <span>Bakeries</span>
                             </Link>
                             <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><Mail size={20} className="text-orange-500" /><span>Contact</span></Link>
-                            <Link to="/clientorder" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><ShoppingBag size={20} className="text-orange-500" /><span>My Orders</span></Link>
+                            <Link to="/clientorder" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"><ShoppingCart size={20} className="text-orange-500" /><span>My Cart</span></Link>
                             <button onClick={handleLogout} className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"><LogOut size={20} /><span>Logout</span></button>
                         </>
                     ) : user?.role === 'owner' ? (

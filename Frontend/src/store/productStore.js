@@ -16,8 +16,7 @@ export const useProductStore = create((set, get) => ({
     set({ loading: true, error: null });
     try {
       const res = await getOwnerProducts(ownerId);
-      set({ products: res.products, loading: false });
-      console.log(res);
+      set({ products: res.products, loading: false});
     } catch (error) {
       const msg = error.response?.data?.message || error.message;
       set({ error: msg, loading: false });

@@ -47,7 +47,7 @@ const Bakeries = () => {
         ) : owners.length === 0 ? (
           <div className="text-center py-24 bg-white rounded-xl shadow-md">
             <p className="text-2xl font-medium text-gray-500">
-              😔 No bakery partners found yet. Check back soon!
+              No bakery partners found yet. Check back soon!
             </p>
           </div>
         ) : (

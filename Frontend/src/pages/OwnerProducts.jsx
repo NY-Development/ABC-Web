@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import OrderModal from "../components/OrderModal";
 import { Loader } from "lucide-react";
+import useOrderModalStore from "../store/orderModalStore";
 
 const categories = [
   "Cake",
@@ -19,6 +20,7 @@ const OwnerProducts = () => {
   const [products, setProducts] = useState([]);
   const [activeCategory, setActiveCategory] = useState("All");
   const [loading, setLoading] = useState(false);
+  const {isModalOpen, openModal, closeModal} = useOrderModalStore();
 
   const fetchOwnerProducts = async (ownerId) => {
     setLoading(true);
@@ -30,6 +32,8 @@ const OwnerProducts = () => {
   useEffect(() => {
     if (id) fetchOwnerProducts(id);
   }, [id]);
+
+  const product = useOrderModalStore((state) => state.selectedProduct);
 
   const filteredProducts =
     activeCategory === "All"
@@ -76,8 +80,12 @@ const OwnerProducts = () => {
         <p className="text-gray-500 text-center">No products found.</p>
       )}
 
-      {/* Order Modal */}
-      <OrderModal />
+      <OrderModal 
+        isOpen={isModalOpen}
+        onClose={closeModal}
+        product={product}
+        ownerId={id}
+      />
     </div>
   );
 };

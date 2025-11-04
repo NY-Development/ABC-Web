@@ -81,14 +81,14 @@ const BakeryCard = ({ company, ownerId }) => {
         <div className="flex justify-between items-center gap-3 mt-auto pt-4 border-t border-gray-100">
           <button
             onClick={() => navigate(`/ownerproducts/${ownerId}`)}
-            className="flex-1 bg-orange-600 text-white px-4 py-2 rounded-xl font-semibold shadow-lg hover:bg-orange-700 transition transform hover:-translate-y-[1px] text-sm"
+            className="cp flex-1 bg-orange-600 text-white px-4 py-2 rounded-xl font-semibold shadow-lg hover:bg-orange-700 transition transform hover:-translate-y-[1px] text-sm"
           >
             See Products
           </button>
 
           <button
             onClick={() => setShowDetails(!showDetails)}
-            className="flex-shrink-0 border border-orange-400 text-orange-600 px-4 py-2 rounded-xl font-medium flex items-center justify-center gap-1 hover:bg-orange-50 transition-colors text-sm"
+            className="cp flex-shrink-0 border border-orange-400 text-orange-600 px-4 py-2 rounded-xl font-medium flex items-center justify-center gap-1 hover:bg-orange-50 transition-colors text-sm"
           >
             {showDetails ? (
               <>
@@ -104,7 +104,7 @@ const BakeryCard = ({ company, ownerId }) => {
 
         {/* Expandable Details */}
         {showDetails && (
-          <div className="p-4 pt-0 text-gray-700 space-y-3 transition-all duration-300 ease-in-out">
+          <div className="py-4 text-gray-700 space-y-3 transition-all duration-300 ease-in-out">
             <div className="bg-gray-50 p-4 rounded-lg border border-gray-200 space-y-2">
               {description && (
                 <p className="text-sm italic text-gray-600 border-b pb-3 mb-3">
