@@ -55,10 +55,10 @@ const Login = () => {
   };
 
   const handleGoogleSignIn = () => {
-    const baseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+    const baseURL = import.meta.env.VITE_API_BASE_URL || "https://bakerybackend-nine.vercel.app";
     const googleURL = `${baseURL}/api/auth/google`;
 
-    toast.loading("Redirecting to Google...", { duration: 1000 });
+    toast.loading("Redirecting to Google...", { duration: 2000 });
     window.location.href = googleURL; // Redirect to backend OAuth route
   };
 
