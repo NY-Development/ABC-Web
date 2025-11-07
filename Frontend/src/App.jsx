@@ -25,6 +25,9 @@ import CustomerProfile from "./components/CustomerProfile";
 import OAuthSuccess from "./pages/OAuthSuccess";
 import ClientOrder from "./pages/ClientOrder";
 import OwnerProducts from "./pages/OwnerProducts";
+import PrivacyPage from "./pages/PrivacyPage";
+import TermsPage from "./pages/TermsPage";
+import EULA from "./pages/EULA";
 // import {Analytics} from "@vercel/analytics/react"
 
 // const {user} = useAuth();
@@ -60,6 +63,9 @@ const App = () => {
               <Route path="/ordercenter" element={<OrderCenter />} />
               <Route path="/clientorder" element={<ClientOrder />} />
               <Route path="/owner" element={<Owner />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/eula" element={<EULA />} />
               {/* <Route path="/order" element={<Order />} /> */}
               {/* <Route path="/notification" element={<Orders />} /> */}
 

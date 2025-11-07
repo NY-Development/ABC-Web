@@ -5,6 +5,7 @@ import { User, Mail, Lock, Phone, ChevronDown, Facebook, Instagram, Aperture, St
 import { FaGoogle } from "react-icons/fa";
 import { useAuth } from '../context/AuthContext'; 
 import RegisterImage from "../assets/Register.jpg";
+import PrivacyModal from "../components/PrivacyModal"
 
 const Register = () => {
   const navigate = useNavigate();
@@ -18,6 +19,8 @@ const Register = () => {
     phone: '',
     role: 'customer',
   });
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [showModal, setShowModal] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -168,11 +171,31 @@ const Register = () => {
                 <ChevronDown size={20} />
               </div>
             </div>
-
+              {/* ✅ Privacy & Terms Checkbox */}
+              <div className="flex items-center justify-center mt-2">
+                <input
+                  id="terms"
+                  type="checkbox"
+                  checked={acceptedTerms}
+                  onChange={() => setAcceptedTerms(!acceptedTerms)}
+                  className="cp h-4 w-4 text-indigo-600 border-gray-300 rounded"
+                  required
+                />
+              <label htmlFor="terms" className="ml-2 text-sm text-gray-600">
+                I have read and agree to the{" "}
+                <button
+                  type="button"
+                  onClick={() => setShowModal(true)}
+                  className="cp text-orange-600 hover:underline"
+                >
+                  Privacy Policy & Terms
+                </button>
+              </label>
+              </div>            
             <button 
               type="submit" 
-              className="cp w-full py-3 rounded-xl bg-orange-600 text-white text-lg font-bold transition-all shadow-lg hover:bg-orange-700 hover:shadow-xl disabled:opacity-50 mt-8"
-              disabled={loading}
+              className={` ${acceptedTerms ? 'cp' : 'cursor-not-allowed'} w-full py-3 rounded-xl bg-orange-600 text-white text-lg font-bold transition-all shadow-lg hover:bg-orange-700 hover:shadow-xl disabled:opacity-50 mt-8`}
+              disabled={loading || !acceptedTerms}
             >
               {loading ? 'Processing...' : 'Register'}
             </button>
@@ -206,6 +229,10 @@ const Register = () => {
           </div>
         </div>
       </div>
+      <PrivacyModal 
+        isOpen = {showModal}
+        onClose = {() => setShowModal(false)}
+      />
     </div>
   );
 };

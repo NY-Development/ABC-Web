@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaInstagram, FaTelegram, FaYoutube,  } from "react-icons/fa";
 import { Phone, MapPin } from "lucide-react";
 import PrivacyModal from "./PrivacyModal";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const [isPolicyOpen, setIsOpen] = useState(false);
@@ -15,11 +16,13 @@ const Footer = () => {
         
         {/* Branding and Links Section (can be expanded) */}
         <div className="flex flex-col items-center md:items-start mb-6 md:mb-0 space-y-4">
-          <h1 className="text-3xl font-extrabold text-white">ABC</h1>
+          <Link to='/' className="text-3xl font-extrabold text-white">ABC</Link>
           <nav className="flex space-x-6 text-sm">
             <a href="/about" className="hover:text-gray-900 transition-colors">About</a>
             <a href="/contact" className="hover:text-gray-900 transition-colors">Support</a>
-            <button className="cp hover:text-gray-900 transition-colors" onClick={() => setIsOpen(true)}>Privacy</button>
+            <Link to='/privacy' className="cp hover:text-gray-900 transition-colors">Privacy</Link>
+            <Link to={`/terms`} className="cp hover:text-gray-900 transition-colors">Terms</Link>
+            <Link to={`/EULA`} className="cp hover:text-gray-900 transition-colors">EULA</Link>
           </nav>
         </div>
 
@@ -72,11 +75,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-
-      <PrivacyModal 
-        isOpen = {isPolicyOpen}
-        onClose = {() => setIsOpen(false)}
-      />
       
       {/* Copyright Bar */}
       <div className="mt-8 pt-4 border-t border-orange-600">
