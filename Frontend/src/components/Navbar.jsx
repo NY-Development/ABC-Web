@@ -15,25 +15,24 @@ import {
   Moon,
   ShoppingCart,
   Globe,
-  ChevronDown,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useProfileModalStore } from "../store/profileModalStore";
 import { useTheme } from "../store/themeStore";
 import { useLanguageStore } from "../store/languageStore";
-import { useTranslation } from "react-i18next";
 import Profile from "./Profile";
+import { useTranslation } from "react-i18next"; // Import useTranslation
 
 const Navbar = () => {
+  const { t } = useTranslation(); // Initialize translation hook
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isLangDropdownOpen, setLangDropdownOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { isOpen, setIsOpen } = useProfileModalStore();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const { isDark, toggleTheme } = useTheme();
-  const { language, setLanguage } = useLanguageStore();
-  const { t, i18n } = useTranslation();
+  // Changed import/destructuring to match the refactored useLanguageStore
+  const { language, toggleLanguage } = useLanguageStore(); 
 
   const handleLogout = () => {
     setShowLogoutModal(true);
@@ -46,14 +45,12 @@ const Navbar = () => {
     setShowLogoutModal(false);
   };
 
-  const handleLanguageChange = (langCode) => {
-    setLanguage(langCode.toUpperCase());
-    i18n.changeLanguage(langCode);
-    setLangDropdownOpen(false);
-  };
-
   return (
-    <nav className={`w-full ${isDark ? "bg-gray-800" : "bg-orange-400"} shadow-xl top-0 z-50`}>
+    <nav
+      className={`w-full ${
+        isDark ? "bg-gray-800" : "bg-orange-400"
+      } shadow-xl top-0 z-50`}
+    >
       <div className="py-4 px-6 max-w-7xl mx-auto flex justify-between items-center">
         <Link
           to="/"
@@ -64,61 +61,36 @@ const Navbar = () => {
         </Link>
 
         {/* Right side buttons */}
-        <div className="flex items-center space-x-4 relative">
+        <div className="flex items-center space-x-4">
           {/* Theme Toggle */}
           <button onClick={toggleTheme} className="cp text-white">
             {isDark ? <Sun size={20} /> : <Moon size={20} />}
           </button>
 
-          {/* Language Dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setLangDropdownOpen(!isLangDropdownOpen)}
-              className="cp text-white hover:text-gray-900 flex items-center gap-1"
-            >
-              <Globe size={18} />
-              <span className="uppercase">{language}</span>
-              <ChevronDown size={14} />
-            </button>
-
-            {isLangDropdownOpen && (
-              <div className="absolute right-0 mt-2 bg-white rounded-lg shadow-lg w-32 overflow-hidden border border-gray-100 z-50">
-                <button
-                  onClick={() => handleLanguageChange("en")}
-                  className="flex items-center w-full px-3 py-2 text-sm hover:bg-orange-50"
-                >
-                  🇺🇸 English
-                </button>
-                <button
-                  onClick={() => handleLanguageChange("am")}
-                  className="flex items-center w-full px-3 py-2 text-sm hover:bg-orange-50"
-                >
-                  🇪🇹 አማርኛ
-                </button>
-                <button
-                  onClick={() => handleLanguageChange("or")}
-                  className="flex items-center w-full px-3 py-2 text-sm hover:bg-orange-50"
-                >
-                  🟢 Afaan Oromoo
-                </button>
-              </div>
-            )}
-          </div>
+          {/* Language Toggle */}
+          <button
+            // toggleLanguage is now correctly implemented in the store
+            onClick={toggleLanguage} 
+            className="cp text-white hover:text-gray-900 transition-colors flex items-center gap-1"
+          >
+            <Globe size={18} />
+            <span className="text-sm uppercase">{language}</span>
+          </button>
 
           {/* Profile Button */}
           {user && (
             <button
               onClick={() => setIsOpen(true)}
-              className="cp flex items-center space-x-2 text-white font-medium hover:text-gray-900"
+              className="cp flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors"
             >
               <User size={18} />
-              <span>{t("navbar.profile")}</span>
+              <span>{t("profile")}</span>
             </button>
           )}
 
           {/* Menu Button */}
           <button
-            className="cp text-white hover:text-gray-900 p-2 rounded-md"
+            className="cp text-white hover:text-gray-900 p-2 rounded-md transition-colors"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
@@ -127,9 +99,13 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Menu */}
-      <div className={`${isMenuOpen ? "block" : "hidden"} bg-white border-t border-orange-600 shadow-lg`}>
+      <div
+        className={`${
+          isMenuOpen ? "block" : "hidden"
+        } bg-white border-t border-orange-600 shadow-lg`}
+      >
         <div className="flex flex-col space-y-1 p-4">
-          {user && user.role === "customer" ? (
+          {user && user?.role === "customer" ? (
             <>
               <Link
                 to="/bakeries"
@@ -137,7 +113,7 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <Store size={18} className="text-orange-500" />
-                <span>Bakeries</span>
+                <span>{t("bakeries")}</span>
               </Link>
               <Link
                 to="/contact"
@@ -145,7 +121,7 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <Mail size={20} className="text-orange-500" />
-                <span>Contact</span>
+                <span>{t("contact")}</span>
               </Link>
               <Link
                 to="/clientorder"
@@ -153,14 +129,14 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <ShoppingCart size={20} className="text-orange-500" />
-                <span>My Cart</span>
+                <span>{t("my_cart")}</span>
               </Link>
               <button
                 onClick={handleLogout}
                 className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"
               >
                 <LogOut size={20} />
-                <span>Logout</span>
+                <span>{t("logout")}</span>
               </button>
             </>
           ) : user?.role === "owner" ? (
@@ -171,7 +147,7 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <Mail size={20} className="text-orange-500" />
-                <span>Contact</span>
+                <span>{t("contact")}</span>
               </Link>
               <Link
                 to="/owner"
@@ -179,7 +155,7 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <Store size={18} className="text-orange-500" />
-                <span>Owner</span>
+                <span>{t("owner")}</span>
               </Link>
               <Link
                 to="/ordercenter"
@@ -187,14 +163,14 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <ShoppingBag size={20} className="text-orange-500" />
-                <span>Manage Orders</span>
+                <span>{t("manage_orders")}</span>
               </Link>
               <button
                 onClick={handleLogout}
                 className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"
               >
                 <LogOut size={20} />
-                <span>Logout</span>
+                <span>{t("logout")}</span>
               </button>
             </>
           ) : (
@@ -205,7 +181,7 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <Info size={20} className="text-orange-500" />
-                <span>About Us</span>
+                <span>{t("about")}</span>
               </Link>
               <Link
                 to="/login"
@@ -213,7 +189,7 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <LogIn size={20} className="text-orange-500" />
-                <span>Login</span>
+                <span>{t("login")}</span>
               </Link>
               <Link
                 to="/register"
@@ -221,7 +197,7 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <UserPlus size={20} className="text-orange-500" />
-                <span>Register</span>
+                <span>{t("register")}</span>
               </Link>
               <Link
                 to="/contact"
@@ -229,7 +205,7 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <Mail size={20} className="text-orange-500" />
-                <span>Contact</span>
+                <span>{t("contact")}</span>
               </Link>
             </>
           )}
@@ -237,30 +213,30 @@ const Navbar = () => {
       </div>
 
       {isOpen && <Profile onClose={() => setIsOpen(false)} user={user} />}
-      
+
       {/* Logout Confirmation Modal */}
       {showLogoutModal && (
         <div className="fixed inset-0 flex items-center justify-center z-[9999] backdrop-blur-xs">
           <div className="bg-orange-500 dark:bg-white rounded-xl shadow-lg w-80 p-6 text-center space-y-4">
             <h2 className="text-lg font-bold text-white dark:text-orange-500">
-              Confirm Logout
+              {t("confirm_logout")}
             </h2>
             <p className="text-sm text-gray-400 dark:text-orange-400">
-              Are you sure you want to log out of your account?
+              {t("logout_message")}
             </p>
             <div className="flex justify-center gap-3 mt-4">
               <button
                 onClick={() => setShowLogoutModal(false)}
                 className="cp px-4 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium rounded-lg transition"
               >
-                Cancel
+                {t("cancel")}
               </button>
               <button
                 onClick={confirmLogout}
                 className="cp px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition flex items-center gap-1"
               >
                 <LogOut className="w-4 h-4" />
-                Log Out
+                {t("log_out_btn")}
               </button>
             </div>
           </div>
