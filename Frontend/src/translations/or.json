@@ -1,6 +1,25 @@
 {
-  "welcome": "Baga nagaan dhufte",
-  "home": "Mana",
-  "about": "Waa'ee keenya",
-  "contact": "Nu qunnamaa"
+  "hero": {
+    "title1": "Dhandhama mi'aawaa Adamaa keessaa",
+    "highlight": "Adama",
+    "title2": "dha!",
+    "description": "Bakka buddeenaa fi keekiwwan gurguddoo Adamaa keessaa daawwadhaa. Akka buddeena haaraa bilcheessanitti hanga keekiwwan gaaffii keessan guutanitti — guyyaa keessan mi’a godha.",
+    "button": "ABC beeki"
+  },
+  "products": {
+    "title1": "Keekiwwan Adamaa",
+    "title2": "kan filataman",
+    "button": "Bakkeewwan buddeenaa hunda ilaali",
+    "1": { "title": "Chocolate Supreme", "desc": "Keekii shokolaataa mi’aawaa." },
+    "2": { "title": "Vanilla Dream", "desc": "Keekii vaaniilaa laaftuu fi buttercream waliin." },
+    "3": { "title": "Red Velvet Kiss", "desc": "Keekii red velvet aadaa fi cream cheese waliin." },
+    "4": { "title": "Fruity Tart", "desc": "Tarti midhaanii yeroo sanaatti, salphaa fi mi’aawaa." },
+    "5": { "title": "Cheesecake Bliss", "desc": "Cheesecake bilcheessaa mi’aawaa." }
+  },
+  "special": {
+    "title1": "Keekii abjuu keessan",
+    "title2": "uumi",
+    "description": "Keekii guyyaa dhaloota, cidhaa fi ayyaana addaa keessaniif ajaja. Dhandhama, halluu fi faayidaalee adda addaa filadhaa — guyyaa keessan mi’a godhanna.",
+    "button": "Ajaja kenni"
+  }
 }

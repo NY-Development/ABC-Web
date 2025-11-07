@@ -1,4 +1,25 @@
 {
-  "welcome": "Welcome to Adama Bakery & Cake",
-  "about": "About Us"
+  "hero": {
+    "title1": "Indulge in the Sweetest Delights of",
+    "highlight": "Adama",
+    "title2": "Town!",
+    "description": "Explore the finest bakeries and cakes in Adama. From freshly baked bread and pastries to custom-made cakes for your special events, we’ve got everything to make your day sweet.",
+    "button": "Discover ABC"
+  },
+  "products": {
+    "title1": "Adama’s Finest",
+    "title2": "Cake Selection",
+    "button": "See All Bakeries",
+    "1": { "title": "Chocolate Supreme", "desc": "Rich, decadent chocolate cake." },
+    "2": { "title": "Vanilla Dream", "desc": "Fluffy vanilla sponge with buttercream." },
+    "3": { "title": "Red Velvet Kiss", "desc": "Classic red velvet with cream cheese frosting." },
+    "4": { "title": "Fruity Tart", "desc": "Seasonal fruit tart, light and fresh." },
+    "5": { "title": "Cheesecake Bliss", "desc": "Creamy baked cheesecake." }
+  },
+  "special": {
+    "title1": "Design Your Dream",
+    "title2": "Cake",
+    "description": "Order your dream cake for birthdays, weddings, and special events. Customize flavors, colors, and decorations — we’ll make it just right for your big day.",
+    "button": "Place An Order"
+  }
 }
