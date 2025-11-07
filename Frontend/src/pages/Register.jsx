@@ -6,6 +6,7 @@ import { FaGoogle } from "react-icons/fa";
 import { useAuth } from '../context/AuthContext'; 
 import RegisterImage from "../assets/Register.jpg";
 import PrivacyModal from "../components/PrivacyModal"
+import TermsModal from '../components/TermsModal';
 
 const Register = () => {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ const Register = () => {
   });
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [termModal, setTermModal] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -188,7 +190,15 @@ const Register = () => {
                   onClick={() => setShowModal(true)}
                   className="cp text-orange-600 hover:underline"
                 >
-                  Privacy Policy & Terms
+                  Privacy Policy
+                </button>
+                 {` & `}
+                <button
+                  type="button"
+                  onClick={() => setTermModal(true)}
+                  className="cp text-orange-600 hover:underline"
+                >
+                  Terms
                 </button>
               </label>
               </div>            
@@ -232,6 +242,10 @@ const Register = () => {
       <PrivacyModal 
         isOpen = {showModal}
         onClose = {() => setShowModal(false)}
+      />
+      <TermsModal 
+        isOpen = {termModal}
+        onClose = {() => setTermModal(false)}
       />
     </div>
   );
