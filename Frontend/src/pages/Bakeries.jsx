@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import { getAllUserProfile } from "../services/auth";
 import { Loader2, Store } from "lucide-react";
 import BakeryCard from "../components/BakeryCard";
+import { useAuth } from "../context/AuthContext";
 
 const Bakeries = () => {
   const [owners, setOwners] = useState([]);
   const [loading, setLoading] = useState(true);
+  const {user} = useAuth();
 
   useEffect(() => {
     const fetchOwners = async () => {
@@ -13,6 +15,7 @@ const Bakeries = () => {
         setLoading(true);
         const users = await getAllUserProfile();
         const ownerUsers = users.filter((u) => u.role === "owner");
+        console.log(ownerUsers)
         setOwners(ownerUsers);
       } catch (error) {
         console.error("Error fetching bakery owners:", error);
@@ -52,7 +55,7 @@ const Bakeries = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {owners.map((owner) => (
+            {owners?.ownerInfo?.companyVerified && owners.map((owner) => (
               <BakeryCard
                 key={owner._id}
                 ownerId={owner._id}

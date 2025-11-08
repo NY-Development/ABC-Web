@@ -4,7 +4,6 @@ import { toast } from "react-hot-toast";
 import {
   createOrder,
   getUserOrders,
-  getOwnerOrders,
   updateOrderStatus,
   confirmOrderStatus,
   markAsReady,

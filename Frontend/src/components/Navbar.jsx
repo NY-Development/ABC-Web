@@ -214,7 +214,7 @@ const Navbar = () => {
       {showLogoutModal && (
         <div className="fixed inset-0 flex items-center justify-center z-[9999] backdrop-blur-xs">
           <div className="bg-orange-500 dark:bg-white rounded-xl shadow-lg w-80 p-6 text-center space-y-4">
-            <h2 className="text-lg font-bold text-white dark:text-orange-500">
+            <h2 className="text-lg font-bold text-red-500 dark:text-orange-500">
               Confirm Logout
             </h2>
             <p className="text-sm text-gray-400 dark:text-orange-400">
