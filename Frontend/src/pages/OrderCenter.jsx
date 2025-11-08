@@ -22,16 +22,15 @@ const getStatusInfo = (status) => {
 };
 
 const OrderCenter = () => {
-  const { orders, loading, fetchOwnerOrders, updateOrderStatus, markAsReady } = useOrderStore();
+  const { orders, loading, fetchCustomerOrders, updateOrderStatus, markAsReady } = useOrderStore();
   const [activeTab, setActiveTab] = useState("pending");
   const [bakingTimeInput, setBakingTimeInput] = useState("");
   const [pickupLocation, setPickupLocation] = useState("");
   const [mapUrl, setMapUrl] = useState("");
 
   useEffect(() => {
-    // Fetch all owner orders using the store function
-    fetchOwnerOrders();
-  }, [fetchOwnerOrders]);
+    fetchCustomerOrders();
+  }, [fetchCustomerOrders]);
 
   // Handle Accept Order
   const handleAccept = async (orderId) => {

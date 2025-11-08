@@ -13,12 +13,6 @@ export const getUserOrders = async () => {
   return res.data;
 };
 
-// ✅ (Future) Get all orders for an owner (dashboard)
-export const getOwnerOrders = async (ownerId) => {
-  const res = await API.get(`/orders/owner/${ownerId}`);
-  return res.data;
-};
-
 // ✅ Update order status (owner side)
 export const updateOrderStatus = async (orderId, status) => {
   const res = await API.put(`/orders/${orderId}/status`, { status });

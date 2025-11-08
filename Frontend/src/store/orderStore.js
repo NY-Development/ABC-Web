@@ -35,20 +35,9 @@ export const useOrderStore = create((set, get) => ({
     try {
       const res = await getUserOrders();
       set({ orders: res.orders || [], loading: false });
+      console.log(res)
     } catch (error) {
       toast.error("Failed to load your orders.");
-      set({ loading: false, error: error.message });
-    }
-  },
-
-  /** 🟢 Fetch Orders for Owner */
-  fetchOwnerOrders: async () => {
-    set({ loading: true });
-    try {
-      const res = await getOwnerOrders();
-      set({ orders: res.orders || [], loading: false });
-    } catch (error) {
-      toast.error("Failed to load owner orders.");
       set({ loading: false, error: error.message });
     }
   },
