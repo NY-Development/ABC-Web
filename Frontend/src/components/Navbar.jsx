@@ -15,6 +15,9 @@ import {
   Moon,
   ShoppingCart,
   Globe,
+  LayoutDashboard,
+  Users,
+  DollarSign,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useProfileModalStore } from "../store/profileModalStore";
@@ -46,7 +49,7 @@ const Navbar = () => {
     <nav
       className={`w-full ${
         isDark ? "bg-gray-800" : "bg-orange-400"
-      } shadow-xl top-0 z-50`}
+      } shadow-xl sticky top-0 z-50`}
     >
       <div className="py-4 px-6 max-w-7xl mx-auto flex justify-between items-center">
         <Link
@@ -101,7 +104,60 @@ const Navbar = () => {
         } bg-white border-t border-orange-600 shadow-lg`}
       >
         <div className="flex flex-col space-y-1 p-4">
-          {user && user?.role === "customer" ? (
+          {/* 👑 ADMIN LINKS - NEWLY EXPANDED */}
+          {user?.role === "admin" ? (
+            <>
+              <h4 className="text-xs font-semibold uppercase text-gray-500 pt-2 pb-1 border-b mb-1">Admin Panel</h4>
+              <Link
+                to="/admin"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+              >
+                <LayoutDashboard size={20} className="text-orange-500" />
+                <span>Dashboard</span>
+              </Link>
+              <Link
+                to="/admin/users"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+              >
+                <Users size={20} className="text-orange-500" />
+                <span>Users</span>
+              </Link>
+              <Link
+                to="/admin/owners"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+              >
+                <Store size={18} className="text-orange-500" />
+                <span>Owners</span>
+              </Link>
+              <Link
+                to="/admin/payments"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+              >
+                <DollarSign size={20} className="text-orange-500" />
+                <span>Payments</span>
+              </Link>
+              <Link
+                to="/contact"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+              >
+                <Mail size={20} className="text-orange-500" />
+                <span>Contact</span>
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"
+              >
+                <LogOut size={20} />
+                <span>Logout</span>
+              </button>
+            </>
+          ) : user?.role === "customer" ? (
+            /* 🧍 CUSTOMER LINKS */
             <>
               <Link
                 to="/bakeries"
@@ -136,6 +192,7 @@ const Navbar = () => {
               </button>
             </>
           ) : user?.role === "owner" ? (
+            /* 🏢 OWNER LINKS */
             <>
               <Link
                 to="/contact"
@@ -170,6 +227,7 @@ const Navbar = () => {
               </button>
             </>
           ) : (
+            /* 🌐 GUEST LINKS */
             <>
               <Link
                 to="/about"

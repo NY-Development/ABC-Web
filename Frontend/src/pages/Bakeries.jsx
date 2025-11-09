@@ -3,11 +3,12 @@ import { getAllUserProfile } from "../services/auth";
 import { Loader2, Store } from "lucide-react";
 import BakeryCard from "../components/BakeryCard";
 import { useAuth } from "../context/AuthContext";
+import { Hourglass } from "lucide-react";
 
 const Bakeries = () => {
   const [owners, setOwners] = useState([]);
   const [loading, setLoading] = useState(true);
-  const {user} = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
     const fetchOwners = async () => {
@@ -15,7 +16,6 @@ const Bakeries = () => {
         setLoading(true);
         const users = await getAllUserProfile();
         const ownerUsers = users.filter((u) => u.role === "owner");
-        console.log(ownerUsers)
         setOwners(ownerUsers);
       } catch (error) {
         console.error("Error fetching bakery owners:", error);
@@ -26,6 +26,25 @@ const Bakeries = () => {
 
     fetchOwners();
   }, []);
+
+  const BakeryVerificationNotice = () => {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
+        <div className="bg-white border border-gray-300 rounded-lg shadow-lg p-8 max-w-md text-center">
+          <h2 className="text-2xl font-bold text-yellow-600 mb-4">
+            We're Verifying Bakery Owners!
+          </h2>
+          <p className="text-gray-600 mb-6">
+            Currently, our bakery owners are undergoing verification. Please check back soon!
+          </p>
+          <Hourglass className="w-16 h-16 mx-auto text-yellow-600 animate-bounce mb-4" />
+          <p className="text-sm text-gray-500">
+            Thank you for your patience while we ensure the best quality!
+          </p>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 pb-16 pt-10">
@@ -54,31 +73,39 @@ const Bakeries = () => {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {owners?.ownerInfo?.companyVerified && owners.map((owner) => (
-              <BakeryCard
-                key={owner._id}
-                ownerId={owner._id}
-                company={{
-                  companyName: owner.ownerInfo?.companyName,
-                  companyLogo: owner.ownerInfo?.companyImage,
-                  branches: owner.ownerInfo?.branches,
-                  email: owner.email,
-                  phone: owner.phone,
-                  city: owner.ownerInfo?.address,
-                  country: owner.ownerInfo?.location,
-                  verified: owner.ownerInfo?.companyVerified,
-                  mapLocation: owner.ownerInfo?.mapLocation,
-                  description: owner.ownerInfo?.description,
-                  website: owner.ownerInfo?.website,
-                  establishedYear: owner.ownerInfo?.createdAt
-                    ? new Date(owner.ownerInfo.createdAt).getFullYear()
-                    : "N/A",
-                  owner: owner.name,
-                }}
-              />
-            ))}
-          </div>
+          <>
+            {owners.some(owner => owner.ownerInfo?.companyVerified) ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                {owners.map((owner) => (
+                  owner.ownerInfo?.companyVerified && (
+                    <BakeryCard
+                      key={owner._id}
+                      ownerId={owner._id}
+                      company={{
+                        companyName: owner.ownerInfo?.companyName,
+                        companyLogo: owner.ownerInfo?.companyImage,
+                        branches: owner.ownerInfo?.branches,
+                        email: owner.email,
+                        phone: owner.phone,
+                        city: owner.ownerInfo?.address,
+                        country: owner.ownerInfo?.location,
+                        verified: owner.ownerInfo?.companyVerified,
+                        mapLocation: owner.ownerInfo?.mapLocation,
+                        description: owner.ownerInfo?.description,
+                        website: owner.ownerInfo?.website,
+                        establishedYear: owner.ownerInfo?.createdAt
+                          ? new Date(owner.ownerInfo.createdAt).getFullYear()
+                          : "N/A",
+                        owner: owner.name,
+                      }}
+                    />
+                  )
+                ))}
+              </div>
+            ) : (
+              <BakeryVerificationNotice />
+            )}
+          </>
         )}
       </div>
     </div>

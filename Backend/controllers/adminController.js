@@ -1,9 +1,110 @@
-import User from "../models/User.js";
+import mongoose from "mongoose";
+import User from "../models/Users.js";
 import Owner from "../models/Owner.js";
 import Product from "../models/Product.js";
 import Order from "../models/Order.js";
 import Cart from "../models/Cart.js";
 import Review from "../models/Review.js";
+
+export const getAdminDashboardStats = async (req, res) => {
+  try {
+    // 🧾 Verify admin role
+    if (!req.user || req.user.role !== "admin") {
+      return res.status(403).json({ message: "Access denied. Admin only." });
+    }
+
+    // 🧍 Total users and owners
+    const [totalUsers, totalOwners, totalProducts, totalOrders, totalReviews] = await Promise.all([
+      User.countDocuments(),
+      Owner.countDocuments(),
+      Product.countDocuments(),
+      Order.countDocuments(),
+      Review.countDocuments(),
+    ]);
+
+    // 💰 Total revenue from paid orders
+    const paidOrders = await Order.find({ "payment.isPaid": true }).select("totalPrice");
+    const totalRevenue = paidOrders.reduce((sum, o) => sum + (o.totalPrice || 0), 0);
+
+    // 📈 Monthly sales stats (last 6 months)
+    const monthlySales = await Order.aggregate([
+      {
+        $match: {
+          "payment.isPaid": true,
+          createdAt: { $gte: new Date(new Date().setMonth(new Date().getMonth() - 6)) },
+        },
+      },
+      {
+        $group: {
+          _id: { $month: "$createdAt" },
+          totalRevenue: { $sum: "$totalPrice" },
+          totalOrders: { $sum: 1 },
+        },
+      },
+      { $sort: { "_id": 1 } },
+    ]);
+
+    // 🥇 Top 5 selling products
+    const topProducts = await Order.aggregate([
+      { $match: { "payment.isPaid": true } },
+      {
+        $group: {
+          _id: "$product",
+          totalSold: { $sum: "$quantity" },
+          totalRevenue: { $sum: "$totalPrice" },
+        },
+      },
+      { $sort: { totalSold: -1 } },
+      { $limit: 5 },
+      {
+        $lookup: {
+          from: "products",
+          localField: "_id",
+          foreignField: "_id",
+          as: "product",
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          productId: "$_id",
+          name: { $arrayElemAt: ["$product.name", 0] },
+          image: { $arrayElemAt: ["$product.image", 0] },
+          totalSold: 1,
+          totalRevenue: 1,
+        },
+      },
+    ]);
+
+    // 🧾 Recent Orders (latest 5)
+    const recentOrders = await Order.find()
+      .populate("customer", "name email")
+      .populate("owner", "name email")
+      .populate("product", "name price image")
+      .sort({ createdAt: -1 })
+      .limit(5)
+      .lean();
+
+    // ✅ Response
+    res.status(200).json({
+      message: "✅ Admin dashboard stats fetched successfully.",
+      stats: {
+        totalUsers,
+        totalOwners,
+        totalProducts,
+        totalOrders,
+        totalReviews,
+        totalRevenue,
+        monthlySales,
+        topProducts,
+        recentOrders,
+      },
+    });
+  } catch (error) {
+    console.error("❌ getAdminDashboardStats error:", error);
+    res.status(500).json({ message: "Server error fetching dashboard stats.", error: error.message });
+  }
+};
 
 // Get all users (admin only)
 export const getAllUsers = async (req, res) => {

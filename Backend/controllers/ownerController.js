@@ -202,6 +202,7 @@ export const deleteProduct = async (req, res) => {
 
     if (activeOrders.length > 0) {
       return res.status(400).json({
+        status : false,
         message:
           "Cannot delete product. There are active or in-progress orders for this item.",
       });
@@ -217,6 +218,7 @@ export const deleteProduct = async (req, res) => {
     await Product.findByIdAndDelete(productId);
 
     res.status(200).json({
+      status: true,
       message: "Product deleted successfully.",
       productId,
     });

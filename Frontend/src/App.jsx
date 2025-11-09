@@ -50,6 +50,9 @@ const App = () => {
               <Route path="/register" element={<Register />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/admin" element={<Admin />} />
+              <Route path="/admin/users" element={<Admin />} />
+              <Route path="/admin/owners" element={<Admin />} />
+              <Route path="/admin/payments" element={<Admin />} />
               <Route path="/verify-otp" element={<VerifyOTP />} />
               <Route path="/forgot" element={<ForgotPassword />} />
               <Route path="/reset" element={<ResetPassword />} />

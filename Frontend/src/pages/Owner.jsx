@@ -1,8 +1,9 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { toast } from "react-hot-toast";
-import { PlusCircle, Edit, Trash2, Upload, X } from "lucide-react";
+import { PlusCircle, Edit, Trash2, X } from "lucide-react";
 import { useProductStore } from "../store/productStore";
 import { useAuth } from "../context/AuthContext";
+import { useOrderStore } from "../store/orderStore";
 
 const initialFormData = {
   name: "",
@@ -25,22 +26,32 @@ const Owner = () => {
     updateExistingProduct,
     removeProduct,
   } = useProductStore();
+
+  const { fetchCustomerOrders } = useOrderStore();
   const { user } = useAuth();
 
+  const [orders, setOrders] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(initialFormData);
   const [deleteModal, setDeleteModal] = useState({ show: false, id: null });
   const [filteredCategory, setFilteredCategory] = useState("All");
 
+  // Fetch products and orders
   useEffect(() => {
     if (user && user._id) {
       fetchOwnerProducts(user._id);
+      fetchCustomerOrders()
+        .then((res) => setOrders(res))
+        .catch(() => toast.error("Failed to fetch orders."));
     }
-  }, [user, fetchOwnerProducts]);
+  }, [user, fetchOwnerProducts, fetchCustomerOrders]);
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
-  const handleFileChange = (e) => setFormData({ ...formData, image: e.target.files[0] });
+  const handleChange = (e) =>
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+
+  const handleFileChange = (e) =>
+    setFormData({ ...formData, image: e.target.files[0] });
 
   const closeForm = useCallback(() => {
     setShowForm(false);
@@ -63,14 +74,9 @@ const Owner = () => {
     e.preventDefault();
     const formDataToSend = new FormData();
 
-    formDataToSend.append("name", formData.name);
-    formDataToSend.append("description", formData.description);
-    formDataToSend.append("category", formData.category);
-    formDataToSend.append("price", formData.price);
-    formDataToSend.append("availableQuantity", formData.availableQuantity);
-    formDataToSend.append("size", formData.size);
-    formDataToSend.append("color", formData.color);
-    formDataToSend.append("shape", formData.shape);
+    Object.entries(formData).forEach(([key, value]) => {
+      if (key !== "image" && value) formDataToSend.append(key, value);
+    });
     if (formData.image) formDataToSend.append("image", formData.image);
 
     try {
@@ -88,11 +94,32 @@ const Owner = () => {
     }
   };
 
-  const confirmDelete = (id) => setDeleteModal({ show: true, id });
+  // Delete with order check
+  const confirmDelete = (id) => {
+    const activeOrder = orders?.some(
+      (order) =>
+        order.product?._id === id &&
+        (order.status === "pending" || order.status === "in-progress")
+    );
+
+    if (activeOrder) {
+      toast.error(
+        "You can't delete this product because an ordering process hasn't been completed."
+      );
+      return;
+    }
+
+    setDeleteModal({ show: true, id });
+  };
+
   const handleDelete = async () => {
-    await removeProduct(deleteModal.id);
-    toast.success("Product deleted.");
-    setDeleteModal({ show: false, id: null });
+    try {
+      await removeProduct(deleteModal.id);
+    } catch (error) {
+      toast.error("Failed to delete product.");
+    } finally {
+      setDeleteModal({ show: false, id: null });
+    }
   };
 
   const StockTag = ({ availableQuantity }) => {
@@ -107,18 +134,41 @@ const Owner = () => {
       color = "bg-red-100 text-red-700";
       text = `Low Stock: ${availableQuantity}`;
     }
-    return <span className={`text-sm font-semibold px-3 py-1 rounded-full ${color}`}>{text}</span>;
+    return (
+      <span className={`text-sm font-semibold px-3 py-1 rounded-full ${color}`}>
+        {text}
+      </span>
+    );
   };
 
-  const handleCategoryChange = (e) => {
-    setFilteredCategory(e.target.value);
-  };
+  const filteredProducts =
+    filteredCategory === "All"
+      ? products
+      : products.filter((p) => p.category === filteredCategory);
 
-  const filteredProducts = filteredCategory === "All" 
-    ? products 
-    : products.filter(product => product.category === filteredCategory);
+  if (!user)
+    return (
+      <div className="text-center py-20 text-gray-600 font-bold">
+        Loading user...
+      </div>
+    );
 
-  if (!user) return <div className="text-center py-20 text-gray-600 font-bold">Loading user...</div>;
+  if (!user?.ownerInfo?.companyVerified) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gray-100 p-4">
+        <div className="bg-white border border-gray-300 rounded-lg shadow-lg p-6 max-w-md text-center">
+          <h2 className="text-xl font-semibold text-orange-600 mb-4">
+            Verification in Progress
+          </h2>
+          <p className="text-gray-700">
+            Your company information is currently being reviewed by our admin
+            team. Please wait for a notification through your email and phone.
+            Thank you for your patience!
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 pb-16">
@@ -127,24 +177,26 @@ const Owner = () => {
           <h2 className="text-4xl font-extrabold text-gray-900">
             Product <span className="text-orange-600">Inventory</span>
           </h2>
-          {filteredProducts.length > 0 && <button
-            onClick={() => {
-              closeForm();
-              setShowForm(true);
-            }}
-            className="cp flex items-center space-x-2 px-6 py-3 bg-orange-600 text-white rounded-full font-semibold shadow-lg hover:bg-orange-700 transition"
-            disabled={loading}
-          >
-            <PlusCircle size={20} />
-            <span>Add New Product</span>
-          </button>}
+          {filteredProducts.length > 0 && (
+            <button
+              onClick={() => {
+                closeForm();
+                setShowForm(true);
+              }}
+              className="cp flex items-center space-x-2 px-6 py-3 bg-orange-600 text-white rounded-full font-semibold shadow-lg hover:bg-orange-700 transition"
+              disabled={loading}
+            >
+              <PlusCircle size={20} />
+              <span>Add New Product</span>
+            </button>
+          )}
         </div>
 
         {/* Category Filter */}
         <div className="mb-6">
           <select
             value={filteredCategory}
-            onChange={handleCategoryChange}
+            onChange={(e) => setFilteredCategory(e.target.value)}
             className="border px-4 py-2 rounded-lg focus:ring-2 focus:ring-orange-500"
           >
             <option value="All">All Categories</option>
@@ -157,11 +209,16 @@ const Owner = () => {
           </select>
         </div>
 
-        {loading && !products.length && <p className="text-center py-10 text-gray-500">Loading...</p>}
+        {/* Product Cards */}
+        {loading && !products.length && (
+          <p className="text-center py-10 text-gray-500">Loading...</p>
+        )}
 
         {filteredProducts.length === 0 && !loading ? (
           <div className="flex flex-col items-center py-20 bg-white rounded-xl shadow-md">
-            <p className="text-xl text-gray-500 mb-4">You have no products yet.</p>
+            <p className="text-xl text-gray-500 mb-4">
+              You have no products yet.
+            </p>
             <button
               onClick={() => {
                 closeForm();
@@ -181,16 +238,26 @@ const Owner = () => {
                 className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden hover:shadow-2xl transition-all"
               >
                 <div className="relative">
-                  <img src={item.image || "/placeholder.png"} alt={item.name} className="h-60 w-full object-cover" />
+                  <img
+                    src={item.image || "/placeholder.png"}
+                    alt={item.name}
+                    className="h-60 w-full object-cover"
+                  />
                   <span className="absolute top-3 right-3 bg-orange-600 text-white text-xs font-bold px-3 py-1 rounded-full">
                     {item.category}
                   </span>
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-900 truncate">{item.name}</h3>
-                  <p className="text-sm text-gray-500 mt-1 line-clamp-2">{item.description}</p>
+                  <h3 className="text-xl font-bold text-gray-900 truncate">
+                    {item.name}
+                  </h3>
+                  <p className="text-sm text-gray-500 mt-1 line-clamp-2">
+                    {item.description}
+                  </p>
                   <div className="flex justify-between items-center mt-4 pt-4 border-t">
-                    <span className="text-2xl font-extrabold text-orange-600">${item.price}</span>
+                    <span className="text-2xl font-extrabold text-orange-600">
+                      ${item.price}
+                    </span>
                     <StockTag availableQuantity={item.availableQuantity} />
                   </div>
 
@@ -220,7 +287,9 @@ const Owner = () => {
         <div className="fixed inset-0 backdrop-blur-xs flex justify-center items-center z-50">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl text-center">
             <h3 className="text-xl font-bold mb-4">Delete this product?</h3>
-            <p className="text-gray-500 mb-6">This action cannot be undone.</p>
+            <p className="text-gray-500 mb-6">
+              This action cannot be undone.
+            </p>
             <div className="flex justify-center space-x-4">
               <button
                 onClick={() => setDeleteModal({ show: false, id: null })}
@@ -235,137 +304,6 @@ const Owner = () => {
                 Delete
               </button>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Form Modal */}
-      {showForm && (
-        <div className="fixed inset-0 flex justify-center items-center z-50 p-4 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-8 shadow-2xl w-full max-w-lg">
-            <div className="flex justify-between items-center mb-6 border-b pb-3">
-              <h2 className="text-2xl font-bold text-gray-800">
-                {isEditing ? "Edit Product" : "Add Product"}
-              </h2>
-              <button onClick={closeForm} className="text-gray-400 hover:text-gray-600">
-                <X size={24} />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Product name"
-                required
-                className="w-full border px-4 py-3 rounded-xl focus:ring-2 focus:ring-orange-500"
-              />
-              <textarea
-                name="description"
-                value={formData.description}
-                onChange={handleChange}
-                placeholder="Description"
-                rows="3"
-                required
-                className="w-full border px-4 py-3 rounded-xl focus:ring-2 focus:ring-orange-500"
-              />
-              <select
-                name="category"
-                value={formData.category}
-                onChange={handleChange}
-                required
-                className="w-full border px-4 py-3 rounded-xl focus:ring-2 focus:ring-orange-500"
-              >
-                <option value="Cake">Cake</option>
-                <option value="Cookies">Cookies</option>
-                <option value="Waffles">Waffles</option>
-                <option value="Macarons">Macarons</option>
-                <option value="Snacks">Snacks</option>
-                <option value="Beverages">Beverages</option>
-              </select>
-
-              <div className="flex space-x-4">
-                <input
-                  type="number"
-                  name="price"
-                  value={formData.price}
-                  onChange={handleChange}
-                  placeholder="Price"
-                  min="0"
-                  step="0.01"
-                  required
-                  className="w-full border px-4 py-3 rounded-xl focus:ring-2 focus:ring-orange-500"
-                />
-                <input
-                  type="number"
-                  name="availableQuantity"
-                  value={formData.availableQuantity}
-                  onChange={handleChange}
-                  placeholder="Qty"
-                  min="0"
-                  required
-                  className="w-full border px-4 py-3 rounded-xl focus:ring-2 focus:ring-orange-500"
-                />
-              </div>
-
-              <div className="flex space-x-3">
-                <input
-                  type="text"
-                  name="size"
-                  value={formData.size}
-                  onChange={handleChange}
-                  placeholder="Size"
-                  required
-                  className="w-full border px-4 py-3 rounded-xl focus:ring-2 focus:ring-orange-500"
-                />
-                <input
-                  type="text"
-                  name="color"
-                  value={formData.color}
-                  onChange={handleChange}
-                  placeholder="Color"
-                  required
-                  className="w-full border px-4 py-3 rounded-xl focus:ring-2 focus:ring-orange-500"
-                />
-                <input
-                  type="text"
-                  name="shape"
-                  value={formData.shape}
-                  onChange={handleChange}
-                  placeholder="Shape"
-                  required
-                  className="w-full border px-4 py-3 rounded-xl focus:ring-2 focus:ring-orange-500"
-                />
-              </div>
-
-              <label className="block mt-3">
-                <span className="text-gray-700 font-medium mb-2 block">
-                  Product Image {isEditing && <span className="text-xs text-gray-500">(optional)</span>}
-                </span>
-                <input
-                  type="file"
-                  onChange={handleFileChange}
-                  accept="image/*"
-                  className="block w-full text-sm border rounded-lg file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-white file:bg-orange-600 hover:file:bg-orange-700"
-                  required={!isEditing}
-                />
-              </label>
-
-              <div className="flex justify-end space-x-4 pt-4 border-t mt-6">
-                <button onClick={closeForm} type="button" className="px-6 py-3 rounded-xl bg-gray-100">
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="px-6 py-3 bg-orange-600 text-white rounded-xl hover:bg-orange-700 font-semibold"
-                >
-                  {isEditing ? "Save Changes" : "Add Product"}
-                </button>
-              </div>
-            </form>
           </div>
         </div>
       )}

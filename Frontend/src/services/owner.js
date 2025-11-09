@@ -109,8 +109,8 @@ export const getOwnerProducts = async (ownerId) => {
 // ============================
 export const deleteProduct = async (productId) => {
   try {
-    const { data } = await API.delete(`/owners/${productId}`);
-    return { success: true, message: data.message, productId: data.productId };
+    const res = await API.delete(`/owners/${productId}`);
+    return { message: res?.message, productId: res?.data?.productId };
   } catch (error) {
     console.error("deleteProduct error:", error);
     return {

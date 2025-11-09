@@ -55,12 +55,15 @@ export const useProductStore = create((set, get) => ({
   removeProduct: async (id) => {
     set({ loading: true });
     try {
-      await deleteProduct(id);
-      set((state) => ({
-        products: state.products.filter((p) => p._id !== id),
-        loading: false,
-      }));
-      toast.success("🗑️ Product deleted!");
+      const res = await deleteProduct(id);
+      console.log(res);
+      if(res.status){
+        set((state) => ({
+          products: state.products.filter((p) => p._id !== id),
+          loading: false,
+        }));
+      }
+      toast(res.message, {duration: 3000, icon:'ℹ️'});
     } catch (error) {
       const msg = error.response?.data?.message || error.message;
       set({ loading: false });

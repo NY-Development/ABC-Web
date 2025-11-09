@@ -58,6 +58,51 @@ Content-Type: application/json
     "role": "owner"
 }
 
+### Login Owner 1
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "owner1@example.com",
+    "password": "password123"
+}
+
+### Login Owner 2
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "owner2@example.com",
+    "password": "password123"
+}
+
+### Login Owner 3
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+     "email": "owner3@example.com",
+    "password": "password123"
+}
+
+### Login Owner 4
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "owner4@example.com",
+    "password": "password123"
+}
+
+### Login Owner 5
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "owner5@example.com",
+    "password": "password123"
+}
+
 ### Additional Info for Owner 1
 POST http://localhost:5000/api/owners/additional-info
 Content-Type: application/json
