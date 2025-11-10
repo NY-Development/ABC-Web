@@ -264,13 +264,13 @@ const Owner = () => {
                   <div className="mt-5 flex justify-end space-x-3">
                     <button
                       onClick={() => handleEdit(item)}
-                      className="p-2 text-orange-600 bg-orange-50 rounded-full hover:bg-orange-100 transition shadow-sm"
+                      className="cp p-2 text-orange-600 bg-orange-50 rounded-full hover:bg-orange-100 transition shadow-sm"
                     >
                       <Edit size={18} />
                     </button>
                     <button
                       onClick={() => confirmDelete(item._id)}
-                      className="p-2 text-red-600 bg-red-50 rounded-full hover:bg-red-100 transition shadow-sm"
+                      className="cp p-2 text-red-600 bg-red-50 rounded-full hover:bg-red-100 transition shadow-sm"
                     >
                       <Trash2 size={18} />
                     </button>
