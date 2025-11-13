@@ -34,9 +34,11 @@ const Admin = () => {
         } else if (currentTab === "users") {
           const data = await getAllUsers();
           setUsers(data);
+          console.log(data)
         } else if (currentTab === "owners") {
           const data = await getAllOwners();
           setOwners(data);
+          console.log(data);
         } else if (currentTab === "payments") {
           const data = await getAllPayments();
           setPayments(data);
@@ -72,8 +74,8 @@ const Admin = () => {
         <div className="flex items-center gap-4">
           <Users className="text-orange-500 w-8 h-8" />
           <div>
-            <h3 className="text-gray-600 dark:text-gray-300 font-medium">Total Users</h3>
-            <p className="text-2xl font-bold">{dashboard?.totalUsers || 0}</p>
+            <h3 className="text-gray-600 dark:text-gray-900 font-medium">Total Users</h3>
+            <p className="text-2xl font-bold">{dashboard?.stats?.totalUsers || 0}</p>
           </div>
         </div>
       </div>
@@ -82,7 +84,7 @@ const Admin = () => {
           <Store className="text-orange-500 w-8 h-8" />
           <div>
             <h3 className="text-gray-600 dark:text-gray-300 font-medium">Total Owners</h3>
-            <p className="text-2xl font-bold">{dashboard?.totalOwners || 0}</p>
+            <p className="text-2xl font-bold">{dashboard?.stats?.totalOwners || 0}</p>
           </div>
         </div>
       </div>
@@ -91,7 +93,7 @@ const Admin = () => {
           <DollarSign className="text-orange-500 w-8 h-8" />
           <div>
             <h3 className="text-gray-600 dark:text-gray-300 font-medium">Total Revenue</h3>
-            <p className="text-2xl font-bold">Br {dashboard?.totalRevenue || 0}</p>
+            <p className="text-2xl font-bold">Br {dashboard?.stats?.totalRevenue || 0}</p>
           </div>
         </div>
       </div>
@@ -172,7 +174,7 @@ const Admin = () => {
           </tr>
         </thead>
         <tbody>
-          {payments.map((p) => (
+          {payments?.payments.map((p) => (
             <tr key={p._id} className="border-b hover:bg-orange-50 dark:hover:bg-gray-700">
               <td className="p-3">{p.customer?.name || "—"}</td>
               <td className="p-3">Br {p.amount}</td>
@@ -198,7 +200,7 @@ const Admin = () => {
   return (
     <div className="max-w-7xl mx-auto py-10 px-4 space-y-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-gray-800 dark:text-white flex items-center gap-3">
+        <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-900 flex items-center gap-3">
           {currentTab === "users" && <Users className="text-orange-500" />}
           {currentTab === "owners" && <Store className="text-orange-500" />}
           {currentTab === "payments" && <DollarSign className="text-orange-500" />}
