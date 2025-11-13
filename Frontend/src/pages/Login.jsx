@@ -31,6 +31,10 @@ const Login = () => {
         return;
       }
 
+      if(localStorage.getItem('HomeOrderLink')){
+        navigate(localStorage.getItem('HomeOrderLink'));
+        toast.success(`Welcome back, ${loggedInUser.name || "User"}!`);
+      }
       const destination =
         loggedInUser.role === "owner" && loggedInUser?.ownerInfo?.firstLogin === false
           ? "/additionalInfo"

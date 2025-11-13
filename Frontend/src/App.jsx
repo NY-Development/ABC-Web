@@ -62,6 +62,7 @@ const App = () => {
               <Route path="/oauth-success" element={<OAuthSuccess />} />
               <Route path="/owner" element={<Owner />} />
               <Route path="/ownerproducts/:id" element={<OwnerProducts />} />
+              <Route path="/ownerproducts" element={<OwnerProducts />} />
               <Route path="/orderForm" element={<OrderForm />} />
               <Route path="/ordercenter" element={<OrderCenter />} />
               <Route path="/clientorder" element={<ClientOrder />} />
