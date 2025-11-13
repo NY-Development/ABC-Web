@@ -54,6 +54,7 @@ export const logoutUser = async () => {
   return res.data;
 };
 
-export const uploadProfileImage = async () => {
-  
+export const uploadProfileImage = async (formData) => {
+  const res = await API.put("/auth/update-profile", formData);
+  return res.data;
 }

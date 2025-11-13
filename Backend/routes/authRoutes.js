@@ -1,5 +1,6 @@
 import express from "express";
 import passport from "passport";
+import upload from "../middlewares/upload.js"
 import "../configs/passport.js"; // make sure strategy is loaded
 import {
   register,
@@ -12,6 +13,7 @@ import {
   logout,
   getAllUsers,
   getUserById,
+  updateProfile
 } from "../controllers/authController.js";
 import { protect } from "../middlewares/auth.js";
 
@@ -21,6 +23,7 @@ router.get("/profile", protect, profile);
 router.get("/", getAllUsers);
 router.get("/:id", getUserById);
 
+router.put("/update-profile", protect, upload.single("image"), updateProfile);
 router.post("/register", register);
 router.post("/verify-otp", verifyOtp);
 router.post("/resend-otp", resendOtp);

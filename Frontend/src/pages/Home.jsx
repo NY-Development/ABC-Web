@@ -96,7 +96,7 @@ const Home = () => {
               <CakeCard
                 title={product.title}
                 description={product.description}
-                urlLink={`/ownerproducts/${user? user?._id : ''}`}
+                urlLink={`/ownerproducts${user? user?._id : ''}`}
                 imageUrl={product.img}
                 user={user}
               />

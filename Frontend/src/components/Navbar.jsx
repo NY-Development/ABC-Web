@@ -77,15 +77,23 @@ const Navbar = () => {
           </button>
 
           {/* Profile Button */}
-          {user && (
-            <button
-              onClick={() => setIsOpen(true)}
-              className="cp flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors"
-            >
-              <User size={18} />
-              <span>Profile</span>
-            </button>
-          )}
+          {user && (
+            <button
+              onClick={() => setIsOpen(true)}
+              className="cp flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors"
+            >
+              {user.image ? (
+                <img 
+                  src={user.image} 
+                  alt="User Profile" 
+                  className="w-6 h-6 rounded-full object-cover border-2 border-white ring-1 ring-orange-200" 
+                />
+              ) : (
+                <User size={20} />
+              )}
+              <span className="hidden sm:inline">Profile</span>
+            </button>
+          )}
 
           {/* Menu Button */}
           <button

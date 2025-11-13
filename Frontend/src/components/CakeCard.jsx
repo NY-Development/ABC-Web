@@ -39,7 +39,7 @@ const CakeCard = ({ title, description, urlLink, imageUrl, user }) => {
             aria-label={`Add ${title} to cart`}
           >
             <ShoppingCart size={18} className="mr-2" />
-            <button onClick={() => localStorage.setItem('HomeOrderLink', urlLink)}>Order</button>
+            <button className='cp'onClick={() => localStorage.setItem('HomeOrderLink', urlLink)}>Order</button>
           </Link>
         </div>
       </div>

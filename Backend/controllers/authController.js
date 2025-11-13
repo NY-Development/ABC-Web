@@ -5,6 +5,17 @@ import jwt from "jsonwebtoken";
 import { sendEmail } from "../utils/email.js";
 //import { sendSms } from "../utils/sendSms.js";
 import { generateOtp } from "../utils/otp.js";
+import imagekit from "../configs/imageKit.js";
+
+// Helper to upload file to ImageKit
+const uploadToImageKit = async (file) => {
+  if (!file) return null;
+  const uploadResponse = await imagekit.upload({
+    file: file.buffer,
+    fileName: `${Date.now()}-${file.originalname}`,
+  });
+  return uploadResponse.url;
+};
 
 // ================== Register ==================
 export const register = async (req, res) => {
@@ -277,6 +288,40 @@ export const getUserById = async (req, res) => {
   }
 };
 
+// ================== Update Profile ==================
+export const updateProfile = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const { name, phone } = req.body;
 
+    const user = await User.findById(userId);
+    if (!user) return res.status(404).json({ message: "User not found" });
 
+    // Upload new image to ImageKit if provided
+    let imageUrl;
+    if (req.file) {
+      imageUrl = await uploadToImageKit(req.file);
+    }
 
+    // Update allowed fields
+    if (name) user.name = name;
+    if (phone) user.phone = phone;
+    if (imageUrl) user.image = imageUrl;
+
+    await user.save();
+
+    res.status(200).json({
+      message: "Profile updated successfully",
+      user: {
+        name: user.name,
+        phone: user.phone,
+        image: user.image,
+        email: user.email,
+        subscription: user.subscription || null,
+      },
+    });
+  } catch (error) {
+    console.error("Update profile error:", error);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};

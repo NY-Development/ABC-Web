@@ -12,6 +12,7 @@ const Login = () => {
     email: "", 
     password: "" 
   });
+  console.log(localStorage.getItem("HomeOrderLink"));
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -31,9 +32,12 @@ const Login = () => {
         return;
       }
 
-      if(localStorage.getItem('HomeOrderLink')){
-        navigate(localStorage.getItem('HomeOrderLink'));
+      if(localStorage.getItem('HomeOrderLink') && loggedInUser.role === "customer"){
+        const result = localStorage.getItem("HomeOrderLink");
+        navigate(result);
         toast.success(`Welcome back, ${loggedInUser.name || "User"}!`);
+        localStorage.removeItem("HomeOrderLink");
+        return;
       }
       const destination =
         loggedInUser.role === "owner" && loggedInUser?.ownerInfo?.firstLogin === false
