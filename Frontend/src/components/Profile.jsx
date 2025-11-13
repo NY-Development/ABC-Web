@@ -58,7 +58,7 @@ const Profile = ({ onClose, user }) => {
   };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center backdrop-blur-xs z-[9999] p-4 overflow-y-auto">
+    <div className="pt-60 fixed inset-0 flex items-center justify-center backdrop-blur-xs z-[9999] p-4 overflow-y-auto">
       <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-2xl w-full max-w-lg transform transition-all duration-300 scale-100 relative my-8">
         
         {/* Close Button */}

@@ -12,7 +12,6 @@ const Login = () => {
     email: "", 
     password: "" 
   });
-  console.log(localStorage.getItem("HomeOrderLink"));
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
