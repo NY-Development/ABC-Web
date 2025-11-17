@@ -1,10 +1,27 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import { Utensils, Zap, MapPin, DollarSign, Users, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import HomeImage from "../assets/home.png"
+import p1 from "../assets/product1.png";
+import p2 from "../assets/product2.png";
+import p3 from "../assets/product3.png";
+import p4 from "../assets/product4.png";
+import p5 from "../assets/product5.png";
+
+const heroImages = [HomeImage, p1, p2, p3, p4, p5];
 
 const About = () => {
   // Utility for defining key features to map over
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  // Rotate hero images every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) =>
+        prevIndex === heroImages.length - 1 ? 0 : prevIndex + 1
+      );
+    }, 3000); // 3 seconds
+    return () => clearInterval(interval);
+  }, []);
   const features = [
     { 
       icon: Utensils, 
@@ -65,13 +82,24 @@ const About = () => {
             </p>
           </div>
 
-          <div className="order-1 md:order-2 rounded-[55px] overflow-hidden shadow-2xl">
-            <img 
-              src={HomeImage} 
-              alt="Mission Concept" 
-              className="w-full h-auto object-cover rounded-3xl" 
-            />
+        <div className="rounded-[55px] md:w-1/2 overflow-hidden mt-8 md:mt-0 shadow-2xl relative h-[350px] md:h-[420px]">
+          <div
+            className="flex w-full h-full transition-transform duration-700 ease-in-out"
+            style={{
+              transform: `translateX(-${currentImageIndex * 100}%)`,
+              width: `${heroImages.length * 18}%`,
+            }}
+          >
+            {heroImages.map((img, i) => (
+              <img
+                key={i}
+                src={img}
+                alt={`Hero ${i}`}
+                className="w-full h-full object-cover flex-shrink-0"
+              />
+            ))}
           </div>
+        </div>
         </div>
       </section>
       
