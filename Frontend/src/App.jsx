@@ -28,6 +28,8 @@ import OwnerProducts from "./pages/OwnerProducts";
 import PrivacyPage from "./pages/PrivacyPage";
 import TermsPage from "./pages/TermsPage";
 import EULA from "./pages/EULA";
+import Payment from "./pages/Payment"
+import Screenshot from "./pages/Screenshot"
 // import {Analytics} from "@vercel/analytics/react"
 
 // const {user} = useAuth();
@@ -70,6 +72,8 @@ const App = () => {
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/eula" element={<EULA />} />
+              <Route path="/payment/success" element={<Payment />} />
+              <Route path="/screenshot" element={<Screenshot />} />
               {/* <Route path="/order" element={<Order />} /> */}
               {/* <Route path="/notification" element={<Orders />} /> */}
 
