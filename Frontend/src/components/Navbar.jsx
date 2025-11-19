@@ -108,15 +108,40 @@ const Navbar = () => {
         } bg-white border-t border-orange-600 shadow-lg`}
       >
         <div className="flex flex-col space-y-1 p-4">
-          {user && user?.role === "customer" ? (
+        {user?.role === "admin" ? (
             <>
+              <h4 className="text-xs font-semibold uppercase text-gray-500 pt-2 pb-1 border-b mb-1">Admin Panel</h4>
+              <Link
+                to="/admin"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+              >
+                <LayoutDashboard size={20} className="text-orange-500" />
+                <span>Dashboard</span>
+              </Link>
+              <Link
+                to="/admin/users"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+              >
+                <Users size={20} className="text-orange-500" />
+                <span>Users</span>
+              </Link>
               <Link
                 to="/admin/owners"
                 onClick={() => setIsMenuOpen(false)}
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <Store size={18} className="text-orange-500" />
-                <span>{t("bakeries")}</span>
+                <span>Owners</span>
+              </Link>
+              <Link
+                to="/admin/payments"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+              >
+                <DollarSign size={20} className="text-orange-500" />
+                <span>Payments</span>
               </Link>
               <Link
                 to="/contact"
@@ -124,7 +149,7 @@ const Navbar = () => {
                 className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
               >
                 <Mail size={20} className="text-orange-500" />
-                <span>{t("contact")}</span>
+                <span>Contact</span>
               </Link>
               <button
                 onClick={handleLogout}
