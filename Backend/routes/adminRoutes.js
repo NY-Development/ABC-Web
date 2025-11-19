@@ -5,13 +5,13 @@ import { protect, adminOnly} from "../middlewares/auth.js";
 
 const router = express.Router();
 
+router.get("/owners/:id",  getOwnerById);
 // All routes below are protected & admin-only
 router.use(protect, adminOnly);
 
 router.get("/dashboard",  getAdminDashboardStats);
 router.get("/",  getAllUsers);
 router.get("/owners",  getAllOwners);
-router.get("/owners/:id",  getOwnerById);
 router.get("/:userId/details", getUserAndRelatedData);
 router.delete("/users/:userId", deleteUserAndRelatedData);
 router.delete("/users", deleteAllUsersAndRelatedData);

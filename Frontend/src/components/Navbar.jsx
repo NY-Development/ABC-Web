@@ -50,7 +50,7 @@ const Navbar = () => {
     <nav
       className={`w-full ${
         isDark ? "bg-gray-800" : "bg-orange-400"
-      } shadow-xl sticky top-0 z-50`}
+      } shadow-xl top-0 z-50`}
     >
       <div className="py-4 px-6 max-w-7xl mx-auto flex justify-between items-center">
         <Link

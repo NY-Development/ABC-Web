@@ -24,7 +24,7 @@ const OrderForm = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#001139] to-[#000] p-8">
+    <div className="flex min-h-screen items-center justify-center backdrop-blur-xs p-8">
       <div className="w-full max-w-lg rounded-lg shadow-lg p-8">
         <h2 className="text-3xl font-semibold text-center mb-6 text-orange-500">Special Order Form</h2>
         <form className="space-y-6" onSubmit={handleSubmit}>
