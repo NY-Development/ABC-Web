@@ -1,3 +1,12 @@
+import React from 'react'
+
+const Screenshot = () => {
+	return (
+		<div>Screenshot</div>
+	)
+}
+
+export default Screenshot
 // import React, { useState, useRef, useEffect } from "react";
 // import { toast } from "react-hot-toast";
 // import { uploadPaymentScreenshot } from "../services/payment";
