@@ -50,7 +50,7 @@ const Navbar = () => {
     <nav
       className={`w-full ${
         isDark ? "bg-gray-800" : "bg-orange-400"
-      } shadow-xl top-0 z-50`}
+      } shadow-xl top-0 z-50 `}
     >
       <div className="py-4 px-6 max-w-7xl mx-auto flex justify-between items-center">
         <Link
@@ -114,12 +114,16 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <div
-        className={`${
-          isMenuOpen ? "block" : "hidden"
-        } bg-white border-t border-orange-600 shadow-lg`}
-      >
+        {/* Mobile Menu */}
+        <div
+        className={`overflow-hidden transition-all duration-700 ease-in-out 
+        ${isMenuOpen 
+        ? "max-h-[600px] opacity-100" 
+        : "max-h-0 opacity-0 pointer-events-none"
+        }
+        bg-white border-t border-orange-600 shadow-lg`}
+        >
+
         <div className="flex flex-col space-y-1 p-4">
           {/* 👑 ADMIN LINKS - NEWLY EXPANDED */}
           {user?.role === "admin" ? (

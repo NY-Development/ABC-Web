@@ -135,7 +135,7 @@ const Register = () => {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder="Password (Min 8 characters)" 
+                placeholder="Password(Min-8)" 
                 required 
                 minLength={8}
                 className="w-full px-5 pl-10 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
