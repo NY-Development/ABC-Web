@@ -123,6 +123,7 @@ const AdditionalInfo = () => {
                     const formatted_address = `${city || ""}, ${regionName || ""}, ${country || ""}`.trim();
                     const googleLink = `https://www.google.com/maps?q=${lat},${lon}`;
 
+                    if(country !== "Ethiopia") return;
                     const detected = {
                         ip,
                         city: city || "Unknown City",

@@ -13,9 +13,11 @@ import {
   Layers,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import BakeryMap from "./BakeryMap"; // Your map component
 
 const BakeryCard = ({ company, ownerId }) => {
   const [showDetails, setShowDetails] = useState(false);
+  const [showMap, setShowMap] = useState(false); // new state
   const navigate = useNavigate();
 
   const {
@@ -31,7 +33,19 @@ const BakeryCard = ({ company, ownerId }) => {
     website,
     establishedYear,
     owner,
+    mapLocation, // Google Maps link like "https://www.google.com/maps?q=40.7126,-74.0066"
   } = company;
+
+  // Extract lat/lng from Google Maps link
+  let lat = null;
+  let lng = null;
+  if (mapLocation) {
+    const match = mapLocation.match(/q=([-.\d]+),([-.\d]+)/);
+    if (match) {
+      lat = parseFloat(match[1]);
+      lng = parseFloat(match[2]);
+    }
+  }
 
   const displayBranches =
     branches && Array.isArray(branches) ? branches.join(", ") : branches;
@@ -152,6 +166,20 @@ const BakeryCard = ({ company, ownerId }) => {
               >
                 <LinkIcon size={18} /> Visit Official Website
               </a>
+            )}
+
+            {/* Show Map */}
+            {lat && lng && (
+              <div className="mt-4">
+                <button
+                  onClick={() => setShowMap(!showMap)}
+                  className="bg-orange-100 text-orange-700 px-3 py-1 rounded-md mb-2 text-sm font-medium"
+                >
+                  {showMap ? "Hide Location" : "See Location"}
+                </button>
+
+                {showMap && <BakeryMap lat={lat} lng={lng} />}
+              </div>
             )}
           </div>
         )}

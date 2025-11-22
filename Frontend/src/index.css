@@ -53,3 +53,15 @@ body {
 .text-black {
     color: #000000; /* Black text */
 }
+
+/* rotate flip */
+/* Flip Card Utilities */
+.perspective {
+  perspective: 1000px;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
