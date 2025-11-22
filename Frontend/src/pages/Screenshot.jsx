@@ -160,7 +160,7 @@ const Screenshot = () => {
 						to="/register"
 						className="inline-block px-8 py-3 text-white bg-orange-600 hover:bg-orange-700 transition duration-300 rounded-full shadow-lg transform hover:scale-[1.02]"
 					>
-						Register Now
+						Choose A Product First
 					</Link>
 				</div>
 			</div>
