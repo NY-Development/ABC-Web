@@ -11,7 +11,7 @@ import {
 	DollarSign,
 	Tag,
 } from "lucide-react";
-import GoBack from "../components/GoBack";
+import GoBack from "../components/GoBack"
 import { useNavigate, Link } from "react-router-dom";
 import BgImage from "../assets/ABC_Logo.png"
 

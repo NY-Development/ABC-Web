@@ -5,7 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 const GoBack = ({ id }) => {
   return (
     <Link
-      to={`/ownerProducts/${id}`}
+      to={(id !== undefined) ? `/ownerProducts/${id}` : '/'}
       className="flex items-center text-gray-600 hover:text-orange-600 transition-colors duration-300 mb-6 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-md w-max"
     >
       <ArrowLeft size={20} className="mr-2" />
