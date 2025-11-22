@@ -11,7 +11,7 @@ import {
 	DollarSign,
 	Tag,
 } from "lucide-react";
-import GoBack from "../components/GoBack"
+// import GoBack from "../components/GoBack"
 import { useNavigate, Link } from "react-router-dom";
 import BgImage from "../assets/ABC_Logo.png"
 
@@ -180,7 +180,7 @@ const Screenshot = () => {
         }}
       />
 			<div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 border-t-8 border-orange-600 relative">
-				<GoBack />
+				{/* <GoBack /> */}
 				<h2 className="text-3xl font-extrabold text-center text-gray-800 mb-2">
 					Payment Details
 				</h2>
