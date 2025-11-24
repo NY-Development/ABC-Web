@@ -1,69 +1,62 @@
-import { useState } from "react";
-import { ShoppingCart, Tag } from "lucide-react";
+// src/components/ProductCard.jsx (Updated)
+
+import { ShoppingCart, Tag, Info } from "lucide-react";
 import useOrderModalStore from "../store/orderModalStore";
 
-const ProductCard = ({ product }) => {
+// Added onViewDetails prop
+const ProductCard = ({ product, onViewDetails }) => { 
   const { openModal } = useOrderModalStore();
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false); // State for dropdown
-
-  const toggleDetails = () => {
-    setIsDetailsOpen((prev) => !prev);
-  };
 
   return (
-    <div className="bg-white rounded-2xl shadow-md hover:shadow-lg transition p-4 flex flex-col justify-between">
+    <div 
+        className="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-4 flex flex-col justify-between group cursor-pointer"
+        // Pass the product to the detail handler when the card container is clicked
+        onClick={() => onViewDetails(product)} 
+    >
       <img
         src={product?.image || "/placeholder.jpg"}
         alt={product?.name}
-        className="w-full h-48 object-cover rounded-lg"
+        className="w-full h-48 object-cover rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
       />
       <div className="mt-3">
-        <h3 className="text-lg font-semibold">{product?.name}</h3>
+        <h3 className="text-xl font-bold text-gray-900">{product?.name}</h3>
         <p className="text-sm text-gray-600 truncate">{product?.description}</p>
 
-        <div className="flex items-center justify-between mt-3">
+        <div className="flex items-center justify-between mt-3 border-t border-dashed pt-3">
           <div className="flex items-center gap-1 text-sm text-gray-500">
-            <Tag size={14} />
+            <Tag size={14} className="text-orange-400" />
             <span>{product?.category || "Uncategorized"}</span>
           </div>
-          <span className="font-bold text-orange-600">Br {product?.price}</span>
+          <span className="font-bold text-2xl text-orange-600">Br {product?.price}</span>
         </div>
       </div>
 
-      <div className="mt-4 flex flex-col gap-2 justify-center">
+      <div className="mt-4 flex gap-2 justify-center">
+        {/* Order Now Button */}
         <button
-          onClick={() => openModal(product)}
-          className="cp flex-1 flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg transition"
+          onClick={(e) => {
+            e.stopPropagation(); // Prevents card click from opening detail view
+            openModal(product);
+          }}
+          className="flex-1 flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-xl transition text-base font-semibold shadow-md"
         >
-          <ShoppingCart size={20} className="text-white" />
-          <span className="text-lg font-semibold">Order Now</span>
+          <ShoppingCart size={20} />
+          Order
         </button>
+
+        {/* View Details Button (Explicitly calls the detail view handler) */}
         <button
-          onClick={toggleDetails}
-          className="cp flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg transition hover:bg-gray-100"
+          onClick={(e) => {
+            e.stopPropagation(); // Prevents card click from opening detail view
+            onViewDetails(product);
+          }}
+          className="flex-shrink-0 border border-gray-300 text-gray-700 p-2 rounded-xl transition hover:bg-gray-100"
+          title="View Product Details"
         >
-          {isDetailsOpen ? "Hide Details" : "View Details"}
+            <Info size={20} />
         </button>
       </div>
-
-      {/* Dropdown for Product Details */}
-      {isDetailsOpen && (
-        <div className="mt-4 p-4 border-t border-gray-200">
-          <p className="text-sm text-gray-500">Category: {product.category || "N/A"}</p>
-          {product.size && (
-            <p className="text-sm text-gray-500">Size: {product.size}</p>
-          )}
-          {product.color && (
-            <p className="text-sm text-gray-500">Color: {product.color}</p>
-          )}
-          {product.shape && (
-            <p className="text-sm text-gray-500">Shape: {product.shape}</p>
-          )}
-          <p className="text-sm text-gray-500">
-            Available Quantity: {product.availableQuantity}
-          </p>
-        </div>
-      )}
+      {/* Removed the internal isDetailsOpen dropdown */}
     </div>
   );
 };

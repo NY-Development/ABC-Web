@@ -173,7 +173,7 @@ const BakeryCard = ({ company, ownerId }) => {
               <div className="mt-4">
                 <button
                   onClick={() => setShowMap(!showMap)}
-                  className="bg-orange-100 text-orange-700 px-3 py-1 rounded-md mb-2 text-sm font-medium"
+                  className="cp bg-orange-100 text-orange-700 px-3 py-1 rounded-md mb-2 text-sm font-medium"
                 >
                   {showMap ? "Hide Location" : "See Location"}
                 </button>

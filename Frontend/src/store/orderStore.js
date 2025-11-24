@@ -34,7 +34,6 @@ export const useOrderStore = create((set, get) => ({
     try {
       const res = await getUserOrders();
       set({ orders: res.orders || [], loading: false });
-      console.log(res)
     } catch (error) {
       toast.error("Failed to load your orders.");
       set({ loading: false, error: error.message });
