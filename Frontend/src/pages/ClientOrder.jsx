@@ -32,8 +32,7 @@ const OrderItemRow = ({ order, onCancel }) => {
     const isPastOrder = !canCancel; 
 
     if (isPastOrder) {
-        // Static quantity display for completed/in-progress/delivered/cancelled orders
-        return <span className="text-gray-900 font-medium">{order.quantity}</span>
+      return <span className="text-gray-900 font-medium">{order.quantity}</span>
     }
 
     return (
@@ -60,7 +59,8 @@ const OrderItemRow = ({ order, onCancel }) => {
   };
 
   return (
-    <div className="grid grid-cols-7 items-center py-4 border-b border-gray-200 text-sm">
+    <>
+    <div className="hidden lg:grid grid-cols-7 items-center py-4 border-b border-gray-200 text-sm">
       
       {/* 1. Image Column */}
       <div className="col-span-1 flex items-center">
@@ -98,11 +98,33 @@ const OrderItemRow = ({ order, onCancel }) => {
       <div className="col-span-1 font-semibold text-gray-900 text-right">
         Br {totalItemPrice.toFixed(2)}
       </div>
-
     </div>
+
+    {/* Mobile View */}
+    <div className="lg:hidden bg-gray-50 p-4 mb-4 rounded-lg shadow-md flex items-center justify-between">
+      <div className="flex items-center">
+        <img 
+          src={order.product?.image || "/placeholder.jpg"} 
+          alt={order.product?.name || "Item"} 
+          className="w-16 h-16 object-cover rounded-md mr-4" 
+        />
+        <div>
+          <div className="text-base font-medium">{order.product?.name || 'Order Details'}</div>
+          <div className="text-xs text-gray-500">Order ID: {order._id.substring(0, 8)}...</div>
+        </div>
+      </div>
+      <div className="flex flex-col items-end">
+        <span className={`text-xs font-semibold rounded-full px-2 py-1 ${getStatusClasses(order.status)} w-fit`}>
+          {order.status.toUpperCase()}
+        </span>
+        <div className="font-semibold">Br {((order.product?.price || 0) * 1).toFixed(2)}</div>
+        <QuantityControl />
+        <div className="font-semibold text-gray-900">Br {totalItemPrice.toFixed(2)}</div>
+      </div>
+    </div>
+    </>
   );
 };
-
 
 const ClientOrder = () => {
   const { orders, loading, error, fetchCustomerOrders, cancelOrder } = useOrderStore(); 
