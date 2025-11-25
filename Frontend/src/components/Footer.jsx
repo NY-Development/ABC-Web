@@ -7,12 +7,7 @@ import { Link, useLocation } from "react-router-dom";
 // and assuming the privacy links navigate to separate pages.
 
 const Footer = () => {
-    // State is only kept for demonstration if a modal were to be used, 
-    // but in this version, the Link components handle navigation.
-    const [isPolicyOpen, setIsOpen] = useState(false);
     const location = useLocation(); // Hook needed for the scroll fix
-
-    // Use a utility to ensure any internal navigation from the footer resets the scroll
     useEffect(() => {
         // This runs when the component mounts or when the path changes
         if (location.pathname) {
@@ -113,7 +108,7 @@ const Footer = () => {
                             {/* Adding a common social link for completeness */}
                             <SocialIcon 
                                 Icon={FaFacebookF} 
-                                href="#" 
+                                href="https://www.facebook.com/share/1BpyASHwr3/" 
                                 label="Facebook"
                             />
                         </div>
