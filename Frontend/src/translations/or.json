@@ -35,5 +35,33 @@
   "product.title.fruit": "Fruity Tart",
   "product.desc.fruit": "Firaatii taartiin yeroo, salphaa fi qilleensa qabaa.",
   "product.title.cheesecake": "Cheesecake Bliss",
-  "product.desc.cheesecake": "Cheesecake dibata qabu hojjetame."
+  "product.desc.cheesecake": "Cheesecake dibata qabu hojjetame.",
+
+  "login.welcome_title": "Nagaan Deebinaa!",
+  "login.welcome_message": "Daabboo tolchituuwwanii fi keekota Adaamaa irra caalaa beekaman qorachuuf seenaa.",
+  "login.no_account_prompt": "Herrega hin qabdanii?",
+  "login.form_title": "Nagaan Deebinaa",
+  "login.hero_slogan": "Karaa Ajaja Kennuuf Mi’aawaa Ta’e",
+  "login.email_label": "Teessoo Imeelii",
+  "login.email_placeholder": "Teessoo Imeelii",
+  "login.password_label": "Iccitii",
+  "login.password_placeholder": "Iccitii",
+  "login.password_placeholder_min": "Iccitii (Hima 8 gadi hin taane)",
+  "login.remember_me": "Na Yaadadhu",
+  "login.forgot_password": "Iccitii keessan dagattanii?",
+  "login.sign_in_btn": "Seni",
+  "login.success_message": "Seenun Milkaa'e!",
+  "login.image_alt": "Fakkii Keekii",
+
+  "login.default_user": "Fayyadamtoota",
+  "login.or_separator": "Yookiin",
+  "login.google_sign_in_btn": "Google’n Itti Fufi",
+  "login.new_to_platform_prompt": "Tooftaa kanaaf haaraa dha?",
+  "login.sign_up_here": "Asitti Galmaa’i",
+
+  "login.button.logging_in": "Seenuu Irratti Jirra...",
+  "login.toast.redirecting_google": "Gara Googletti Geessaa Jira...",
+  "login.toast.welcome_back": "Nagaan deebi’i, {{name}}!",
+  "login.error.invalid_credentials": "Ragaalee sirrii hin taane yookiin herrega hin mirkanaa’in.",
+  "login.error.generic": "Yeroo seenuutti dogoggorri tokko uumameera."
 }
