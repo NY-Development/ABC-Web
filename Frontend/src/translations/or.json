@@ -15,21 +15,17 @@
   "logout_message": "Akkaawuntii kee irraa ba'uuf mirkanaa'aa jirtaa?",
   "cancel": "Haqi",
   "log_out_btn": "Ba'i",
-
   "home.hero.title_part1": "Nyaata mi'aawaa keessa seeni",
   "home.hero.title_part2": "Magaalaa Adamaa!",
   "home.hero.description": "Bakariiwwan fi keyikiiwwan gaggaarii Adamaa keessa jiran ilaali. Buddeenaa fi daabboo qoraattii haaraa irraa eegalee hanga keyikiiwwan hawaasaa keef hojjetamaniitti, guyyaa kee mi'aawaa gochuuf wanta hundaa qabna.",
   "home.hero.discover_btn": "ABC qoradhu",
-
   "home.products.title_part1": "Keyikiiwwan",
   "home.products.title_part2": "Gaggaarii Adamaa",
   "home.products.all_bakeries_btn": "Bakariiwwan Hunda Ilaali",
-
   "home.special_order.title_part1": "Keyikii Abjuu Kee",
   "home.special_order.title_part2": "Tolchi",
   "home.special_order.description": "Guyyaa dhalootaa, cidhaa fi hawaasa addaa keef keyikii abjuu kee ajaji. Mi'aa, bifaa fi faaya jijjiiri - guyyaa kee guddaa sanaaf sirriitti siif hojjenna.",
   "home.special_order.order_btn": "Ajaja kenni",
-
   "product.title.chocolate": "Chocolate Supreme",
   "product.desc.chocolate": "Keyikii shokolaataa baay'ee mi'aawaa.",
   "product.title.vanilla": "Vanilla Dream",
@@ -41,15 +37,41 @@
   "product.title.cheesecake": "Cheesecake Bliss",
   "product.desc.cheesecake": "Cheesecake dibata qabu hojjetame.",
 
+
+  "login.welcome_title": "Nagaan Deebinaa!",
+  "login.welcome_message": "Daabboo tolchituuwwanii fi keekota Adaamaa irra caalaa beekaman qorachuuf seenaa.",
+  "login.no_account_prompt": "Herrega hin qabdanii?",
+  "login.form_title": "Nagaan Deebinaa",
+  "login.hero_slogan": "Karaa Ajaja Kennuuf Mi’aawaa Ta’e",
+  "login.email_label": "Teessoo Imeelii",
+  "login.email_placeholder": "Teessoo Imeelii",
+  "login.password_label": "Iccitii",
+  "login.password_placeholder": "Iccitii",
+  "login.password_placeholder_min": "Iccitii (Hima 8 gadi hin taane)",
+  "login.remember_me": "Na Yaadadhu",
+  "login.forgot_password": "Iccitii keessan dagattanii?",
+  "login.sign_in_btn": "Seni",
+  "login.success_message": "Seenun Milkaa'e!",
+  "login.image_alt": "Fakkii Keekii",
+  "login.default_user": "Fayyadamtoota",
+  "login.or_separator": "Yookiin",
+  "login.google_sign_in_btn": "Google’n Itti Fufi",
+  "login.new_to_platform_prompt": "Tooftaa kanaaf haaraa dha?",
+  "login.sign_up_here": "Asitti Galmaa’i",
+  "login.button.logging_in": "Seenuu Irratti Jirra...",
+  "login.toast.redirecting_google": "Gara Googletti Geessaa Jira...",
+  "login.toast.welcome_back": "Nagaan deebi’i, {{name}}!",
+  "login.error.invalid_credentials": "Ragaalee sirrii hin taane yookiin herrega hin mirkanaa’in.",
+  "login.error.generic": "Yeroo seenuutti dogoggorri tokko uumameera.",
+
+  
   "about.hero.title_part1": "Seenaa",
   "about.hero.description": "Jireenya mi'aawaa Adamaa keessa jiru dijitaala gochuu. Fedhii keessan gara mana kushiinaa naannoo jiruutti kan ceesisnu nuudha.",
-
   "about.mission.title": "Ergama Keenya",
   "about.mission.description_part1": "Ergama keenya guddaan rakkoolee ajaja keyikii aadaa jiru furuu dha—bilbila suuta deemu fi hojii harkaatiin dogoggora uumu balleessuu.",
   "about.mission.description_part2": "ABC golee giddugaleessaa, salphaatti fayyadamuu danda'amu kan ajajoonni hawaasaa irratti akka barbaadanitti jijjiiramaanii fi hordofamuu danda'an kenna.",
   "about.mission.quote": "\"Abbootii qabeenyaa bakarii naannoo jiran meeshaalee dijitaalaan cimsuu fi yeroo walfakkaatuutti ajaja kennuu kan danda'amu fi mijataa ta'e hojjechuu.\"",
   "about.mission.image_alt": "Yaada Ergamaa",
-
   "about.features.title": "Maaliif ABC Filatta?",
   "about.features.local_excellence.title": "Ol-aantummaa Naannoo",
   "about.features.local_excellence.description": "Bakariiwwan fi keyikii shooppiiwwan Adamaa keessa jiran kan mirkanaa'an waliin akka wal-qunnamtan goona.",
@@ -63,7 +85,6 @@
   "about.features.easy_pickup.description": "Ajaja fudhachuu Abbaa Qabeenyaa Bakarii waliin sirriitti mirkaneessi fi qindeeffadhu.",
   "about.features.quality_vetted.title": "Qulqullinni Mirkanaa'e",
   "about.features.quality_vetted.description": "Gareen bulchiinsa keenyaa kaffaltiiwwan hundaa fi yaada hirmaattootaa sirriitti akka hojjetaman mirkaneessa.",
-
   "about.cta.title": "Garaagarummaa sana dhandhamuuf qophooftaa?",
   "about.cta.description": "Osoo nyaata salphaa barbaaddaa jirtaa ykn hawaasa guddaa qopheessaa jirtaa, ABC siif qophii dha. Har'a waajira keenya seeni!",
   "about.cta.signup_btn": "Amma Galmaa'i",
