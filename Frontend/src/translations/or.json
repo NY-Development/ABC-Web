@@ -1,7 +1,7 @@
 {
-  "welcome": "Baga nagaan dhufte",
-  "home": "Mana",
+  "welcome": "Baga nagaan dhufte gara Bakarii fi Keyikii Adamaatti",
   "about": "Waa'ee keenya",
+  "home": "Mana",
   "contact": "Nu qunnamaa",
   "bakeries": "Bakariiwwan",
   "my_cart": "Konkolaataa kiyya",
@@ -33,9 +33,10 @@
   "product.title.red_velvet": "Red Velvet Kiss",
   "product.desc.red_velvet": "Red Velvet aadaa hojii faranjii qumbiin waliin.",
   "product.title.fruit": "Fruity Tart",
-  "product.desc.fruit": "Firaatii taartiin yeroo, salphaa fi qilleensa qabaa.",
+  "product.desc.fruit": "Firaatii taartiin yeroo, saphaa fi qilleensa qabaa.",
   "product.title.cheesecake": "Cheesecake Bliss",
   "product.desc.cheesecake": "Cheesecake dibata qabu hojjetame.",
+
 
   "login.welcome_title": "Nagaan Deebinaa!",
   "login.welcome_message": "Daabboo tolchituuwwanii fi keekota Adaamaa irra caalaa beekaman qorachuuf seenaa.",
@@ -52,16 +53,40 @@
   "login.sign_in_btn": "Seni",
   "login.success_message": "Seenun Milkaa'e!",
   "login.image_alt": "Fakkii Keekii",
-
   "login.default_user": "Fayyadamtoota",
   "login.or_separator": "Yookiin",
   "login.google_sign_in_btn": "Google’n Itti Fufi",
   "login.new_to_platform_prompt": "Tooftaa kanaaf haaraa dha?",
   "login.sign_up_here": "Asitti Galmaa’i",
-
   "login.button.logging_in": "Seenuu Irratti Jirra...",
   "login.toast.redirecting_google": "Gara Googletti Geessaa Jira...",
   "login.toast.welcome_back": "Nagaan deebi’i, {{name}}!",
   "login.error.invalid_credentials": "Ragaalee sirrii hin taane yookiin herrega hin mirkanaa’in.",
-  "login.error.generic": "Yeroo seenuutti dogoggorri tokko uumameera."
+  "login.error.generic": "Yeroo seenuutti dogoggorri tokko uumameera.",
+
+  
+  "about.hero.title_part1": "Seenaa",
+  "about.hero.description": "Jireenya mi'aawaa Adamaa keessa jiru dijitaala gochuu. Fedhii keessan gara mana kushiinaa naannoo jiruutti kan ceesisnu nuudha.",
+  "about.mission.title": "Ergama Keenya",
+  "about.mission.description_part1": "Ergama keenya guddaan rakkoolee ajaja keyikii aadaa jiru furuu dha—bilbila suuta deemu fi hojii harkaatiin dogoggora uumu balleessuu.",
+  "about.mission.description_part2": "ABC golee giddugaleessaa, salphaatti fayyadamuu danda'amu kan ajajoonni hawaasaa irratti akka barbaadanitti jijjiiramaanii fi hordofamuu danda'an kenna.",
+  "about.mission.quote": "\"Abbootii qabeenyaa bakarii naannoo jiran meeshaalee dijitaalaan cimsuu fi yeroo walfakkaatuutti ajaja kennuu kan danda'amu fi mijataa ta'e hojjechuu.\"",
+  "about.mission.image_alt": "Yaada Ergamaa",
+  "about.features.title": "Maaliif ABC Filatta?",
+  "about.features.local_excellence.title": "Ol-aantummaa Naannoo",
+  "about.features.local_excellence.description": "Bakariiwwan fi keyikii shooppiiwwan Adamaa keessa jiran kan mirkanaa'an waliin akka wal-qunnamtan goona.",
+  "about.features.real_time.title": "Ajaja Yeroo Sirrii",
+  "about.features.real_time.description": "Ajajoota akkuma barbaaddan yeroo sana kenni, haala isaa hordofi, fi yeroo sirriitti beeksisa argadhu.",
+  "about.features.secure_payments.title": "Kaffaltii Nagaa",
+  "about.features.secure_payments.description": "Kaffaltii duraa nagaa ta'e fi komishinii ofumaan hir'isuuf Chaapaa waliin kan wal-qabate.",
+  "about.features.role_access.title": "Seensa Hojii irratti Hundaa'e",
+  "about.features.role_access.description": "Bulchiinsa qulqulluu ta'eef, kanneen hojjetaniif fi Abbootii Qabeenyaa Bakariif bakka adda addaa qabna.",
+  "about.features.easy_pickup.title": "Fudhachuu Salphaa",
+  "about.features.easy_pickup.description": "Ajaja fudhachuu Abbaa Qabeenyaa Bakarii waliin sirriitti mirkaneessi fi qindeeffadhu.",
+  "about.features.quality_vetted.title": "Qulqullinni Mirkanaa'e",
+  "about.features.quality_vetted.description": "Gareen bulchiinsa keenyaa kaffaltiiwwan hundaa fi yaada hirmaattootaa sirriitti akka hojjetaman mirkaneessa.",
+  "about.cta.title": "Garaagarummaa sana dhandhamuuf qophooftaa?",
+  "about.cta.description": "Osoo nyaata salphaa barbaaddaa jirtaa ykn hawaasa guddaa qopheessaa jirtaa, ABC siif qophii dha. Har'a waajira keenya seeni!",
+  "about.cta.signup_btn": "Amma Galmaa'i",
+  "about.cta.contact_btn": "Nu Qunnamaa"
 }
