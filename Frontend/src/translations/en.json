@@ -15,17 +15,21 @@
   "logout_message": "Are you sure you want to log out of your account?",
   "cancel": "Cancel",
   "log_out_btn": "Log Out",
+  
   "home.hero.title_part1": "Indulge in the Sweetest Delights of",
   "home.hero.title_part2": "Adama Town!",
   "home.hero.description": "Explore the finest bakeries and cakes in Adama. From freshly baked bread and pastries to custom-made cakes for your special events, we’ve got everything to make your day sweet.",
   "home.hero.discover_btn": "Discover ABC",
+  
   "home.products.title_part1": "Adama’s Finest",
   "home.products.title_part2": "Cake Selection",
   "home.products.all_bakeries_btn": "See All Bakeries",
+  
   "home.special_order.title_part1": "Design Your Dream",
   "home.special_order.title_part2": "Cake",
   "home.special_order.description": "Order your dream cake for birthdays, weddings, and special events. Customize flavors, colors, and decorations — we’ll make it just right for your big day.",
   "home.special_order.order_btn": "Place An Order",
+  
   "product.title.chocolate": "Chocolate Supreme",
   "product.desc.chocolate": "Rich, decadent chocolate cake.",
   "product.title.vanilla": "Vanilla Dream",
@@ -35,5 +39,34 @@
   "product.title.fruit": "Fruity Tart",
   "product.desc.fruit": "Seasonal fruit tart, light and fresh.",
   "product.title.cheesecake": "Cheesecake Bliss",
-  "product.desc.cheesecake": "Creamy baked cheesecake."
+  "product.desc.cheesecake": "Creamy baked cheesecake.",
+
+  "about.hero.title_part1": "The Story of",
+  "about.hero.description": "Digitizing the sweet life in Adama. We are the bridge connecting your craving to the local kitchen.",
+
+  "about.mission.title": "Our Mission",
+  "about.mission.description_part1": "Our core mission is to solve the issues of traditional cake ordering—eliminating slow phone calls and error-prone manual processes.",
+  "about.mission.description_part2": "provides a centralized, easy-to-use platform where customers can customize and track their special orders seamlessly.",
+  "about.mission.quote": "\"To empower local bakery owners with digital tools while offering customers the best, most convenient ordering experience possible.\"",
+  "about.mission.image_alt": "Mission Concept",
+
+  "about.features.title": "Why Choose ABC?",
+  "about.features.local_excellence.title": "Local Excellence",
+  "about.features.local_excellence.description": "We connect you directly with Adama's finest verified bakeries and cake shops.",
+  "about.features.real_time.title": "Real-Time Ordering",
+  "about.features.real_time.description": "Place custom orders instantly, track status, and get real-time notifications.",
+  "about.features.secure_payments.title": "Secure Payments",
+  "about.features.secure_payments.description": "Integrated with Chapa for secure pre-payment and automatic commission deduction.",
+  "about.features.role_access.title": "Role-Based Access",
+  "about.features.role_access.description": "Dedicated portals for Customers, and Owners for efficient management.",
+  "about.features.easy_pickup.title": "Easy Pickup",
+  "about.features.easy_pickup.description": "Confirm and coordinate order pickup directly with the bakery owner.",
+  "about.features.quality_vetted.title": "Quality Vetted",
+  "about.features.quality_vetted.description": "Our admin team ensures all product payments and user feedbacks are effectively handled.",
+
+  "about.cta.title": "Ready to Taste the Difference?",
+  "about.cta.description": "Whether you're looking for a quick treat or planning a grand event, ABC has you covered. Join our platform today!",
+  "about.cta.signup_btn": "Sign Up Now",
+  "about.cta.contact_btn": "Contact Us"
+
 }
