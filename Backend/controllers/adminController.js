@@ -528,3 +528,31 @@ export const adminApproveAdvert = async (req, res) => {
     res.status(500).json({ message: "Server error." });
   }
 };
+
+// ADMIN DECLINES ADVERTISEMENT
+export const adminDeclineAdvert = async (req, res) => {
+  try {
+    const { advertId } = req.params;
+    const { reason } = req.body; // optional decline reason
+
+    const advert = await Advert.findById(advertId);
+    if (!advert) return res.status(404).json({ message: "Advert not found." });
+
+    advert.adminVerified = false;
+    advert.isActive = false;
+    advert.status = "declined";
+    advert.declineReason = reason || "Not specified";
+
+    await advert.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Advertisement has been declined.",
+      advert
+    });
+
+  } catch (err) {
+    console.error("adminDeclineAdvert error:", err);
+    res.status(500).json({ message: "Server error." });
+  }
+};

@@ -24,6 +24,11 @@ const advertiseSchema = new mongoose.Schema({
 
   // Whether to show on homepage
   isActive: { type: Boolean, default: false },
+
+  status: { type: String,default: "pending",
+  enum: ["pending", "approved", "declined"]
+   },
+  declineReason: { type: String, default: null}
 }, {
   timestamps: true
 });
