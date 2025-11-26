@@ -60,6 +60,39 @@ export const requestAdvertiseInfo = async (req, res) => {
   }
 };
 
+// OWNER: Fetch a single advert request by ID
+export const getAdvertRequestInfo = async (req, res) => {
+  try {
+    const { advertId } = req.params;
+    const ownerId = req.user._id;
+
+    const advert = await Advert.findOne({ _id: advertId, owner: ownerId })
+      .populate("product", "name price");
+
+    if (!advert) {
+      return res.status(404).json({ message: "Advert not found" });
+    }
+
+    res.status(200).json({
+      success: true,
+      advert: {
+        advertId: advert._id,
+        product: advert.product,
+        days: advert.days,
+        totalCost: advert.totalCost,
+        paymentScreenshot: advert.paymentScreenshot,
+        adminVerified: advert.adminVerified,
+        isActive: advert.isActive
+      }
+    });
+
+  } catch (err) {
+    console.error("getAdvertRequestInfo error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+
 // UPLOAD PAYMENT SCREENSHOT
 export const uploadAdvertPayment = async (req, res) => {
   try {

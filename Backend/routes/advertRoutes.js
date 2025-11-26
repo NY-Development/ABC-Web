@@ -4,6 +4,7 @@ import { protect } from "../middlewares/auth.js";
 
 import {
   getActiveAds,
+  getAdvertRequestInfo,
   requestAdvertiseInfo,
   uploadAdvertPayment
 } from "../controllers/advertController.js";
@@ -11,6 +12,8 @@ import {
 const router = express.Router();
 
 router.post("/request-info",protect,requestAdvertiseInfo);
+
+router.get("/request-info/:advertId",protect,getAdvertRequestInfo);
 
 router.put(
   "/upload-payment/:advertId",
