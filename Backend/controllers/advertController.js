@@ -59,3 +59,27 @@ export const requestAdvertise = async (req, res) => {
     res.status(500).json({ message: "Server error." });
   }
 };
+
+
+// FETCH ALL ACTIVE ADS FOR HOMEPAGE
+export const getActiveAds = async (req, res) => {
+  try {
+    const today = new Date();
+
+    // Auto-disable expired ads
+    await Advert.updateMany(
+      { endDate: { $lt: today } },
+      { isActive: false }
+    );
+
+    const ads = await Advert.find({ isActive: true })
+      .populate("product")
+      .populate("owner", "name email");
+
+    res.status(200).json(ads);
+
+  } catch (err) {
+    console.error("getActiveAds error:", err);
+    res.status(500).json({ message: "Server error." });
+  }
+};
