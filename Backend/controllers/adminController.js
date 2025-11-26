@@ -5,6 +5,7 @@ import Product from "../models/Product.js";
 import Order from "../models/Order.js";
 import Cart from "../models/Cart.js";
 import Review from "../models/Review.js";
+import Advert from "../models/Advert.js";
 import { sendEmail } from "../utils/email.js";
 import { sendSms } from "../utils/sendSms.js";
 
