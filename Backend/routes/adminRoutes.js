@@ -1,5 +1,5 @@
 import express from "express";
-import { deleteAllUsersAndRelatedData, deleteUserAndRelatedData, getAdminDashboardStats, getAllOwners, getAllPaymentsForAdmin, getAllUsers, getOwnerById, getUserAndRelatedData, verifyCompany } from "../controllers/adminController.js";
+import { adminApproveAdvert, deleteAllUsersAndRelatedData, deleteUserAndRelatedData, getAdminDashboardStats, getAllOwners, getAllPaymentsForAdmin, getAllUsers, getOwnerById, getUserAndRelatedData, verifyCompany } from "../controllers/adminController.js";
 import { protect, adminOnly} from "../middlewares/auth.js";
 
 
@@ -16,6 +16,7 @@ router.get("/:userId/details", getUserAndRelatedData);
 router.delete("/users/:userId", deleteUserAndRelatedData);
 router.delete("/users", deleteAllUsersAndRelatedData);
 router.put('/verify/:ownerId', verifyCompany);
+router.put("/approve/:advertId",  adminApproveAdvert);
 router.get("/all-payments", protect, getAllPaymentsForAdmin);
 
 
