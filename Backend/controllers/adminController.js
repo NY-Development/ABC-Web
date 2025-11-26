@@ -506,3 +506,24 @@ export const sendCustomMessage = async (req, res) => {
     res.status(500).json({ message: "Server error", error: error.message });
   }
 };
+
+// ADMIN APPROVES PAYMENT FOR ADVERTISEMENT
+export const adminApproveAdvert = async (req, res) => {
+  try {
+    const { advertId } = req.params;
+
+    const advert = await Advert.findById(advertId);
+    if (!advert) return res.status(404).json({ message: "Advert not found." });
+
+    advert.adminVerified = true;
+    advert.isActive = true;
+
+    await advert.save();
+
+    return res.status(200).json({ success: true, message: "Advertisement approved.", advert });
+
+  } catch (err) {
+    console.error("adminApproveAdvert error:", err);
+    res.status(500).json({ message: "Server error." });
+  }
+};
