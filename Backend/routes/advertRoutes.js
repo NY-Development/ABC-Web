@@ -3,19 +3,22 @@ import upload from "../middlewares/upload.js";
 import { protect } from "../middlewares/auth.js";
 
 import {
-  requestAdvertise,
-  getActiveAds
+  getActiveAds,
+  requestAdvertiseInfo,
+  uploadAdvertPayment
 } from "../controllers/advertController.js";
 
 const router = express.Router();
 
-// OWNER: Request advertisement
-router.post(
-  "/request",
+router.post("/request-info",protect,requestAdvertiseInfo);
+
+router.put(
+  "/upload-payment/:advertId",
   protect,
   upload.single("paymentScreenshot"),
-  requestAdvertise
+  uploadAdvertPayment
 );
+
 
 // PUBLIC: fetch active ads for homepage
 router.get("/active", getActiveAds);

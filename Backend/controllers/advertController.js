@@ -12,7 +12,7 @@ const uploadToImageKit = async (file) => {
 };
 
 // OWNER REQUEST ADVERTISEMENT
-export const requestAdvertise = async (req, res) => {
+export const requestAdvertiseInfo = async (req, res) => {
   try {
     const ownerId = req.user._id;
     const { productId, endDate } = req.body;
@@ -20,7 +20,6 @@ export const requestAdvertise = async (req, res) => {
     const product = await Product.findById(productId);
     if (!product) return res.status(404).json({ message: "Product not found." });
 
-    // Calculate days
     const startDate = new Date();
     const end = new Date(endDate);
     const diffDays = Math.ceil((end - startDate) / (1000 * 60 * 60 * 24));
@@ -29,13 +28,10 @@ export const requestAdvertise = async (req, res) => {
       return res.status(400).json({ message: "End date must be greater than today." });
     }
 
-    // Cost = 2% of product price × days
     const costPerDay = product.price * 0.02;
     const totalCost = costPerDay * diffDays;
 
-    // upload screenshot
-    const screenshotUrl = await uploadToImageKit(req.file);
-
+   
     const advert = new Advert({
       owner: ownerId,
       product: productId,
@@ -43,20 +39,54 @@ export const requestAdvertise = async (req, res) => {
       endDate,
       days: diffDays,
       totalCost,
-      paymentScreenshot: screenshotUrl,
+      paymentScreenshot: null,
+      adminVerified: false,
+      isActive: false,
     });
 
     await advert.save();
 
-    return res.status(201).json({
+    res.status(201).json({
       success: true,
-      message: "Advertisement request submitted. Waiting for admin approval.",
+      message: "Advert request created. Please upload payment screenshot.",
+      advertId: advert._id,
+      days: diffDays,
+      totalCost
+    });
+
+  } catch (err) {
+    console.error("requestAdvertiseInfo error:", err);
+    res.status(500).json({ message: "Server error." });
+  }
+};
+
+// UPLOAD PAYMENT SCREENSHOT
+export const uploadAdvertPayment = async (req, res) => {
+  try {
+    const { advertId } = req.params;
+
+    const advert = await Advert.findById(advertId);
+    if (!advert) return res.status(404).json({ message: "Advert not found" });
+
+    if (!req.file) {
+      return res.status(400).json({ message: "Payment screenshot is required" });
+    }
+
+  
+    const screenshotUrl = await uploadToImageKit(req.file);
+
+    advert.paymentScreenshot = screenshotUrl;
+    await advert.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Payment screenshot uploaded successfully.",
       advert
     });
 
   } catch (err) {
-    console.error("requestAdvertise error:", err);
-    res.status(500).json({ message: "Server error." });
+    console.error("uploadAdvertPayment error:", err);
+    res.status(500).json({ message: "Server error" });
   }
 };
 
