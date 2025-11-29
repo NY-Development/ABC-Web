@@ -87,5 +87,87 @@
 "about.cta.title": "ልዩነቱን ለመቅመስ ዝግጁ ነዎት?",
 "about.cta.description": "ለፈጣን ጣፋጭ ምግብ እየፈለጉም ይሁን ታላቅ ዝግጅት እያቀዱ፣ ኤቢሲ ለእርስዎ ዝግጁ ነው። ዛሬውኑ የእኛን መድረክ ይቀላቀሉ!",
 "about.cta.signup_btn": "አሁን ይመዝገቡ",
-"about.cta.contact_btn": "ያግኙን"
+"about.cta.contact_btn": "ያግኙን",
+
+
+"register.hero.slogan": "የአዳማን ጣፋጭ ማህበረሰብ ይቀላቀሉ",
+  "register.title": "መለያ ፍጠር",
+  "register.subtitle": "ለመጀመር ከታች ይመዝገቡ።",
+  "register.full_name_placeholder": "ሙሉ ስም",
+  "register.phone_placeholder": "ስልክ ቁጥር (+251xxxxxxxxx)",
+  "register.role_prompt": "እኔ ደንበኛ ነኝ",
+  "register.role_owner": "እኔ የቤከሪ ባለቤት ነኝ",
+  "register.terms_part1": "አንብቤ ተስማምቻለሁ",
+  "register.privacy_policy_btn": "የግላዊነት ፖሊሲ",
+  "register.terms_and_": " እና ",
+  "register.terms_btn": "የአገልግሎት ውሎች",
+  "register.button.register": "ይመዝገቡ",
+  "register.button.processing": "በማስኬድ ላይ...",
+  "register.or_separator": "ወይም በዚህ ይመዝገቡ",
+  "register.have_account_prompt": "ቀድሞውኑ መለያ አለዎት?",
+  "register.sign_in_here": "እዚህ ይግቡ",
+  "register.error.select_role": "እባክዎ የእርስዎን ሚና ይምረጡ።",
+  "register.error.generic": "ምዝገባ አልተሳካም። እባክዎ እንደገና ይሞክሩ።",
+  "register.google_sign_up_btn": "በጉግል ይቀጥሉ",
+
+
+  "verify_otp.title": "ኦፒቲዎን ይረግግጡ",
+  "verify_otp.message": "የማረጋገጫ <strong>ኮድ</strong> ወደ ተመዝግቦ ኢሜይልዎ ተልእክቷል።",
+  "verify_otp.success_message": "ኦፒቲ ደግሞ በተ成功ጥ መልእክት ተላክቷል። እባኮትን የኢንቦክስዎን ይፈትሹ።",
+  "verify_otp.error.generic": "የማረጋገጫ ሂደት አልተሳካም። እባኮትን ይሞክሩ።",
+  "verify_otp.no_code_received": "የማረጋገጫ ኮድ አልተቀበሉም?",
+  "verify_otp.verify_button": "ኦፒቲ ይረግግጡ",
+  "verify_otp.resend_button": "የማረጋገጫ ኮድ ደግሞ ታሰጥ",
+  "verify_otp.email_placeholder": "የኢሜይል አድራሻዎ",
+  "verify_otp.otp_placeholder": "የማረጋገጫ ኮድ ይጨምሩ",
+
+
+  "reset_password.title": "የወቅታዊ የይለፍ ቃል እንደዚህ ይረግግጡ",
+  "reset_password.instructions": "እባኮትን የእርስዎን <strong class='font-bold text-gray-800'>ኢሜይል</strong>፣ ወደ <strong class='font-bold text-gray-800'>ይቅርታ</strong> የተላኩትን ኦፒቲ <strong class='font-bold text-gray-800'>መወዳዲያ</strong>ና እንደምን አይደለኝን ይገብር።",
+  "reset_password.back_to_login": "ወደ ግባ",
+  "reset_password.email_placeholder": "ኢሜይል አድራሻ",
+  "reset_password.otp_placeholder": "የአንድ ጊዜ ወቅት ይቅርታ (OTP)",
+  "reset_password.new_password_placeholder": "አዲስ ይለፍ ቃል (አንድ በረዶ ነገር)",
+  "reset_password.confirm_password_placeholder": "ይለፍ ቃልን ያስተካክሉ",
+  "reset_password.submit_button": "ይለፍ ቃል ይዘጋገጥ",
+  "reset_password.resetting": "ይተንቀን",
+  "reset_password.success.message": "የይለፍ ቃል በሚያዝ ሂደት እቅፋለን፤ ወታት ወደ ግባ መነሻðist . . .",
+  "reset_password.error.passwords_do_not_match": "የክንዋለስ ታስወይነታ ይፋ",
+  "reset_password.error.short_password": "አዲስ ይለፍ ቃል አንድ በረዶ ነገር ይህርዱልኝ",
+  "reset_password.error.reset_failed": "ወቅታዊ ይለፍ፣ እባኮትን ይሞክሩ",
+  "reset_password.error.generic": "እንደነህ ይሩክ",
+
+
+  "contact.title": "እኛን እንዴት ማገዝ እንችላለን?",
+  "contact.subtitle": "ድጋፍ ይጠይቁ፣ አስተያየት ያቀርቡ ወይም ስለ ትዕዛዝና መድረክ አስተዳደር የተለመዱ ጥያቄዎችን ይፈልጉ።",
+
+  "contact.form.title": "መልዕክት ይላኩልን",
+  "contact.form.name_placeholder": "ሙሉ ስም",
+  "contact.form.email_placeholder": "የኢሜይል አድራሻዎ",
+  "contact.form.message_placeholder": "እኛ እንዴት እንርዳዎታለን?",
+  "contact.form.submit_btn": "መልዕክት ላክ",
+  "contact.form.success": "መልዕክትዎን ተቀብለናል! በቅርቡ እናገኛዎታለን።",
+
+  "contact.direct.title": "ቀጥታ እውቂያ",
+  "contact.direct.phone": "+251 973 626 204 (የድጋፍ ስልክ)",
+  "contact.direct.email": "support@nydev.org",
+  "contact.direct.address": "አዳማ, ኦሮሚያ, ኢትዮጵያ",
+
+  "contact.faq.title": "ተደጋጋሚ ጥያቄዎች",
+
+  "faq.1.question": "የተለየ የኬክ ትዕዛዝ እንዴት ልጨምር?",
+  "faq.1.answer": "ንብረቶችን ይመልከቱ፣ ኬክ ይምረጡ ይቀይሩት እና በChapa ክፍያ ይቅድሙ።",
+  "faq.1.category": "የደንበኛ ድጋፍ",
+
+  "faq.2.question": "የፕላትፎርም ኮሚሽን እንዴት ይተካል?",
+  "faq.2.answer": "ከChapa ክፍያ ጋር በቀጥታ የሚወሰድ የመድረክ ኮሚሽን ይኖራል።",
+  "faq.2.category": "ክፍያ & ፋይናንስ",
+
+  "faq.3.question": "እኔ የኬክ ባለቤት ነኝ፣ እንዴት ላይቀላቀል?",
+  "faq.3.answer": "የምዝገባ ገፅ ይግቡ፣ 'Bakery Owner' ይምረጡ እና የቢዝነስ መረጃ ያቀርቡ።",
+  "faq.3.category": "የባለቤት ድጋፍ",
+
+  "faq.4.question": "ትዕዛዜን ልሰርዝ ከፈለግሁ?",
+  "faq.4.answer": "ትዕዛዝ ካልተቀበለ ቀጥታ መሰረዝ ይችላሉ፣ ተቀባይነት ካገኘ ድጋፍ ይጠይቁ።",
+  "faq.4.category": "የደንበኛ ድጋፍ"
 }

@@ -2,8 +2,11 @@ import React, { useState } from 'react';
 import { resetPassword } from '../services/auth';
 import { useNavigate } from 'react-router-dom';
 import { Mail, Key, ShieldCheck, ArrowLeft, Loader2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next'; // For translations
+import { Trans } from "react-i18next";
 
 const ResetPassword = () => {
+  const { t } = useTranslation(); // Initialize translation hook
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -16,12 +19,12 @@ const ResetPassword = () => {
     e.preventDefault();
     
     if (newPassword !== confirmPassword) {
-      setMessage('Passwords do not match.');
+      setMessage(t("reset_password.error.passwords_do_not_match"));
       return;
     }
     
     if (newPassword.length < 8) { 
-      setMessage('New password should be at least 8 characters long.');
+      setMessage(t("reset_password.error.short_password"));
       return;
     }
     
@@ -30,16 +33,16 @@ const ResetPassword = () => {
       const response = await resetPassword({ email, otp, newPassword });
       
       if (response.message) {
-        setMessage('Password reset successfully! Redirecting to Login . . .');
+        setMessage(t("reset_password.success.message"));
         setTimeout(() => {
           navigate('/login');
         }, 2000);
       } else {
-        setMessage('Password reset failed. Please try again.');
+        setMessage(t("reset_password.error.reset_failed"));
       }
     } catch (error) {
       console.error('Reset failed:', error);
-      setMessage('Reset failed. Please try again.');
+      setMessage(t("reset_password.error.generic"));
     } finally {
       setLoading(false);
     }
@@ -61,15 +64,15 @@ const ResetPassword = () => {
           aria-label="Back to Login"
         >
           <ArrowLeft size={16} className="mr-1" />
-          Back to Login
+          {t("reset_password.back_to_login")}
         </button>
 
         <div className="text-center mb-8">
           <h2 className="text-4xl font-extrabold text-gray-900 mb-3">
-            Secure Password Reset
+            {t("reset_password.title")}
           </h2>
-          <p className="text-gray-600">
-            Please enter your <strong className="font-bold text-gray-800">email</strong>, the <strong className="font-bold text-gray-800">OTP</strong> sent to your inbox, and your <strong className="font-bold text-gray-800">new password</strong> to complete the reset process.
+          <p className="text-gray-600 italic">
+            <Trans i18nKey="reset_password.instructions" />
           </p>
         </div>
 
@@ -82,7 +85,7 @@ const ResetPassword = () => {
               name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email Address"
+              placeholder={t("reset_password.email_placeholder")} // Using translation
               required
               className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
             />
@@ -95,7 +98,7 @@ const ResetPassword = () => {
               name="otp"
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
-              placeholder="One-Time Password (OTP)"
+              placeholder={t("reset_password.otp_placeholder")} // Using translation
               required
               className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
             />
@@ -108,7 +111,7 @@ const ResetPassword = () => {
               name="newPassword"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="New Password (min 8 characters)"
+              placeholder={t("reset_password.new_password_placeholder")} // Using translation
               required
               className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
             />
@@ -121,7 +124,7 @@ const ResetPassword = () => {
               name="confirmPassword"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Confirm New Password"
+              placeholder={t("reset_password.confirm_password_placeholder")} // Using translation
               required
               className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
             />
@@ -133,14 +136,14 @@ const ResetPassword = () => {
             disabled={loading}
           >
             {loading ? (
-              <><Loader2 size={20} className="animate-spin mr-2" /> Resetting...</>
+              <><Loader2 size={20} className="animate-spin mr-2" /> {t("reset_password.resetting")}</>
             ) : (
-              'Reset Password'
+              t("reset_password.submit_button")
             )}
           </button>
         </form>
 
-        {/* Message Display (Conditional styling based on success/failure) */}
+        {/* Message Display */}
         {message && (
           <div 
             className={`mt-6 p-4 rounded-xl text-center font-medium ${
