@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { resetPassword } from '../services/auth';
 import { useNavigate } from 'react-router-dom';
 import { Mail, Key, ShieldCheck, ArrowLeft, Loader2 } from 'lucide-react';
+import { useTheme } from '../store/themeStore'; // assuming a theme store exists
 
 const ResetPassword = () => {
+  const { isDark } = useTheme();
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -14,21 +16,21 @@ const ResetPassword = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (newPassword !== confirmPassword) {
       setMessage('Passwords do not match.');
       return;
     }
-    
-    if (newPassword.length < 8) { 
+
+    if (newPassword.length < 8) {
       setMessage('New password should be at least 8 characters long.');
       return;
     }
-    
+
     setLoading(true);
     try {
       const response = await resetPassword({ email, otp, newPassword });
-      
+
       if (response.message) {
         setMessage('Password reset successfully! Redirecting to Login . . .');
         setTimeout(() => {
@@ -52,12 +54,12 @@ const ResetPassword = () => {
   );
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4 sm:p-8 font-sans">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 p-8 sm:p-10 transition-all duration-300">
-        
-        <button 
-          onClick={() => navigate('/login')} 
-          className="cp flex items-center text-sm font-medium text-gray-500 hover:text-orange-600 transition-colors mb-6"
+    <div className={`flex min-h-screen items-center justify-center p-4 sm:p-8 font-sans ${isDark ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'}`}>
+      <div className={`w-full max-w-md rounded-2xl shadow-xl border p-8 sm:p-10 transition-all duration-300 ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
+
+        <button
+          onClick={() => navigate('/login')}
+          className={`cp flex items-center text-sm font-medium mb-6 transition-colors ${isDark ? 'text-gray-300 hover:text-orange-400' : 'text-gray-500 hover:text-orange-600'}`}
           aria-label="Back to Login"
         >
           <ArrowLeft size={16} className="mr-1" />
@@ -65,39 +67,40 @@ const ResetPassword = () => {
         </button>
 
         <div className="text-center mb-8">
-          <h2 className="text-4xl font-extrabold text-gray-900 mb-3">
-            Secure Password Reset
-          </h2>
-          <p className="text-gray-600">
-            Please enter your <strong className="font-bold text-gray-800">email</strong>, the <strong className="font-bold text-gray-800">OTP</strong> sent to your inbox, and your <strong className="font-bold text-gray-800">new password</strong> to complete the reset process.
+          <h2 className={`text-4xl font-extrabold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>Secure Password Reset</h2>
+          <p className={`${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+            Please enter your <strong className={`${isDark ? 'text-white' : 'text-gray-800'} font-bold`}>email</strong>, the <strong className={`${isDark ? 'text-white' : 'text-gray-800'} font-bold`}>OTP</strong> sent to your inbox, and your <strong className={`${isDark ? 'text-white' : 'text-gray-800'} font-bold`}>new password</strong> to complete the reset process.
           </p>
         </div>
 
         <form className="space-y-6" onSubmit={handleSubmit}>
-          
           <div className="relative">
             <IconWrapper><Mail size={20} /></IconWrapper>
             <input
-              type="email" 
+              type="email"
               name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email Address"
               required
-              className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+              className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm ${
+                isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'
+              }`}
             />
           </div>
 
           <div className="relative">
             <IconWrapper><Key size={20} /></IconWrapper>
             <input
-              type="text" 
+              type="text"
               name="otp"
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
               placeholder="One-Time Password (OTP)"
               required
-              className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+              className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm ${
+                isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'
+              }`}
             />
           </div>
 
@@ -110,7 +113,9 @@ const ResetPassword = () => {
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="New Password (min 8 characters)"
               required
-              className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+              className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm ${
+                isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'
+              }`}
             />
           </div>
 
@@ -123,28 +128,31 @@ const ResetPassword = () => {
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm New Password"
               required
-              className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+              className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm ${
+                isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'
+              }`}
             />
           </div>
 
           <button
             type="submit"
-            className="cp w-full py-4 flex items-center justify-center rounded-xl bg-orange-600 text-white text-lg font-bold transition-all duration-300 hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-orange-300"
+            className={`cp w-full py-4 flex items-center justify-center rounded-xl text-white text-lg font-bold transition-all duration-300 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-orange-300 ${
+              loading ? 'bg-orange-400 cursor-not-allowed' : 'bg-orange-600 hover:bg-orange-700 shadow-lg'
+            }`}
             disabled={loading}
           >
             {loading ? (
               <><Loader2 size={20} className="animate-spin mr-2" /> Resetting...</>
-            ) : (
-              'Reset Password'
-            )}
+            ) : 'Reset Password'}
           </button>
         </form>
 
-        {/* Message Display (Conditional styling based on success/failure) */}
         {message && (
-          <div 
-            className={`mt-6 p-4 rounded-xl text-center font-medium ${
-              message.includes('successfully') ? 'bg-green-100 text-green-700 border border-green-300' : 'bg-red-100 text-red-700 border border-red-300'
+          <div
+            className={`mt-6 p-4 rounded-xl text-center font-medium border ${
+              message.includes('successfully')
+                ? `${isDark ? 'bg-green-800 text-green-200 border-green-600' : 'bg-green-100 text-green-700 border-green-300'}`
+                : `${isDark ? 'bg-red-800 text-red-200 border-red-600' : 'bg-red-100 text-red-700 border-red-300'}`
             }`}
             role="status"
           >
