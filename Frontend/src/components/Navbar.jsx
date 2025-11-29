@@ -49,7 +49,7 @@ const Navbar = () => {
   return (
     <nav
       className={`
-        w-full shadow-xl top-0 z-50 transition-colors duration-300 sticky
+        w-full shadow-xl top-0 z-50 transition-colors duration-300
         ${isDark ? "bg-gray-800 border-b-2 border-white" : "bg-gradient-to-l from-gray-900 to-orange-400 border-b border-orange-300"}
       `}
     >
