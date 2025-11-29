@@ -11,9 +11,9 @@ import {
 
 const router = express.Router();
 
-router.post("/request-info",protect,requestAdvertiseInfo);
+router.post("/request-info", protect, requestAdvertiseInfo);
 
-router.get("/request-info/:advertId",protect,getAdvertRequestInfo);
+router.get("/request-info/:advertId", protect, getAdvertRequestInfo);
 
 router.put(
   "/upload-payment/:advertId",

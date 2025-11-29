@@ -1,12 +1,22 @@
 import React from "react";
 import { X, Loader2, Zap, Calendar } from "lucide-react";
 
-const AdvertisingModal = ({ product, isOpen, onClose, handleSubmit, adEndDate, handleAdDateChange, adCost, loading }) => {
+const AdvertisingModal = ({ 
+    product, 
+    isOpen, 
+    onClose, 
+    handleSubmit, 
+    adEndDate, 
+    handleAdDateChange, 
+    adCost, 
+    loading 
+}) => {
     if (!isOpen || !product) return null;
 
     // Helper to get today's date in YYYY-MM-DD format for min date
     const today = new Date().toISOString().split('T')[0];
     
+    // Disable submit button unless conditions are met
     const isSubmitDisabled = !adEndDate || adCost <= 0 || loading;
 
     return (
@@ -68,7 +78,7 @@ const AdvertisingModal = ({ product, isOpen, onClose, handleSubmit, adEndDate, h
                     <button
                         type="submit"
                         disabled={isSubmitDisabled}
-                        className="w-full py-3 bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700 transition duration-300 disabled:opacity-50 flex items-center justify-center space-x-2"
+                        className="cp w-full py-3 bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700 transition duration-300 disabled:opacity-50 flex items-center justify-center space-x-2"
                     >
                         {loading && <Loader2 className="animate-spin w-5 h-5" />}
                         <span>Confirm and Pay {adCost} Birr</span>

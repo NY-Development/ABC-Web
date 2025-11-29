@@ -1,5 +1,3 @@
-// src/pages/Owner.jsx (Cleaned and Updated)
-
 import React, { useEffect, useState, useCallback } from "react";
 import { toast } from "react-hot-toast";
 import { 
@@ -9,12 +7,12 @@ import {
 import { useProductStore } from "../store/productStore";
 import { useAuth } from "../context/AuthContext";
 import { useOrderStore } from "../store/orderStore";
-
-// Import the new components
 import ProductCardItem from "../components/ProductCardItem";
 import ProductFormModal from "../components/ProductFormModal";
 import AdvertisingModal from "../components/AdvertisingModal";
 import DeleteConfirmationModal from "../components/DeleteConfirmationModal";
+import useAdvertiseStore from "../store/advertiseStore";
+import { useNavigate } from "react-router-dom";
 
 
 const initialFormData = {
@@ -41,6 +39,7 @@ const Owner = () => {
 
     const { fetchCustomerOrders } = useOrderStore();
     const { user } = useAuth();
+    const navigate = useNavigate();
 
     const [orders, setOrders] = useState([]);
     const [showForm, setShowForm] = useState(false);
@@ -48,6 +47,7 @@ const Owner = () => {
     const [formData, setFormData] = useState(initialFormData);
     const [deleteModal, setDeleteModal] = useState({ show: false, id: null });
     const [filteredCategory, setFilteredCategory] = useState("All");
+    const [sortedProducts, setSortedProducts] = useState("default");
 
     // Advertising State
     const [advertisingModal, setAdvertisingModal] = useState({ show: false, product: null });
@@ -55,6 +55,7 @@ const Owner = () => {
     const [adCost, setAdCost] = useState(0);
     const [isSubmittingAd, setIsSubmittingAd] = useState(false); 
 
+    const {fetchActiveAds, requestAdvertise, getAdvertRequestInfo, uploadPaymentScreenshot} = useAdvertiseStore();
     // Fetch products and orders
     useEffect(() => {
         if (user && user._id) {
@@ -188,31 +189,53 @@ const Owner = () => {
         }
         
         setIsSubmittingAd(true);
-        
         try {
-            // --- Placeholder for Actual API Call ---
-            // Connect to your actual advertisement API here
-            await new Promise(resolve => setTimeout(resolve, 1500)); 
-            
-            toast.success(`'${advertisingModal.product.name}' is scheduled for advertising until ${new Date(adEndDate).toLocaleDateString()} for ${adCost} Birr!`);
-
-            // --- End Placeholder ---
-
-            closeAdvertisingModal();
+            const res = await requestAdvertise(advertisingModal?.product._id, adEndDate);
+            toast.success(res?.message || "Advert Request Sent Successfully."); // Notify user of successful request
+            const adId = res?.advertId;
+            localStorage.setItem('AdInfo', adId);
+            console.log(adId)
+            navigate('/screenshot'); // use the navigate function from react-router
         } catch (error) {
             console.error("Advertising Error:", error);
             toast.error(error.response?.data?.message || "Failed to submit advertisement request.");
         } finally {
             setIsSubmittingAd(false);
+            closeAdvertisingModal();
         }
     };
-    // -----------------------------
 
     const filteredProducts =
         filteredCategory === "All"
             ? products
             : products.filter((p) => p.category === filteredCategory);
 
+    const productSorted = (() => {
+    if (sortedProducts === "default") {
+        // Return products sorted by most recent at the top
+        return [...products].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+
+    switch (sortedProducts) {
+        case "alphabetical-asc":
+        return [...filteredProducts].sort((a, b) => a.name.localeCompare(b.name));
+        
+        case "alphabetical-desc":
+        return [...filteredProducts].sort((a, b) => b.name.localeCompare(a.name));
+
+        case "recent":
+        return [...filteredProducts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        case "earliest":
+        return [...filteredProducts].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+        case "size-greater-than-5":
+        return filteredProducts.filter(p => p?.size > 5);
+
+        default:
+        return filteredProducts;
+    }
+    })();
 
     // --- Early Return Conditions ---
     if (!user)
@@ -263,7 +286,7 @@ const Owner = () => {
                         </button>
                     )}
                 </div>
-
+                <div className="flex space-x-4">
                 {/* Category Filter */}
                 <div className="mb-6">
                     <select
@@ -280,7 +303,22 @@ const Owner = () => {
                         <option value="Beverages">Beverages</option>
                     </select>
                 </div>
-
+                {/* Category Filter */}
+                <div className="mb-6">
+                    <select
+                        value={productSorted}
+                        onChange={(e) => setSortedProducts(e.target.value)}
+                        className="border px-4 py-2 rounded-lg focus:ring-2 focus:ring-orange-500 bg-white"
+                    >
+                        <option value="default">Default</option>
+                        <option value="alphabetical-asc">A-Z</option>
+                        <option value="alphabetical-desc">Z-A</option>
+                        <option value="recent">Recent</option>
+                        <option value="earliest">Earliest</option>
+                        <option value="size-greater-than-5">Stock Available</option>
+                    </select>
+                </div>
+                </div>
                 {/* Product Grid */}
                 {loading && !products.length ? (
                     <p className="text-center py-10 text-gray-500">
@@ -305,7 +343,7 @@ const Owner = () => {
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                        {filteredProducts.map((item) => (
+                        {productSorted.map((item) => (
                             <ProductCardItem
                                 key={item._id}
                                 product={item}
@@ -317,8 +355,6 @@ const Owner = () => {
                     </div>
                 )}
             </main>
-
-            {/* --- Modals (Components) --- */}
             
             {/* Product Add/Edit Form Modal */}
             <ProductFormModal

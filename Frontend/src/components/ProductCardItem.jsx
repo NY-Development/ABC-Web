@@ -7,7 +7,7 @@ const StockTag = ({ availableQuantity }) => {
     if (availableQuantity === 0) {
         color = "bg-gray-100 text-gray-700";
         text = "Unavailable";
-    } else if (availableQuantity > 10) {
+    } else if (availableQuantity > 5) {
         color = "bg-green-100 text-green-700";
         text = `In Stock: ${availableQuantity}`;
     } else {
