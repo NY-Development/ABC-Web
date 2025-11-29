@@ -140,34 +140,51 @@
 
   "contact.title": "እኛን እንዴት ማገዝ እንችላለን?",
   "contact.subtitle": "ድጋፍ ይጠይቁ፣ አስተያየት ያቀርቡ ወይም ስለ ትዕዛዝና መድረክ አስተዳደር የተለመዱ ጥያቄዎችን ይፈልጉ።",
-
   "contact.form.title": "መልዕክት ይላኩልን",
   "contact.form.name_placeholder": "ሙሉ ስም",
   "contact.form.email_placeholder": "የኢሜይል አድራሻዎ",
   "contact.form.message_placeholder": "እኛ እንዴት እንርዳዎታለን?",
   "contact.form.submit_btn": "መልዕክት ላክ",
   "contact.form.success": "መልዕክትዎን ተቀብለናል! በቅርቡ እናገኛዎታለን።",
-
   "contact.direct.title": "ቀጥታ እውቂያ",
   "contact.direct.phone": "+251 973 626 204 (የድጋፍ ስልክ)",
   "contact.direct.email": "support@nydev.org",
   "contact.direct.address": "አዳማ, ኦሮሚያ, ኢትዮጵያ",
-
   "contact.faq.title": "ተደጋጋሚ ጥያቄዎች",
-
   "faq.1.question": "የተለየ የኬክ ትዕዛዝ እንዴት ልጨምር?",
   "faq.1.answer": "ንብረቶችን ይመልከቱ፣ ኬክ ይምረጡ ይቀይሩት እና በChapa ክፍያ ይቅድሙ።",
   "faq.1.category": "የደንበኛ ድጋፍ",
-
   "faq.2.question": "የፕላትፎርም ኮሚሽን እንዴት ይተካል?",
   "faq.2.answer": "ከChapa ክፍያ ጋር በቀጥታ የሚወሰድ የመድረክ ኮሚሽን ይኖራል።",
   "faq.2.category": "ክፍያ & ፋይናንስ",
-
   "faq.3.question": "እኔ የኬክ ባለቤት ነኝ፣ እንዴት ላይቀላቀል?",
   "faq.3.answer": "የምዝገባ ገፅ ይግቡ፣ 'Bakery Owner' ይምረጡ እና የቢዝነስ መረጃ ያቀርቡ።",
   "faq.3.category": "የባለቤት ድጋፍ",
-
   "faq.4.question": "ትዕዛዜን ልሰርዝ ከፈለግሁ?",
   "faq.4.answer": "ትዕዛዝ ካልተቀበለ ቀጥታ መሰረዝ ይችላሉ፣ ተቀባይነት ካገኘ ድጋፍ ይጠይቁ።",
-  "faq.4.category": "የደንበኛ ድጋፍ"
+  "faq.4.category": "የደንበኛ ድጋፍ",
+
+
+  "footer": {
+    "brand": "ኤቢሲ",
+    "description": "በአዳማ ውስጥ የምርጥ ኬክ እና ቤክሪ ተሞክሮን ቀጥታ ወደ እጅዎ እንደምናደርስ እናቀርባለን።",
+    "links": {
+      "about": "ስለ እኛ",
+      "contact": "ድጋፍ",
+      "privacy": "የግል መረጃ ፖሊሲ",
+      "terms": "የአገልግሎት ውሎች",
+      "eula": "EULA"
+    },
+    "contact": {
+      "title": "እኛን ያግኙ",
+      "address": "ኮሌጅ አዳማ፣ ኢትዮጵያ",
+      "phone": "+251 973 626 204",
+      "email": "nydevofficial@gmail.com"
+    },
+    "social": {
+      "title": "ከእኛ ጋር ይገናኙ",
+      "subtitle": "በሶሻል ሚዲያ ላይ በጣፋጭ ጉዞያችን ይከተሉ።"
+    },
+    "copyright": "አዳማ ቤክሪ እና ኬክ (ABC). ሁሉም መብቶች የተጠበቁ ናቸው።"
+  }
 }

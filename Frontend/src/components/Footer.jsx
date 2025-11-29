@@ -1,15 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { FaInstagram, FaTelegram, FaYoutube, FaFacebookF } from "react-icons/fa";
 import { Phone, MapPin, Mail } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-
-// Note: PrivacyModal import was removed as it was not used in the original component logic
-// and assuming the privacy links navigate to separate pages.
+import { useTranslation } from "react-i18next";
 
 const Footer = () => {
-    const location = useLocation(); // Hook needed for the scroll fix
+    const { t } = useTranslation();
+    const location = useLocation();
+
     useEffect(() => {
-        // This runs when the component mounts or when the path changes
         if (location.pathname) {
             window.scrollTo(0, 0);
         }
@@ -49,45 +48,49 @@ const Footer = () => {
                     {/* Column 1: Branding & Quick Links */}
                     <div className="space-y-6">
                         <Link to='/' className="text-4xl font-extrabold text-orange-500 tracking-wider">
-                            ABC
+                            {t('footer.brand')}
                         </Link>
                         <p className="text-gray-400 max-w-xs">
-                            Bringing the finest bakery and cake experience in Adama, directly to your fingertips.
+                            {t('footer.description')}
                         </p>
                         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                            <Link to="/about" className="hover:text-orange-500 transition-colors">About Us</Link>
-                            <Link to="/contact" className="hover:text-orange-500 transition-colors">Support</Link>
-                            <Link to="/privacy" className="hover:text-orange-500 transition-colors">Privacy Policy</Link>
-                            <Link to="/terms" className="hover:text-orange-500 transition-colors">Terms of Use</Link>
-                            <Link to="/EULA" className="hover:text-orange-500 transition-colors">EULA</Link>
+                            <Link to="/about" className="hover:text-orange-500 transition-colors">{t('footer.links.about')}</Link>
+                            <Link to="/contact" className="hover:text-orange-500 transition-colors">{t('footer.links.contact')}</Link>
+                            <Link to="/privacy" className="hover:text-orange-500 transition-colors">{t('footer.links.privacy')}</Link>
+                            <Link to="/terms" className="hover:text-orange-500 transition-colors">{t('footer.links.terms')}</Link>
+                            <Link to="/EULA" className="hover:text-orange-500 transition-colors">{t('footer.links.eula')}</Link>
                         </nav>
                     </div>
 
                     {/* Column 2: Contact Information */}
                     <div className="space-y-4">
-                        <h3 className="text-xl font-bold text-white mb-4 border-b border-orange-500/50 pb-2 w-fit">Get In Touch</h3>
+                        <h3 className="text-xl font-bold text-white mb-4 border-b border-orange-500/50 pb-2 w-fit">
+                            {t('footer.contact.title')}
+                        </h3>
                         
                         <ContactLink 
                             Icon={MapPin} 
-                            text="College Adama, Ethiopia" 
+                            text={t('footer.contact.address')} 
                             href="https://maps.app.goo.gl/your-map-link-placeholder" 
                         />
                         <ContactLink 
                             Icon={Phone} 
-                            text="+251 973 626 204" 
+                            text={t('footer.contact.phone')} 
                             href="tel:+251973626204" 
                         />
-                         <ContactLink 
+                        <ContactLink 
                             Icon={Mail} 
-                            text="nydevofficial@gmail.com" 
+                            text={t('footer.contact.email')} 
                             href="mailto:nydevofficial@gmail.com" 
                         />
                     </div>
                     
                     {/* Column 3: Social Media Links */}
                     <div className="space-y-4">
-                        <h3 className="text-xl font-bold text-white mb-4 border-b border-orange-500/50 pb-2 w-fit">Connect With Us</h3>
-                        <p className="text-gray-400">Follow our sweet journey on social media.</p>
+                        <h3 className="text-xl font-bold text-white mb-4 border-b border-orange-500/50 pb-2 w-fit">
+                            {t('footer.social.title')}
+                        </h3>
+                        <p className="text-gray-400">{t('footer.social.subtitle')}</p>
                         <div className="flex space-x-4 pt-2">
                             <SocialIcon 
                                 Icon={FaInstagram} 
@@ -99,13 +102,11 @@ const Footer = () => {
                                 href="https://t.me/NYDev_Chat" 
                                 label="Telegram"
                             />
-                            {/* Assuming FaYoutube is a stand-in; perhaps Facebook or LinkedIn is more appropriate for a business */}
                             <SocialIcon 
                                 Icon={FaYoutube} 
                                 href="https://www.youtube.com/@NYDev-t6p" 
                                 label="YouTube"
                             />
-                            {/* Adding a common social link for completeness */}
                             <SocialIcon 
                                 Icon={FaFacebookF} 
                                 href="https://www.facebook.com/share/1BpyASHwr3/" 
@@ -118,7 +119,7 @@ const Footer = () => {
                 {/* Copyright Bar */}
                 <div className="mt-8 pt-4">
                     <p className="text-center text-sm text-gray-500">
-                        &copy; {new Date().getFullYear()} Adama Bakery & Cake (ABC). All rights reserved.
+                        &copy; {new Date().getFullYear()} {t('footer.copyright')}
                     </p>
                 </div>
             </div>

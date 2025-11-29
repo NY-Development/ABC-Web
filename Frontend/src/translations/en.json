@@ -141,34 +141,51 @@
 
   "contact.title": "How Can We Help?",
   "contact.subtitle": "Get assistance, submit feedback, or find answers to common questions about ordering and platform management.",
-
   "contact.form.title": "Send Us A Message",
   "contact.form.name_placeholder": "Full Name",
   "contact.form.email_placeholder": "Your Email Address",
   "contact.form.message_placeholder": "How can we assist you today?",
   "contact.form.submit_btn": "Send Message",
   "contact.form.success": "Message received! We'll be in touch soon.",
-
   "contact.direct.title": "Direct Contact",
   "contact.direct.phone": "+251 973 626 204 (Support Hotline)",
   "contact.direct.email": "support@nydev.org",
   "contact.direct.address": "Adama, Oromia, Ethiopia",
-
   "contact.faq.title": "Frequently Asked Questions",
-
   "faq.1.question": "How do I place a custom cake order?",
   "faq.1.answer": "Browse products, select a cake, customize it and proceed with Chapa pre-payment.",
   "faq.1.category": "Customer Support",
-
   "faq.2.question": "How is the platform commission handled?",
   "faq.2.answer": "A percentage platform commission is deducted automatically during Chapa payment.",
   "faq.2.category": "Payment & Finance",
-
   "faq.3.question": "I am a Bakery Owner, how do I register?",
   "faq.3.answer": "Go to register page, select Bakery Owner role and submit business details for verification.",
   "faq.3.category": "Owner Support",
-
   "faq.4.question": "What if I need to cancel an order?",
   "faq.4.answer": "Cancellation depends on order status. If not accepted, cancel directly; if accepted, contact support.",
-  "faq.4.category": "Customer Support"
+  "faq.4.category": "Customer Support",
+
+
+  "footer": {
+    "brand": "ABC",
+    "description": "Bringing the finest bakery and cake experience in Adama, directly to your fingertips.",
+    "links": {
+      "about": "About Us",
+      "contact": "Support",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use",
+      "eula": "EULA"
+    },
+    "contact": {
+      "title": "Get In Touch",
+      "address": "College Adama, Ethiopia",
+      "phone": "+251 973 626 204",
+      "email": "nydevofficial@gmail.com"
+    },
+    "social": {
+      "title": "Connect With Us",
+      "subtitle": "Follow our sweet journey on social media."
+    },
+    "copyright": "Adama Bakery & Cake (ABC). All rights reserved."
+  }
 }

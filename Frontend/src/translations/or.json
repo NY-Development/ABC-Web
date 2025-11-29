@@ -141,34 +141,51 @@
 
   "contact.title": "Akka isin gargaaruu dandeenyu?",
   "contact.subtitle": "Deggersa argadhaa, yaada ergaa, ykn gaaffilee yeroo baayyee gaafataman irratti deebii argadhaa.",
-
   "contact.form.title": "Ergaa nuuf ergaa",
   "contact.form.name_placeholder": "Maqaa guutuu",
   "contact.form.email_placeholder": "Email keessan",
   "contact.form.message_placeholder": "Akka isin gargaaruu dandeenyu nuu himaa?",
   "contact.form.submit_btn": "Ergaa Ergaa",
   "contact.form.success": "Ergichi nu gaheera! Yeroo dhihoo keessatti si qunnanna.",
-
   "contact.direct.title": "Waliigaltee Gooftaa Laaltaa",
   "contact.direct.phone": "+251 973 626 204 (Tajaajila Deggersaa)",
   "contact.direct.email": "support@nydev.org",
   "contact.direct.address": "Adaamaa, Oromiyaa, Itoophiyaa",
-
   "contact.faq.title": "Gaaffiiwwan Ijoo",
-
   "faq.1.question": "Hojii keeki xiyyeeffatee akkamitti raawwata?",
   "faq.1.answer": "Products ilaalaa, cake filadhaa, customize godhaa fi kaffaltii Chapa'f xumuraa.",
   "faq.1.category": "Deeggarsa Daldalaa",
-
   "faq.2.question": "Komishiini platform akkamitti raawwatama?",
   "faq.2.answer": "Yeroo kaffaltii Chapa irratti komishiini garee platform otomaattii hir'ata.",
   "faq.2.category": "Kaffaltii & Maallaqa",
-
   "faq.3.question": "Ani Bakery Owner dha, akkamiin galmaa'a?",
   "faq.3.answer": "Fuula register seenaa, Bakery Owner filadhaa, odeeffannoo daldalaa ergaa.",
   "faq.3.category": "Deeggarsa Abbaa Daldalaa",
-
   "faq.4.question": "Order kiyya haqeessuu barbaade maal godha?",
   "faq.4.answer": "Order hin fudhatamiin dura ni haqama. Yoo fudhatame deggeraaf bilbilaa.",
-  "faq.4.category": "Deeggarsa Daldalaa"
+  "faq.4.category": "Deeggarsa Daldalaa",
+
+
+  "footer": {
+    "brand": "ABC",
+    "description": "Muuxannoo bu’uraa fi keekiidhaan Adama keessatti dhiyaatu siif dhiheessina.",
+    "links": {
+      "about": "Waa'ee Keenya",
+      "contact": "Deggersa",
+      "privacy": "Seera Ittisa Odeeffannoo",
+      "terms": "Heerota Fayyadamaa",
+      "eula": "EULA"
+    },
+    "contact": {
+      "title": "Nu Qunnamaa",
+      "address": "Koleejii Adama, Itoophiyaa",
+      "phone": "+251 973 626 204",
+      "email": "nydevofficial@gmail.com"
+    },
+    "social": {
+      "title": "Nu Waliin Hidhata",
+      "subtitle": "Hiriyaa keenya sochii miidiyaa hawaasummaa irratti hordofi."
+    },
+    "copyright": "Adama Bakery & Cake (ABC). Mirgi hundi eeggamee jira."
+  }
 }
