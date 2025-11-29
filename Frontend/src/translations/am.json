@@ -122,6 +122,17 @@
   "verify_otp.otp_placeholder": "የማረጋገጫ ኮድ ይጨምሩ",
 
 
+  "backToLogin": "ወደ መግቢያ ተመለስ",
+  "forgotPassword": "የፓስዎርድ ረሳት?",
+  "enterEmailForReset": "እባክዎን የኢሜይል አድራሻዎን ያስገቡ እና ደህንነታዊ የፓስዎርድ እንዲዘረጋ አገኙ።",
+  "emailPlaceholder": "የተመዘገበ ኢሜይልዎን ያስገቡ",
+  "sendResetLink": "የፓስዎርድ እንዲዘረጋ አገኙ",
+  "sendingRequest": "በመላክ ላይ...",
+  "passwordResetLinkSent": "የፓስዎርድ እንዲዘረጋ አገኙ ወደ ኢሜይልዎ ተልኳል።",
+  "passwordResetLinkFailed": "የፓስዎርድ እንዲዘረጋ አገኙ አልተላከም። እባኮትን እንደገና ይሞክሩ።",
+  "requestFailed": "ጥያቄዎ አልተሳካም። እባኮትን እንደገና ይሞክሩ።",
+
+
   "reset_password.title": "የወቅታዊ የይለፍ ቃል እንደዚህ ይረግግጡ",
   "reset_password.instructions": "እባኮትን የእርስዎን <strong class='font-bold text-gray-800'>ኢሜይል</strong>፣ ወደ <strong class='font-bold text-gray-800'>ይቅርታ</strong> የተላኩትን ኦፒቲ <strong class='font-bold text-gray-800'>መወዳዲያ</strong>ና እንደምን አይደለኝን ይገብር።",
   "reset_password.back_to_login": "ወደ ግባ",

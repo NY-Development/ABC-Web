@@ -123,6 +123,17 @@
   "verify_otp.otp_placeholder": "Enter your verification code",
 
 
+  "backToLogin": "Back to Login",
+  "forgotPassword": "Forgot Password?",
+  "enterEmailForReset": "Enter your email address below to receive a secure password reset link.",
+  "emailPlaceholder": "Enter your registered email",
+  "sendResetLink": "Send Reset Link",
+  "sendingRequest": "Sending Request",
+  "passwordResetLinkSent": "Password reset link sent to your email.",
+  "passwordResetLinkFailed": "Failed to send reset link. Please try again.",
+  "requestFailed": "Request failed. Please try again.",
+
+
   "reset_password.title": "Secure Password Reset",
   "reset_password.instructions": "Please enter your <strong class='font-bold text-gray-800'>email</strong>, the <strong class='font-bold text-gray-800'>OTP</strong> sent to your inbox, and your new password to complete the reset process.",
   "reset_password.back_to_login": "Back to Login",

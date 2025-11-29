@@ -123,6 +123,17 @@
   "verify_otp.otp_placeholder": "Koodii mirkaneessaa galchi",
 
 
+  "backToLogin": "Deebi'ii Gara Seensaa",
+  "forgotPassword": "Jecha Darbii Dagatte?",
+  "enterEmailForReset": "Maaltu si gargaaruuf, email kee asitti galchi; linkii jijjiirraa jecha darbii siif ergame ni argatta.",
+  "emailPlaceholder": "Email kee galchi",
+  "sendResetLink": "Linkii Jijjiirraa Ergi",
+  "sendingRequest": "Ergaa Jira...",
+  "passwordResetLinkSent": "Linkiin jijjiirraa jecha darbii gara email kee ergameera.",
+  "passwordResetLinkFailed": "Linkiin jijjiirraa ergame hinmilkoofne. Mee irra deebii yaali.",
+  "requestFailed": "Gaaffiin kee hinmilkoofne. Mee irra deebii yaali.",
+
+
   "reset_password.title": "Sirna Mirkaneessaa",
   "reset_password.instructions": "Itti aansee, <strong class='font-bold text-gray-800'>email</strong> kee, <strong class='font-bold text-gray-800'>OTP</strong> inbox keeti ergame, fi <strong class='font-bold text-gray-800'>yeroo haaraa</strong> ittiin mirkaneessuuf galchi.",
   "reset_password.back_to_login": "Itti Fufi",
