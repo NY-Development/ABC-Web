@@ -11,13 +11,14 @@ import p4 from "../assets/product4.png";
 import p5 from "../assets/product5.png";
 import { useAuth } from "../context/AuthContext";
 import { Cake, Sparkles, ShoppingBag } from "lucide-react";
+import { useTheme } from "../store/themeStore";
 
 // Mock data for the products section
 const products = [
     { id: 1, title: "Chocolate Supreme", description: "Rich, decadent chocolate cake with ganache.", img: p1 },
     { id: 2, title: "Vanilla Dream", description: "Fluffy vanilla sponge with light buttercream.", img: p2 },
     { id: 3, title: "Red Velvet Kiss", description: "Classic red velvet with tangy cream cheese frosting.", img: p3 },
-    { id: 4, title: "Fruity Tart", description: "Seasonal fruit tart, light and fresh.", img: p4 },
+    { id: 3, title: "Fruity Tart", description: "Seasonal fruit tart, light and fresh.", img: p4 },
     { id: 5, title: "Cheesecake Bliss", description: "Creamy baked cheesecake with berry reduction.", img: p5 },
 ];
 
@@ -26,6 +27,7 @@ const heroImages = [HomeImage, p1, p2, p3, p4, p5];
 
 const Home = () => {
     const { user } = useAuth();
+    const { isDark } = useTheme();
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
     // Rotate hero images every 3 seconds
@@ -34,27 +36,26 @@ const Home = () => {
             setCurrentImageIndex((prevIndex) =>
                 prevIndex === heroImages.length - 1 ? 0 : prevIndex + 1
             );
-        }, 3000); // 3 seconds
+        }, 3000);
         return () => clearInterval(interval);
     }, []);
 
-    // Calculate the percentage needed to shift the carousel for one image
     const imageShiftPercentage = 100 / heroImages.length;
 
     return (
-        <div className="font-sans min-h-screen bg-gray-50 antialiased">
+        <div className={`font-sans min-h-screen antialiased ${isDark ? "bg-gray-900 text-white" : "bg-gray-50 text-gray-900"}`}>
             
             {/* Hero Section */}
-            <section className="relative px-4 sm:px-8 lg:px-16 py-16 md:py-24 bg-white overflow-hidden">
+            <section className={`relative px-4 sm:px-8 lg:px-16 py-16 md:py-24 overflow-hidden ${isDark ? "bg-gray-800" : "bg-white"}`}>
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between">
                     
                     {/* Text Content */}
                     <div className="md:w-1/2 md:pr-12">
-                        <h1 className="text-4xl md:text-6xl font-extrabold leading-tight text-gray-900">
+                        <h1 className={`text-4xl md:text-6xl font-extrabold leading-tight ${isDark ? "text-white" : "text-gray-900"}`}>
                             Indulge in the Sweetest Delights of{" "}
                             <span className="text-orange-600">Adama</span> Town!
                         </h1>
-                        <p className="text-gray-600 my-6 text-lg max-w-lg">
+                        <p className={`my-6 text-lg ${isDark ? "text-gray-300" : "text-gray-600"} max-w-lg`}>
                             Explore the finest bakeries and cakes. From freshly baked
                             bread and pastries to custom-made cakes for your special events,
                             we’ve got everything to make your day sweet.
@@ -74,9 +75,7 @@ const Home = () => {
                             <div
                                 className="flex h-full transition-transform duration-700 ease-in-out"
                                 style={{
-                                    // FIXED: Translate by the width of a single image element (e.g., 100/6 = 16.66%)
                                     transform: `translateX(-${currentImageIndex * imageShiftPercentage}%)`,
-                                    // Set the total width to N * 100% to hold all images side-by-side
                                     width: `${heroImages.length * 100}%`,
                                 }}
                             >
@@ -85,7 +84,6 @@ const Home = () => {
                                         key={i}
                                         src={img}
                                         alt={`Hero Slide ${i + 1}`}
-                                        // Each image must take up 1/N of the total container width
                                         style={{ width: `${imageShiftPercentage}%` }}
                                         className="h-full object-cover flex-shrink-0"
                                         onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/800x600/FFDAB9/333?text=Placeholder+Image"; }}
@@ -109,17 +107,15 @@ const Home = () => {
             </section>
 
             {/* Products Section (Horizontal Scroll) */}
-            <section className="bg-orange-50 py-16 px-4 sm:px-8 lg:px-16">
+            <section className={`py-16 px-4 sm:px-8 lg:px-16 ${isDark ? "bg-gray-900" : "bg-orange-50"}`}>
                 <div className="max-w-7xl mx-auto">
-                    <h2 className="text-4xl font-extrabold text-center mb-12 text-gray-800 flex items-center justify-center gap-3">
+                    <h2 className={`text-4xl font-extrabold text-center mb-12 flex items-center justify-center gap-3 ${isDark ? "text-white" : "text-gray-800"}`}>
                         <Cake size={32} className="text-orange-600" />
                         <span className="text-orange-600">Adama’s Finest</span> Cake Selection
                     </h2>
 
                     {/* Scrollable Container */}
-                    <div className="flex space-x-6 overflow-x-auto snap-x snap-mandatory pb-6 px-2 
-                                    /* Custom scrollbar aesthetics for a cleaner look */
-                                    [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:bg-orange-300 [&::-webkit-scrollbar-track]:bg-orange-100 [&::-webkit-scrollbar-thumb]:rounded-full">
+                    <div className="flex space-x-6 overflow-x-auto snap-x snap-mandatory pb-6 px-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:bg-orange-300 [&::-webkit-scrollbar-track]:bg-orange-100 [&::-webkit-scrollbar-thumb]:rounded-full">
                         {products.map((product) => (
                             <div
                                 key={product.id}
@@ -128,10 +124,10 @@ const Home = () => {
                                 <CakeCard
                                     title={product.title}
                                     description={product.description}
-                                    // Adjusted Link destination logic
                                     urlLink={`/ownerproducts/${user?.uid || 'guest'}`} 
                                     imageUrl={product.img}
                                     user={user}
+                                    isDark={isDark} // pass theme to CakeCard if needed
                                 />
                             </div>
                         ))}
@@ -150,7 +146,7 @@ const Home = () => {
             </section>
 
             {/* Special Orders Section */}
-            <section className="px-4 sm:px-8 lg:px-16 py-16 md:py-24 bg-white border-t border-gray-100">
+            <section className={`px-4 sm:px-8 lg:px-16 py-16 md:py-24 border-t ${isDark ? "bg-gray-800 border-gray-700" : "bg-white border-gray-100"}`}>
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between">
                     <div className="md:w-1/2 order-1 md:order-1 mb-8 md:mb-0">
                         <img
@@ -161,10 +157,10 @@ const Home = () => {
                         />
                     </div>
                     <div className="md:w-1/2 md:pl-12 order-2 md:order-2">
-                        <h2 className="text-4xl font-extrabold text-gray-800">
+                        <h2 className={`text-4xl font-extrabold ${isDark ? "text-white" : "text-gray-800"}`}>
                             <span className="text-orange-600">Design Your Dream</span> Cake
                         </h2>
-                        <p className="text-gray-600 my-6 text-lg">
+                        <p className={`my-6 text-lg ${isDark ? "text-gray-300" : "text-gray-600"}`}>
                             Order your dream cake for birthdays, weddings, and special events.
                             Customize flavors, colors, and decorations — our bakers will make it just
                             right for your big day.
@@ -181,7 +177,7 @@ const Home = () => {
             </section>
 
             {/* Customer Feedback Section */}
-            <CustomerFeedback />
+            <CustomerFeedback isDark={isDark} />
         </div>
     );
 };
