@@ -8,13 +8,10 @@ import p4 from "../assets/product4.png";
 import p5 from "../assets/product5.png";
 import HomeImage from "../assets/home.png"
 import { useTranslation } from "react-i18next";
-// Images for rotating hero banner
 const heroImages = [HomeImage, p1, p2, p3, p4, p5];
 
 const About = () => {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-    // FIX 1: Ensure page scrolls to top on initial load/navigation
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
@@ -28,13 +25,10 @@ const About = () => {
         }, 3000); // 3 seconds
         return () => clearInterval(interval);
     }, []);
-
-    // Calculate the correct percentage needed to shift the carousel for one image
+    
     const imageShiftPercentage = 100 / heroImages.length;
     const { t } = useTranslation();
 
-  // Utility for defining key features to map over
-  // We will now use translation keys for titles and descriptions
   const features = [
     { 
       icon: Utensils, 
@@ -70,8 +64,6 @@ const About = () => {
 
     return (
         <div className="font-sans min-h-screen bg-gray-50 antialiased">
-            
-            {/* 1. Hero/Header Section */}
             <section className="bg-gray-900 text-white py-20 px-4 sm:px-8 lg:px-16 text-center shadow-2xl">
                 <h1 className="text-4xl md:text-7xl font-extrabold mb-4 tracking-tighter">
                     {t("about.hero.title_part1")}<span className="text-orange-500">Adama Bakery & Cake (ABC)</span>
@@ -80,9 +72,8 @@ const About = () => {
                     {t("about.hero.description")}
                 </p>
             </section>
-          {/* 2. Mission & Vision */}
           <section className="py-16 px-4 sm:px-8 lg:px-16 bg-white">
-                  <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
                     <div className="order-2 md:order-1">
                       <h2 className="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-orange-500 pb-2">{t("about.mission.title")}</h2>
@@ -102,14 +93,11 @@ const About = () => {
                       />
                     </div>
                   </div>
-                    {/* Image Carousel (Fixed Logic) */}
                     <div className="rounded-[40px] overflow-hidden mt-8 md:mt-0 shadow-2xl shadow-gray-400/50 relative h-[350px] md:h-[450px] w-full border-8 border-white order-1 md:order-2">
                         <div
                             className="flex h-full transition-transform duration-700 ease-in-out"
                             style={{
-                                // FIXED: Translate by the correct percentage for a single image element
                                 transform: `translateX(-${currentImageIndex * imageShiftPercentage}%)`,
-                                // Total width to hold all images side-by-side
                                 width: `${heroImages.length * 100}%`,
                             }}
                         >
@@ -118,7 +106,6 @@ const About = () => {
                                     key={i}
                                     src={img}
                                     alt={`Adama Bakery Product ${i + 1}`}
-                                    // Each image must take up 1/N of the total container width
                                     style={{ width: `${imageShiftPercentage}%` }}
                                     className="h-full object-cover flex-shrink-0"
                                     onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/800x600/FDBA74/4B5563?text=ABC+Vision"; }}
@@ -126,10 +113,8 @@ const About = () => {
                             ))}
                         </div>
                     </div>
-                </div>
             </section>
             
-            {/* 3. Core Features/Why ABC */}
             <section className="py-20 px-4 sm:px-8 lg:px-16 bg-gray-100">
                 <div className="max-w-7xl mx-auto">
                     <h2 className="text-4xl font-extrabold text-center text-gray-800 mb-16 border-b border-orange-200 pb-3">
@@ -153,7 +138,6 @@ const About = () => {
                 </div>
             </section>
 
-            {/* 4. Call to Action/Join Us */}
             <section className="bg-orange-500 py-16 px-4 sm:px-8 lg:px-16 text-center">
                 <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
                     {t("about.cta.title")}

@@ -3,6 +3,7 @@ import { FaInstagram, FaTelegram, FaYoutube, FaFacebookF } from "react-icons/fa"
 import { Phone, MapPin, Mail } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../store/themeStore";
 
 const Footer = () => {
     const { t } = useTranslation();

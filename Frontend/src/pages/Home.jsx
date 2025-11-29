@@ -93,7 +93,6 @@ const Home = () => {
                             <Sparkles size={20} /> {t("home.hero.discover_btn")}
                         </Link>
                     </div>
-                    const imageShiftPercentage = 100 / heroImages.length;
 
                     {/* Hero Image Carousel */}
                     <div className="md:w-1/2 mt-12 md:mt-0 relative">
