@@ -5,16 +5,15 @@ import { toast } from "react-hot-toast";
 import LoginImage from "../assets/Login.jpg";
 import { Mail, Lock, LogIn, Eye, EyeOff } from "lucide-react";
 import { FaGoogle } from "react-icons/fa";
+import { useTheme } from "../store/themeStore";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [formData, setFormData] = useState({ 
-    email: "", 
-    password: "" 
-  });
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
+  const { isDark } = useTheme();
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -38,6 +37,7 @@ const Login = () => {
         localStorage.removeItem("HomeOrderLink");
         return;
       }
+
       const destination =
         loggedInUser.role === "owner" && loggedInUser?.ownerInfo?.firstLogin === false
           ? "/additionalInfo"
@@ -66,7 +66,7 @@ const Login = () => {
     const googleURL = `${baseURL}/api/auth/google`;
 
     toast.loading("Redirecting to Google...", { duration: 2000 });
-    window.location.href = googleURL; // Redirect to backend OAuth route
+    window.location.href = googleURL;
   };
 
   const IconWrapper = ({ children }) => (
@@ -76,13 +76,16 @@ const Login = () => {
   );
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans">
+    <div className={`flex min-h-screen font-sans ${isDark ? "bg-gray-900" : "bg-gray-50"}`}>
+      
       {/* Left section with background */}
       <div
-        className="hidden md:flex flex-1 items-center justify-center p-8 bg-cover bg-center bg-gray-900"
+        className={`hidden md:flex flex-1 items-center justify-center p-8 bg-cover bg-center ${isDark ? "bg-gray-800" : "bg-gray-900"}`}
         style={{
           backgroundImage: `url(${LoginImage})`,
-          boxShadow: "inset 0 0 0 2000px rgba(0, 0, 0, 0.4)",
+          boxShadow: isDark
+            ? "inset 0 0 0 2000px rgba(0, 0, 0, 0.6)"
+            : "inset 0 0 0 2000px rgba(0, 0, 0, 0.4)",
         }}
       >
         <div className="text-center p-6 rounded-xl">
@@ -94,9 +97,10 @@ const Login = () => {
       </div>
 
       {/* Right login form */}
-      <div className="flex-1 flex items-center justify-center bg-white p-6 sm:p-8">
-        <div className="w-full max-w-lg mx-auto bg-white p-8 rounded-2xl">
-          <h2 className="text-4xl font-extrabold text-center mb-10 text-gray-800">
+      <div className={`flex-1 flex items-center justify-center p-6 sm:p-8 ${isDark ? "bg-gray-900" : "bg-white"}`}>
+        <div className={`w-full max-w-lg p-8 rounded-2xl shadow-xl ${isDark ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}>
+          
+          <h2 className={`text-4xl font-extrabold text-center mb-10 ${isDark ? "text-white" : "text-gray-800"}`}>
             Welcome Back
           </h2>
 
@@ -113,7 +117,8 @@ const Login = () => {
                 onChange={handleChange}
                 placeholder="Email Address"
                 required
-                className="w-full px-5 pl-10 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+                className={`w-full px-5 pl-10 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm
+                  ${isDark ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400" : "bg-white border-gray-300 text-gray-800 placeholder-gray-500"}`}
               />
             </div>
 
@@ -129,7 +134,8 @@ const Login = () => {
                 placeholder="Password(Min-8)"
                 required
                 minLength={8}
-                className="w-full px-5 pl-10 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+                className={`w-full px-5 pl-10 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm
+                  ${isDark ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400" : "bg-white border-gray-300 text-gray-800 placeholder-gray-500"}`}
               />
               <div
                 onClick={() => setShowPassword(!showPassword)}
@@ -170,25 +176,26 @@ const Login = () => {
 
           {/* Divider */}
           <div className="flex items-center my-6">
-            <div className="flex-grow border-t border-gray-300"></div>
-            <span className="flex-shrink mx-4 text-gray-500 text-sm font-medium">
+            <div className={`flex-grow border-t ${isDark ? "border-gray-600" : "border-gray-300"}`}></div>
+            <span className={`flex-shrink mx-4 text-sm font-medium ${isDark ? "text-gray-400" : "text-gray-500"}`}>
               OR
             </span>
-            <div className="flex-grow border-t border-gray-300"></div>
+            <div className={`flex-grow border-t ${isDark ? "border-gray-600" : "border-gray-300"}`}></div>
           </div>
 
           {/* Google Sign In Button */}
           <button
             onClick={handleGoogleSignIn}
-            className="w-full flex items-center justify-center space-x-3 py-3 rounded-xl border border-gray-300 cp hover:bg-orange-600 hover:text-white transition"
+            className={`w-full flex items-center justify-center space-x-3 py-3 rounded-xl border transition
+              ${isDark ? "border-gray-600 text-white hover:bg-orange-600 hover:text-white" : "border-gray-300 text-gray-800 hover:bg-orange-600 hover:text-white"} cp`}
           >
-            <FaGoogle className="text-black hover:text-white" size={20} />
+            <FaGoogle className={`${isDark ? "text-white" : "text-black"} hover:text-white`} size={20} />
             <span className="font-medium">
               Continue with Google
             </span>
           </button>
 
-          <div className="text-center text-sm text-gray-600 mt-8">
+          <div className={`text-center text-sm mt-8 ${isDark ? "text-gray-400" : "text-gray-600"}`}>
             New to this platform?{" "}
             <Link
               to="/register"
@@ -197,6 +204,7 @@ const Login = () => {
               Sign Up here
             </Link>
           </div>
+
         </div>
       </div>
     </div>
