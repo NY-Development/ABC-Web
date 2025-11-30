@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { FaInstagram, FaTelegram, FaYoutube, FaFacebookF } from "react-icons/fa";
 import { Phone, MapPin, Mail } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { useTheme } from "../store/themeStore"; // Import theme
+import { useTranslation } from "react-i18next";
 
 const Footer = () => {
+    const { t } = useTranslation();
     const location = useLocation();
     const { isDark } = useTheme(); // Use theme
 
@@ -14,6 +15,7 @@ const Footer = () => {
         }
     }, [location.pathname]);
 
+    // Helper component for styled social icons
     const SocialIcon = ({ Icon, href, label }) => (
         <a 
             href={href} 
@@ -31,6 +33,7 @@ const Footer = () => {
         </a>
     );
 
+    // Helper component for styled contact links
     const ContactLink = ({ Icon, text, href }) => (
         <a 
             href={href} 
@@ -56,38 +59,38 @@ const Footer = () => {
                     {/* Column 1: Branding & Quick Links */}
                     <div className="space-y-6">
                         <Link to='/' className={`text-4xl font-extrabold tracking-wider ${isDark ? "text-orange-500" : "text-white"}`}>
-                            ABC
+                            {t('footer.brand')}
                         </Link>
                         <p className={isDark ? "text-gray-300 max-w-xs" : "text-gray-100 max-w-xs"}>
-                            Bringing the finest bakery and cake experience in Adama, directly to your fingertips.
+                            {t('footer.description')}
                         </p>
                         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                            <Link to="/about" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>About Us</Link>
-                            <Link to="/contact" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>Support</Link>
-                            <Link to="/privacy" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>Privacy Policy</Link>
-                            <Link to="/terms" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>Terms of Use</Link>
-                            <Link to="/EULA" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>EULA</Link>
+                            <Link to="/about" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>{t('footer.links.about')}</Link>
+                            <Link to="/contact" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>{t('footer.links.contact')}</Link>
+                            <Link to="/privacy" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>{t('footer.links.privacy')}</Link>
+                            <Link to="/terms" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>{t('footer.links.terms')}</Link>
+                            <Link to="/EULA" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>{t('footer.links.eula')}</Link>
                         </nav>
                     </div>
 
                     {/* Column 2: Contact Information */}
                     <div className="space-y-4">
                         <h3 className={`text-xl font-bold mb-4 pb-2 w-fit border-b ${isDark ? "text-white border-white/50" : "text-white border-orange-500/50"}`}>
-                            Get In Touch
+                            {t('footer.contact.title')}
                         </h3>
                         <ContactLink 
                             Icon={MapPin} 
-                            text="College Adama, Ethiopia" 
+                            text={t('footer.contact.address')}  
                             href="https://maps.app.goo.gl/your-map-link-placeholder" 
                         />
                         <ContactLink 
                             Icon={Phone} 
-                            text="+251 973 626 204" 
+                            text={t('footer.contact.phone')}
                             href="tel:+251973626204" 
                         />
                         <ContactLink 
                             Icon={Mail} 
-                            text="nydevofficial@gmail.com" 
+                            text={t('footer.contact.email')} 
                             href="mailto:nydevofficial@gmail.com" 
                         />
                     </div>
@@ -95,7 +98,7 @@ const Footer = () => {
                     {/* Column 3: Social Media Links */}
                     <div className="space-y-4">
                         <h3 className={`text-xl font-bold mb-4 pb-2 w-fit border-b ${isDark ? "text-white border-white/50" : "text-white border-orange-500/50"}`}>
-                            Connect With Us
+                            {t('footer.social.title')}
                         </h3>
                         <p className={isDark ? "text-gray-300" : "text-white"}>Follow our sweet journey on social media.</p>
                         <div className="flex space-x-4 pt-2">
@@ -126,7 +129,7 @@ const Footer = () => {
                 {/* Copyright Bar */}
                 <div className="mt-8 pt-4">
                     <p className={isDark ? "text-center text-sm text-gray-400" : "text-center text-sm text-white"}>
-                        &copy; {new Date().getFullYear()} Adama Bakery & Cake (ABC). All rights reserved.
+                        &copy; {new Date().getFullYear()} {t('footer.copyright')}
                     </p>
                 </div>
             </div>

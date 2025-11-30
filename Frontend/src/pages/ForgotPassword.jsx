@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { requestPasswordReset } from '../services/auth';
 import { useNavigate } from 'react-router-dom';
 import { Mail, ArrowLeft, Loader2 } from 'lucide-react';
-import { useTheme } from '../store/themeStore'; // Assuming you have a theme store
+import { useTheme } from '../store/themeStore';
+import { useTranslation } from 'react-i18next';
 
 const ForgotPassword = () => {
   const { isDark } = useTheme();
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
@@ -17,14 +19,14 @@ const ForgotPassword = () => {
     try {
       const response = await requestPasswordReset({ email });
       if (response.success) {
-        setMessage('Password reset link sent to your email.');
+        setMessage(t('passwordResetLinkSent')); // translation key
       } else {
-        setMessage('Failed to send reset link. Please try again.');
+        setMessage(t('passwordResetLinkFailed'));
       }
       navigate('/reset');
     } catch (error) {
       console.error('Request failed:', error);
-      setMessage('Request failed. Please try again.');
+      setMessage(t('requestFailed'));
     } finally {
       setLoading(false);
     }
@@ -39,23 +41,23 @@ const ForgotPassword = () => {
   return (
     <div className={`flex min-h-screen items-center justify-center p-4 sm:p-8 font-sans ${isDark ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'}`}>
       <div className={`w-full max-w-md rounded-2xl shadow-xl border p-8 sm:p-10 transition-all duration-300 ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
-        
         <button 
           onClick={() => navigate('/login')} 
           className={`flex items-center cp text-sm font-medium mb-6 transition-colors ${isDark ? 'text-gray-300 hover:text-orange-400' : 'text-gray-500 hover:text-orange-600'}`}
-          aria-label="Back to Login"
+          aria-label={t('backToLogin')}
         >
           <ArrowLeft size={16} className="mr-1" />
-          Back to Login
+          {t('backToLogin')}
         </button>
 
         <div className="text-center mb-8">
-          <h2 className={`text-4xl font-extrabold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>Forgot Password?</h2>
+          <h2 className={`text-4xl font-extrabold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>{t('forgotPassword')}</h2>
           <p className={`${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
-            Enter your email address below to receive a secure password reset link.
+            {t('enterEmailForReset')}
           </p>
         </div>
 
+        {/* Form */}
         <form className="space-y-6" onSubmit={handleSubmit}>
           <div className="relative">
             <IconWrapper><Mail size={20} /></IconWrapper>
@@ -64,7 +66,7 @@ const ForgotPassword = () => {
               name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your registered email"
+              placeholder={t('emailPlaceholder')}
               required
               className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm ${
                 isDark 
@@ -84,14 +86,14 @@ const ForgotPassword = () => {
             disabled={loading}
           >
             {loading ? (
-              <><Loader2 size={20} className="animate-spin mr-2" /> Sending Request...</>
-            ) : 'Send Reset Link'}
+              <><Loader2 size={20} className="animate-spin mr-2" /> {t('sendingRequest')}...</>
+            ) : t('sendResetLink')}
           </button>
         </form>
 
         {message && (
           <div className={`mt-6 p-4 rounded-xl text-center font-medium ${
-            message.includes('Password reset link sent')
+            message.includes(t('passwordResetLinkSent'))
               ? `${isDark ? 'bg-green-800 text-green-200 border-green-600' : 'bg-green-100 text-green-700 border-green-300'} border`
               : `${isDark ? 'bg-red-800 text-red-200 border-red-600' : 'bg-red-100 text-red-700 border-red-300'} border`
           }`}>

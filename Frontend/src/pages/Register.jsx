@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next'; // 👈 Import the useTranslation hook
 import { toast } from 'react-hot-toast';
 import { useNavigate, Link } from 'react-router-dom';
 import { User, Mail, Lock, Phone, ChevronDown, Store, Aperture, Eye, EyeOff } from 'lucide-react'; 
@@ -10,6 +11,7 @@ import TermsModal from '../components/TermsModal';
 import { useTheme } from '../store/themeStore';
 
 const Register = () => {
+  const { t } = useTranslation(); // 👈 Initialize useTranslation
   const navigate = useNavigate();
   const { register } = useAuth(); 
   const { isDark } = useTheme();
@@ -35,7 +37,8 @@ const Register = () => {
     setLoading(true);
     
     if (!formData.role) {
-      toast.error("Please select your role.");
+      // Use translation key for error
+      toast.error(t("register.error.select_role"));
       setLoading(false);
       return;
     }
@@ -45,7 +48,8 @@ const Register = () => {
       toast.success(res?.message);
       navigate('/verify-otp'); 
     } catch (error) {
-      toast.error(error.message || "Registration failed. Please try again.");
+      // Use translation key for generic error
+      toast.error(error.message || t("register.error.generic"));
     } finally {
       setLoading(false);
     }
@@ -62,7 +66,8 @@ const Register = () => {
     const signupURL = redirectMap[platform];
 
     if (signupURL) {
-      toast.loading(`Redirecting to ${platform}...`, { duration: 1000 });
+      // Use translation key for loading toast
+      toast.loading(t("login.toast.redirecting_google", { name: platform }), { duration: 1000 });
       window.location.href = signupURL;
     } else {
       toast.error("Unsupported platform selected.");
@@ -90,7 +95,7 @@ const Register = () => {
       >
         <div className="text-center z-10 p-4">
           <h1 className="text-5xl font-extrabold text-white tracking-wider">ABC</h1>
-          <p className="text-2xl text-orange-300 mt-2 font-semibold">Join Adama's Sweetest Community</p>
+          <p className="text-2xl text-orange-300 mt-2 font-semibold">{t("register.hero.slogan")}</p>
         </div>
       </div>
       
@@ -98,8 +103,8 @@ const Register = () => {
       <div className={`flex-1 flex items-center justify-center p-6 sm:p-12 ${isDark ? 'bg-gray-900' : 'bg-white'}`}>
         <div className={`w-full max-w-lg p-8 sm:p-10 rounded-3xl shadow-xl ${isDark ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}>
           
-          <h2 className={`text-4xl font-extrabold text-center mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>Create Account</h2>
-          <p className={`text-center mb-8 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Register below to get started.</p>
+          <h2 className={`text-4xl font-extrabold text-center mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>{t("register.title")}</h2>
+          <p className={`text-center mb-8 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{t("register.subtitle")}</p>
           
           <form className="space-y-6" onSubmit={handleSubmit}>
 
@@ -110,7 +115,8 @@ const Register = () => {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Full Name" 
+                // Use translation key for placeholder
+                placeholder={t("register.full_name_placeholder")} 
                 required 
                 className={`w-full px-5 pl-10 py-3 rounded-xl border focus:ring-2 focus:ring-orange-500 transition shadow-sm 
                   ${isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'}`}
@@ -124,7 +130,8 @@ const Register = () => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Email Address" 
+                // Use translation key for placeholder
+                placeholder={t("login.email_placeholder")} 
                 required 
                 className={`w-full px-5 pl-10 py-3 rounded-xl border focus:ring-2 focus:ring-orange-500 transition shadow-sm 
                   ${isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'}`}
@@ -138,7 +145,7 @@ const Register = () => {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder="Password(Min-8)" 
+                placeholder={t("login.password_placeholder_min")} 
                 required 
                 minLength={8}
                 className={`w-full px-5 pl-10 py-3 rounded-xl border focus:ring-2 focus:ring-orange-500 transition shadow-sm 
@@ -156,7 +163,8 @@ const Register = () => {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="Phone Number (+251xxxxxxxxx)" 
+                // Use translation key for placeholder
+                placeholder={t("register.phone_placeholder")} 
                 required
                 className={`w-full px-5 pl-10 py-3 rounded-xl border focus:ring-2 focus:ring-orange-500 transition shadow-sm 
                   ${isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'}`}
@@ -172,8 +180,9 @@ const Register = () => {
                 className={`w-full px-5 pl-10 py-3 rounded-xl appearance-none pr-10 border focus:ring-2 focus:ring-orange-500 transition shadow-sm 
                   ${isDark ? 'bg-gray-700 border-gray-600 text-white' : 'bg-white border-gray-300 text-gray-800'}`}
               >
-                <option value="customer">I am a Customer</option>
-                <option value="owner">I am a Bakery Owner</option>
+                {/* Use translation keys for options */}
+                <option value="customer">{t("register.role_prompt")}</option>
+                <option value="owner">{t("register.role_owner")}</option>
               </select>
               <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
                 <ChevronDown size={20} />
@@ -191,21 +200,21 @@ const Register = () => {
                 required
               />
               <label htmlFor="terms" className={`ml-2 text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-                I have read and agree to the{" "}
+                {t("register.terms_part1")}{" "}
                 <button
                   type="button"
                   onClick={() => setShowModal(true)}
                   className="cp text-orange-600 hover:underline"
                 >
-                  Privacy Policy
+                  {t("register.privacy_policy_btn")}
                 </button>
-                {` & `}
+                {t("register.terms_and_")}
                 <button
                   type="button"
                   onClick={() => setTermModal(true)}
                   className="cp text-orange-600 hover:underline"
                 >
-                  Terms
+                  {t("register.terms_btn")}
                 </button>
               </label>
             </div>
@@ -215,7 +224,8 @@ const Register = () => {
               className={` ${acceptedTerms ? 'cp' : 'cursor-not-allowed'} w-full py-3 rounded-xl bg-orange-600 text-white text-lg font-bold transition-all shadow-lg hover:bg-orange-700 hover:shadow-xl disabled:opacity-50 mt-8`}
               disabled={loading || !acceptedTerms}
             >
-              {loading ? 'Processing...' : 'Register'}
+              {/* Use translation key for button text */}
+              {loading ? t("register.button.processing") : t("register.button.register")}
             </button>
           </form>
           
@@ -223,20 +233,20 @@ const Register = () => {
             <button onClick={() => handleSocialSignup('Google')} className={`w-full flex items-center justify-center space-x-3 py-3 rounded-xl border transition
               ${isDark ? 'border-gray-600 text-white hover:bg-orange-600 hover:text-white' : 'border-gray-300 text-gray-800 hover:bg-orange-600 hover:text-white'}`}>
               <FaGoogle className={`${isDark ? 'text-white' : 'text-black'} hover:text-white`} size={20} />
-              <span className="font-medium">Continue with Google</span>
+              <span className="font-medium">{t("register.google_sign_up_btn")}</span>
             </button>
           </div>}
 
           <div className={`flex items-center my-6 ${isDark ? 'text-gray-400' : ''}`}>
             <div className="flex-grow border-t" />
             <span className={`flex-shrink mx-4 text-sm font-medium ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-              OR Sign Up with
+              {t("register.or_separator")}
             </span>
             <div className="flex-grow border-t" />
           </div>
 
           <div className={`text-center text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-            Already have an account? <Link to="/login" className="text-orange-600 font-bold hover:underline">Sign In here</Link>
+            {t("register.have_account_prompt")}<Link to="/login" className="text-orange-600 font-bold hover:underline">{t("register.sign_in_here")}</Link>
           </div>
         </div>
       </div>

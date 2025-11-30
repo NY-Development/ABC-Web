@@ -4,9 +4,12 @@ import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import { Mail, Key } from 'lucide-react';
 import { useTheme } from '../store/themeStore'; // Add theme
+import { useTranslation } from 'react-i18next';
+import { Trans } from 'react-i18next';
 
 const VerifyOTP = () => {
   const { isDark } = useTheme();
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
@@ -28,7 +31,7 @@ const VerifyOTP = () => {
       }
     } catch (error) {
       console.error('Verification failed:', error);
-      setMessage('Verification failed. Please try again.');
+      setMessage(t("verify_otp.error.generic"));
     } finally {
       setLoading(false);
     }
@@ -40,15 +43,15 @@ const VerifyOTP = () => {
     try {
       const response = await resendUserOtp({ email });
       if (response.success) {
-        setResendMessage('OTP has been resent. Please check your email.');
-        toast.success("OTP resent successfully.");
+        setResendMessage(t("verify_otp.success_message")); 
+        toast.success(t("verify_otp.success_message")); 
       } else {
-        setResendMessage('Failed to resend OTP. Please try again.');
-        toast.error("OTP resend failed.");
+        setResendMessage(t("verify_otp.error.generic")); 
+        toast.error(t("verify_otp.error.generic"));
       }
     } catch (error) {
-      toast.error('Resend OTP failed:', error);
-      setResendMessage('Error resending OTP. Please try again.');
+      toast.error(t("verify_otp.error.generic"), error); 
+      setResendMessage(t("verify_otp.error.generic")); 
     } finally {
       setResendLoading(false);
     }
@@ -58,9 +61,9 @@ const VerifyOTP = () => {
     <div className={`flex min-h-screen items-center justify-center p-4 sm:p-8 ${isDark ? 'bg-gray-900 text-white' : ''}`}>
       <div className={`w-full max-w-md rounded-2xl shadow-2xl p-6 sm:p-10 border transition-all duration-300 ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
         
-        <h2 className={`text-4xl font-extrabold text-center mb-2 ${isDark ? 'text-white' : 'text-gray-800'}`}>Verify OTP</h2>
+        <h2 className={`text-4xl font-extrabold text-center mb-2 ${isDark ? 'text-white' : 'text-gray-800'}`}>{t("verify_otp.title")}</h2>
         <p className={`text-center mb-8 ${isDark ? 'text-gray-300' : 'text-gray-500'}`}>
-          A one-time password has been sent to your email.
+          <Trans i18nKey="verify_otp.message" />
         </p>
 
         <form className="space-y-6" onSubmit={handleSubmit}>
@@ -71,7 +74,7 @@ const VerifyOTP = () => {
               name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
+              placeholder={t("verify_otp.email_placeholder")}
               required
               className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow ${
                 isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-700 placeholder-gray-500'
@@ -86,7 +89,7 @@ const VerifyOTP = () => {
               name="otp"
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
-              placeholder="Enter OTP"
+              placeholder={t("verify_otp.otp_placeholder")}
               required
               className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow tracking-wider font-mono ${
                 isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-700 placeholder-gray-500'
@@ -107,9 +110,9 @@ const VerifyOTP = () => {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                Verifying...
+                {t("verify_otp.verify_button")}
               </span>
-            ) : 'Verify OTP'}
+            ) : t("verify_otp.verify_button")}
           </button>
         </form>
 
@@ -120,7 +123,7 @@ const VerifyOTP = () => {
         }`}>{message}</div>}
 
         <div className="mt-6 border-t pt-6" style={{ borderColor: isDark ? '#374151' : '#e5e7eb' }}>
-          <p className="text-center text-sm mb-3" style={{ color: isDark ? '#d1d5db' : '#6b7280' }}>Didn't receive the code?</p>
+          <p className="text-center text-sm mb-3" style={{ color: isDark ? '#d1d5db' : '#6b7280' }}>{t("verify_otp.no_code_received")}</p>
           <button
             onClick={handleResendOtp}
             className={`w-full py-3 rounded-xl font-semibold transition-all duration-300 transform ${
@@ -136,9 +139,9 @@ const VerifyOTP = () => {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                Resending OTP...
+                {t("verify_otp.resend_button")}...
               </span>
-            ) : 'Resend OTP'}
+            ) : t("verify_otp.resend_button")}
           </button>
         </div>
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import CakeCard from "../components/CakeCard";
 import CustomerFeedback from "../components/CustomerFeedback";
 import { Link } from "react-router-dom";
@@ -13,13 +14,38 @@ import { useAuth } from "../context/AuthContext";
 import { Cake, Sparkles, ShoppingBag } from "lucide-react";
 import { useTheme } from "../store/themeStore";
 
-// Mock data for the products section
+// Mock data for the products section now uses translation keys
 const products = [
-    { id: 1, title: "Chocolate Supreme", description: "Rich, decadent chocolate cake with ganache.", img: p1 },
-    { id: 2, title: "Vanilla Dream", description: "Fluffy vanilla sponge with light buttercream.", img: p2 },
-    { id: 3, title: "Red Velvet Kiss", description: "Classic red velvet with tangy cream cheese frosting.", img: p3 },
-    { id: 3, title: "Fruity Tart", description: "Seasonal fruit tart, light and fresh.", img: p4 },
-    { id: 5, title: "Cheesecake Bliss", description: "Creamy baked cheesecake with berry reduction.", img: p5 },
+  {
+    id: 1,
+    titleKey: "product.title.chocolate",
+    descriptionKey: "product.desc.chocolate",
+    img: p1,
+  },
+  {
+    id: 2,
+    titleKey: "product.title.vanilla",
+    descriptionKey: "product.desc.vanilla",
+    img: p2,
+  },
+  {
+    id: 3,
+    titleKey: "product.title.red_velvet",
+    descriptionKey: "product.desc.red_velvet",
+    img: p3,
+  },
+  {
+    id: 4,
+    titleKey: "product.title.fruit",
+    descriptionKey: "product.desc.fruit",
+    img: p4,
+  },
+  {
+    id: 5,
+    titleKey: "product.title.cheesecake",
+    descriptionKey: "product.desc.cheesecake",
+    img: p5,
+  },
 ];
 
 // Images for rotating hero banner
@@ -27,6 +53,7 @@ const heroImages = [HomeImage, p1, p2, p3, p4, p5];
 
 const Home = () => {
     const { user } = useAuth();
+    const { t } = useTranslation();
     const { isDark } = useTheme();
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -52,22 +79,21 @@ const Home = () => {
                     {/* Text Content */}
                     <div className="md:w-1/2 md:pr-12">
                         <h1 className={`text-4xl md:text-6xl font-extrabold leading-tight ${isDark ? "text-white" : "text-gray-900"}`}>
-                            Indulge in the Sweetest Delights of{" "}
-                            <span className="text-orange-600">Adama</span> Town!
+                            {t("home.hero.title_part1")}{" "}
+                            <span className="text-orange-600">Adama</span>{t("home.hero.title_part2")}
                         </h1>
                         <p className={`my-6 text-lg ${isDark ? "text-gray-300" : "text-gray-600"} max-w-lg`}>
-                            Explore the finest bakeries and cakes. From freshly baked
-                            bread and pastries to custom-made cakes for your special events,
-                            we’ve got everything to make your day sweet.
+                            {t("home.hero.description")}
                         </p>
                         <Link
                             to="/about"
                             state={{ from: "/home" }}
                             className="inline-flex items-center gap-2 px-8 py-3 mt-4 text-white font-semibold rounded-full bg-orange-600 hover:bg-orange-700 transition duration-300 shadow-xl shadow-orange-300 transform hover:scale-[1.03]"
                         >
-                            <Sparkles size={20} /> Discover ABC
+                            <Sparkles size={20} /> {t("home.hero.discover_btn")}
                         </Link>
                     </div>
+                    const imageShiftPercentage = 100 / heroImages.length;
 
                     {/* Hero Image Carousel */}
                     <div className="md:w-1/2 mt-12 md:mt-0 relative">
@@ -111,7 +137,7 @@ const Home = () => {
                 <div className="max-w-7xl mx-auto">
                     <h2 className={`text-4xl font-extrabold text-center mb-12 flex items-center justify-center gap-3 ${isDark ? "text-white" : "text-gray-800"}`}>
                         <Cake size={32} className="text-orange-600" />
-                        <span className="text-orange-600">Adama’s Finest</span> Cake Selection
+                        <span className="text-orange-600">{t("home.products.title_part1")}</span>{" "} {t("home.products.title_part2")}
                     </h2>
 
                     {/* Scrollable Container */}
@@ -122,8 +148,8 @@ const Home = () => {
                                 className="snap-center flex-shrink-0 w-[80vw] sm:w-[50vw] md:w-[350px]"
                             >
                                 <CakeCard
-                                    title={product.title}
-                                    description={product.description}
+                                    title={t(product.titleKey)}
+                                    description={t(product.descriptionKey)}
                                     urlLink={`/ownerproducts/${user?.uid || 'guest'}`} 
                                     imageUrl={product.img}
                                     user={user}
@@ -139,7 +165,7 @@ const Home = () => {
                             state={{ from: "/home" }}
                             className="inline-block px-10 py-3 text-orange-600 font-semibold border-2 border-orange-600 rounded-full hover:bg-orange-600 hover:text-white transition duration-300 transform hover:scale-105 shadow-md hover:shadow-lg"
                         >
-                            See All Bakeries
+                            {t("home.products.all_bakeries_btn")}
                         </Link>
                     </div>
                 </div>
@@ -158,19 +184,17 @@ const Home = () => {
                     </div>
                     <div className="md:w-1/2 md:pl-12 order-2 md:order-2">
                         <h2 className={`text-4xl font-extrabold ${isDark ? "text-white" : "text-gray-800"}`}>
-                            <span className="text-orange-600">Design Your Dream</span> Cake
+                            <span className="text-orange-600">{t("home.special_order.title_part1")}</span>{" "} {t("home.special_order.title_part2")}
                         </h2>
                         <p className={`my-6 text-lg ${isDark ? "text-gray-300" : "text-gray-600"}`}>
-                            Order your dream cake for birthdays, weddings, and special events.
-                            Customize flavors, colors, and decorations — our bakers will make it just
-                            right for your big day.
+                            {t("home.special_order.description")}
                         </p>
                         <Link
                             to={user ? "/order" : "/login"}
                             state={{ from: "/home" }}
                             className="inline-flex items-center gap-2 px-8 py-3 mt-4 text-white font-semibold rounded-full bg-orange-600 hover:bg-orange-700 transition duration-300 shadow-xl shadow-orange-300 transform hover:scale-[1.03]"
                         >
-                            <ShoppingBag size={20} /> Place An Order
+                            <ShoppingBag size={20} /> {t("home.special_order.order_btn")}
                         </Link>
                     </div>
                 </div>

@@ -24,15 +24,18 @@ import { useProfileModalStore } from "../store/profileModalStore";
 import { useTheme } from "../store/themeStore";
 import { useLanguageStore } from "../store/languageStore";
 import Profile from "./Profile";
+import { useTranslation } from "react-i18next"; // Import useTranslation
 import Logo from '../assets/ABC_Logo.png';
 
 const Navbar = () => {
+  const { t } = useTranslation(); // Initialize translation hook
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { isOpen, setIsOpen } = useProfileModalStore();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const { isDark, toggleTheme } = useTheme();
+  // Changed import/destructuring to match the refactored useLanguageStore
   const { language, toggleLanguage } = useLanguageStore();
 
   const handleLogout = () => {
@@ -81,6 +84,7 @@ const Navbar = () => {
 
           {/* Language Toggle */}
           <button
+            // toggleLanguage is now correctly implemented in the store
             onClick={toggleLanguage}
             className="cp text-white hover:text-gray-900 transition-colors flex items-center gap-1"
           >
@@ -105,7 +109,7 @@ const Navbar = () => {
               ) : (
                 <User size={20} />
               )}
-              <span className="hidden sm:inline">Profile</span>
+              <span className="hidden sm:inline">{t("profile")}</span>
             </button>
           )}
 
@@ -208,7 +212,7 @@ const Navbar = () => {
                 `}
               >
                 <Store size={18} className="text-orange-500" />
-                <span>Bakeries</span>
+                <span>{t("bakeries")}</span>
               </Link>
               <Link
                 to="/contact"
@@ -219,7 +223,7 @@ const Navbar = () => {
                 `}
               >
                 <Mail size={20} className="text-orange-500" />
-                <span>Contact</span>
+                <span>{t("contact")}</span>
               </Link>
               <Link
                 to="/clientorder"
@@ -230,14 +234,14 @@ const Navbar = () => {
                 `}
               >
                 <ShoppingCart size={20} className="text-orange-500" />
-                <span>My Cart</span>
+                <span>{t("my_cart")}</span>
               </Link>
               <button
                 onClick={handleLogout}
                 className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"
               >
                 <LogOut size={20} />
-                <span>Logout</span>
+                <span>{t("logout")}</span>
               </button>
             </>
           ) : user?.role === "owner" ? (
@@ -251,7 +255,7 @@ const Navbar = () => {
                 `}
               >
                 <Mail size={20} className="text-orange-500" />
-                <span>Contact</span>
+                <span>{t("contact")}</span>
               </Link>
               <Link
                 to="/owner"
@@ -262,7 +266,7 @@ const Navbar = () => {
                 `}
               >
                 <Store size={18} className="text-orange-500" />
-                <span>Owner</span>
+                <span>{t("owner")}</span>
               </Link>
               <Link
                 to="/ordercenter"
@@ -273,14 +277,14 @@ const Navbar = () => {
                 `}
               >
                 <ShoppingBag size={20} className="text-orange-500" />
-                <span>Manage Orders</span>
+                <span>{t("manage_orders")}</span>
               </Link>
               <button
                 onClick={handleLogout}
                 className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"
               >
                 <LogOut size={20} />
-                <span>Logout</span>
+                <span>{t("logout")}</span>
               </button>
             </>
           ) : (
@@ -294,7 +298,7 @@ const Navbar = () => {
                 `}
               >
                 <Info size={20} className="text-orange-500" />
-                <span>About Us</span>
+                <span>{t("about")}</span>
               </Link>
               <Link
                 to="/login"
@@ -305,7 +309,7 @@ const Navbar = () => {
                 `}
               >
                 <LogIn size={20} className="text-orange-500" />
-                <span>Login</span>
+                <span>{t("login")}</span>
               </Link>
               <Link
                 to="/register"
@@ -316,7 +320,7 @@ const Navbar = () => {
                 `}
               >
                 <UserPlus size={20} className="text-orange-500" />
-                <span>Register</span>
+                <span>{t("register")}</span>
               </Link>
               <Link
                 to="/contact"
@@ -327,7 +331,7 @@ const Navbar = () => {
                 `}
               >
                 <Mail size={20} className="text-orange-500" />
-                <span>Contact</span>
+                <span>{t("contact")}</span>
               </Link>
             </>
           )}
@@ -341,24 +345,24 @@ const Navbar = () => {
         <div className="fixed inset-0 flex items-center justify-center z-[9999] backdrop-blur-xs">
           <div className={`rounded-xl shadow-lg w-80 p-6 text-center space-y-4 transition-colors ${isDark ? "bg-gray-800 text-white" : "bg-orange-500 text-white"}`}>
             <h2 className="text-lg font-bold text-red-500 dark:text-orange-500">
-              Confirm Logout
+              {t("confirm_logout")}
             </h2>
             <p className={`text-sm ${isDark ? "text-gray-300" : "text-gray-100"}`}>
-              Are you sure you want to log out of your account?
+              {t("logout_message")}
             </p>
             <div className="flex justify-center gap-3 mt-4">
               <button
                 onClick={() => setShowLogoutModal(false)}
                 className="cp px-4 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium rounded-lg transition"
               >
-                Cancel
+                {t("cancel")}
               </button>
               <button
                 onClick={confirmLogout}
                 className="cp px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition flex items-center gap-1"
               >
                 <LogOut className="w-4 h-4" />
-                Log Out
+                {t("log_out_btn")}
               </button>
             </div>
           </div>
