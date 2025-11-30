@@ -6,8 +6,10 @@ import LoginImage from "../assets/Login.jpg";
 import { Mail, Lock, LogIn, Eye, EyeOff } from "lucide-react";
 import { FaGoogle } from "react-icons/fa";
 import { useTheme } from "../store/themeStore";
+import { useTranslation } from "react-i18next";
 
 const Login = () => {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
@@ -26,14 +28,16 @@ const Login = () => {
       const loggedInUser = await login(formData);
 
       if (!loggedInUser || !loggedInUser.role) {
-        toast.error("Invalid credentials or unverified account.");
+        toast.error(t("login.error.invalid_credentials"));
         return;
       }
 
-      if(localStorage.getItem('HomeOrderLink') && loggedInUser.role === "customer"){
+      if (localStorage.getItem("HomeOrderLink") && loggedInUser.role === "customer") {
         const result = localStorage.getItem("HomeOrderLink");
         navigate(result);
-        toast.success(`Welcome back, ${loggedInUser.name || "User"}!`);
+        toast.success(
+          t("login.toast.welcome_back", { name: loggedInUser.name || t("login.default_user") })
+        );
         localStorage.removeItem("HomeOrderLink");
         return;
       }
@@ -47,14 +51,14 @@ const Login = () => {
           ? "/admin"
           : "/bakeries";
 
-      toast.success(`Welcome back, ${loggedInUser.name || "User"}!`);
+      toast.success(
+        t("login.toast.welcome_back", { name: loggedInUser.name || t("login.default_user") })
+      );
       navigate(destination);
     } catch (error) {
       console.error("Login failed:", error);
       const errorMsg =
-        error.response?.data?.message ||
-        error.message ||
-        "Something went wrong during login.";
+        error.response?.data?.message || t("login.error.generic");
       toast.error(errorMsg);
     } finally {
       setLoading(false);
@@ -62,10 +66,12 @@ const Login = () => {
   };
 
   const handleGoogleSignIn = () => {
-    const baseURL = import.meta.env.VITE_API_BASE_URL || "https://bakerybackend-nine.vercel.app";
+    const baseURL =
+      import.meta.env.VITE_API_BASE_URL ||
+      "https://bakerybackend-nine.vercel.app";
     const googleURL = `${baseURL}/api/auth/google`;
 
-    toast.loading("Redirecting to Google...", { duration: 2000 });
+    toast.loading(t("login.toast.redirecting_google"), { duration: 2000 });
     window.location.href = googleURL;
   };
 
@@ -76,11 +82,14 @@ const Login = () => {
   );
 
   return (
-    <div className={`flex min-h-screen font-sans ${isDark ? "bg-gray-900" : "bg-gray-50"}`}>
-      
+    <div
+      className={`flex min-h-screen font-sans ${isDark ? "bg-gray-900" : "bg-gray-50"}`}
+    >
       {/* Left section with background */}
       <div
-        className={`hidden md:flex flex-1 items-center justify-center p-8 bg-cover bg-center ${isDark ? "bg-gray-800" : "bg-gray-900"}`}
+        className={`hidden md:flex flex-1 items-center justify-center p-8 bg-cover bg-center ${
+          isDark ? "bg-gray-800" : "bg-gray-900"
+        }`}
         style={{
           backgroundImage: `url(${LoginImage})`,
           boxShadow: isDark
@@ -91,17 +100,28 @@ const Login = () => {
         <div className="text-center p-6 rounded-xl">
           <h1 className="text-5xl font-extrabold text-white">ABC</h1>
           <p className="text-xl text-orange-400 mt-2">
-            The Sweetest Way to Order
+            {t("login.hero_slogan")}
           </p>
         </div>
       </div>
 
       {/* Right login form */}
-      <div className={`flex-1 flex items-center justify-center p-6 sm:p-8 ${isDark ? "bg-gray-900" : "bg-white"}`}>
-        <div className={`w-full max-w-lg p-8 rounded-2xl shadow-xl ${isDark ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}>
-          
-          <h2 className={`text-4xl font-extrabold text-center mb-10 ${isDark ? "text-white" : "text-gray-800"}`}>
-            Welcome Back
+      <div
+        className={`flex-1 flex items-center justify-center p-6 sm:p-8 ${
+          isDark ? "bg-gray-900" : "bg-white"
+        }`}
+      >
+        <div
+          className={`w-full max-w-lg p-8 rounded-2xl shadow-xl ${
+            isDark ? "bg-gray-800 text-white" : "bg-white text-gray-900"
+          }`}
+        >
+          <h2
+            className={`text-4xl font-extrabold text-center mb-10 ${
+              isDark ? "text-white" : "text-gray-800"
+            }`}
+          >
+            {t("login.form_title")}
           </h2>
 
           {/* Login form */}
@@ -115,10 +135,14 @@ const Login = () => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Email Address"
+                placeholder={t("login.email_placeholder")}
                 required
                 className={`w-full px-5 pl-10 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm
-                  ${isDark ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400" : "bg-white border-gray-300 text-gray-800 placeholder-gray-500"}`}
+                  ${
+                    isDark
+                      ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400"
+                      : "bg-white border-gray-300 text-gray-800 placeholder-gray-500"
+                  }`}
               />
             </div>
 
@@ -131,11 +155,15 @@ const Login = () => {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder="Password(Min-8)"
+                placeholder={t("login.password_placeholder_min")}
                 required
                 minLength={8}
                 className={`w-full px-5 pl-10 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm
-                  ${isDark ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400" : "bg-white border-gray-300 text-gray-800 placeholder-gray-500"}`}
+                  ${
+                    isDark
+                      ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400"
+                      : "bg-white border-gray-300 text-gray-800 placeholder-gray-500"
+                  }`}
               />
               <div
                 onClick={() => setShowPassword(!showPassword)}
@@ -154,21 +182,23 @@ const Login = () => {
                 to="/forgot"
                 className="text-orange-600 hover:text-orange-700 font-medium transition-colors"
               >
-                Forgot Password?
+                {t("login.forgot_password")}
               </Link>
             </div>
 
             <button
               type="submit"
-              className={`${loading ? 'cursor-not-allowed' : 'cp'} w-full py-3 rounded-xl bg-orange-600 text-white text-lg font-bold transition-colors shadow-md hover:bg-orange-700 disabled:opacity-50 mt-8 flex items-center justify-center space-x-2`}
+              className={`${
+                loading ? "cursor-not-allowed" : "cp"
+              } w-full py-3 rounded-xl bg-orange-600 text-white text-lg font-bold transition-colors shadow-md hover:bg-orange-700 disabled:opacity-50 mt-8 flex items-center justify-center space-x-2`}
               disabled={loading}
             >
               {loading ? (
-                "Logging in..."
+                t("login.button.logging_in")
               ) : (
                 <>
                   <LogIn size={20} />
-                  <span>Login</span>
+                  <span>{t("login.sign_in_btn")}</span>
                 </>
               )}
             </button>
@@ -176,35 +206,55 @@ const Login = () => {
 
           {/* Divider */}
           <div className="flex items-center my-6">
-            <div className={`flex-grow border-t ${isDark ? "border-gray-600" : "border-gray-300"}`}></div>
-            <span className={`flex-shrink mx-4 text-sm font-medium ${isDark ? "text-gray-400" : "text-gray-500"}`}>
-              OR
+            <div
+              className={`flex-grow border-t ${
+                isDark ? "border-gray-600" : "border-gray-300"
+              }`}
+            ></div>
+            <span
+              className={`flex-shrink mx-4 text-sm font-medium ${
+                isDark ? "text-gray-400" : "text-gray-500"
+              }`}
+            >
+              {t("login.or_separator")}
             </span>
-            <div className={`flex-grow border-t ${isDark ? "border-gray-600" : "border-gray-300"}`}></div>
+            <div
+              className={`flex-grow border-t ${
+                isDark ? "border-gray-600" : "border-gray-300"
+              }`}
+            ></div>
           </div>
 
-          {/* Google Sign In Button */}
+          {/* Google Sign In */}
           <button
             onClick={handleGoogleSignIn}
             className={`w-full flex items-center justify-center space-x-3 py-3 rounded-xl border transition
-              ${isDark ? "border-gray-600 text-white hover:bg-orange-600 hover:text-white" : "border-gray-300 text-gray-800 hover:bg-orange-600 hover:text-white"} cp`}
+              ${
+                isDark
+                  ? "border-gray-600 text-white hover:bg-orange-600 hover:text-white"
+                  : "border-gray-300 text-gray-800 hover:bg-orange-600 hover:text-white"
+              } cp`}
           >
-            <FaGoogle className={`${isDark ? "text-white" : "text-black"} hover:text-white`} size={20} />
-            <span className="font-medium">
-              Continue with Google
-            </span>
+            <FaGoogle
+              className={`${isDark ? "text-white" : "text-black"} hover:text-white`}
+              size={20}
+            />
+            <span className="font-medium">{t("login.google_sign_in_btn")}</span>
           </button>
 
-          <div className={`text-center text-sm mt-8 ${isDark ? "text-gray-400" : "text-gray-600"}`}>
-            New to this platform?{" "}
+          <div
+            className={`text-center text-sm mt-8 ${
+              isDark ? "text-gray-400" : "text-gray-600"
+            }`}
+          >
+            {t("login.new_to_platform_prompt")}{" "}
             <Link
               to="/register"
               className="text-orange-600 font-bold hover:underline"
             >
-              Sign Up here
+              {t("login.sign_up_here")}
             </Link>
           </div>
-
         </div>
       </div>
     </div>
