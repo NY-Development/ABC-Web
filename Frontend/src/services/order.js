@@ -14,8 +14,8 @@ export const getUserOrders = async () => {
 };
 
 // ✅ Update order status (owner side)
-export const updateOrderStatus = async (orderId, status) => {
-  const res = await API.put(`/orders/${orderId}/status`, { status });
+export const updateOrderStatus = async (orderId, status, time) => {
+  const res = await API.put(`/orders/${orderId}/status`, { status, time });
   return res.data;
 };
 

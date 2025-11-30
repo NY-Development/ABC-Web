@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next'; // 👈 Import the useTranslation hook
+import { useTranslation } from 'react-i18next';
 import { toast } from 'react-hot-toast';
 import { useNavigate, Link } from 'react-router-dom';
 import { User, Mail, Lock, Phone, ChevronDown, Store, Aperture, Eye, EyeOff } from 'lucide-react'; 
@@ -11,7 +11,7 @@ import TermsModal from '../components/TermsModal';
 import { useTheme } from '../store/themeStore';
 
 const Register = () => {
-  const { t } = useTranslation(); // 👈 Initialize useTranslation
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { register } = useAuth(); 
   const { isDark } = useTheme();

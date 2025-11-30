@@ -3,12 +3,11 @@ import { Clock, CheckCircle, XCircle, Bell, MapPin, DollarSign, User, Phone, Pac
 import { toast } from "react-hot-toast";
 import { useOrderStore } from "../store/orderStore";
 
-// Modal Component for Confirmation (Accept/Ready)
 const ActionModal = ({ isOpen, onClose, title, message, children, onConfirm, confirmText, isDestructive = false }) => {
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex justify-center items-center z-50 p-4">
+        <div className="fixed inset-0 backdrop-blur-xs flex justify-center items-center z-50 p-4">
             <div className="bg-white rounded-2xl p-8 w-full max-w-sm shadow-2xl relative">
                 <h3 className="text-xl font-bold text-gray-800 mb-4">{title}</h3>
                 <p className="text-gray-600 mb-6 flex items-start space-x-2">
@@ -54,7 +53,7 @@ const getStatusInfo = (status) => {
 };
 
 const OrderCard = ({ order }) => {
-    const { updateOrderStatus, markAsReady } = useOrderStore();
+    const { updateOrderStatus, markAsReady, fetchCustomerOrders } = useOrderStore();
 
     const [modalState, setModalState] = useState({ 
         show: false, 
@@ -70,7 +69,7 @@ const OrderCard = ({ order }) => {
         year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
     });
     const formattedAmount = new Intl.NumberFormat('en-US', {
-        style: 'currency', currency: 'ETB', minimumFractionDigits: 2 // Assuming Ethiopian Birr (ETB)
+        style: 'currency', currency: 'ETB', minimumFractionDigits: 2
     }).format(order.totalPrice || 0);
 
     const customerInfo = order.customer;
@@ -140,9 +139,9 @@ const OrderCard = ({ order }) => {
                         </div>
                         <div className="flex justify-between gap-3">
                             <button
-                                onClick={() => setModalState({ show: true, type: 'accept' })}
-                                className="cp flex items-center justify-center gap-2 flex-1 px-4 py-2 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition shadow-md shadow-green-200"
-                                disabled={!bakingTimeInput}
+                                onClick={() => {bakingTimeInput ? setModalState({ show: true, type: 'accept' }) : toast.error('Please insert time first.')}}
+                                className={`${bakingTimeInput ? 'cp' : 'cursor-not-allowed'} flex items-center justify-center gap-2 flex-1 px-4 py-2 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition shadow-md shadow-green-200`}
+                                // disabled={!bakingTimeInput}
                             >
                                 <CheckCircle size={18} /> Accept
                             </button>
@@ -211,7 +210,7 @@ const OrderCard = ({ order }) => {
                         isOpen={modalState.show}
                         onClose={() => setModalState({ show: false, type: null })}
                         title="Confirm Acceptance"
-                        message={`You are accepting the order for "${productName}". Estimated time: ${bakingTimeInput}.`}
+                        message={`You are accepting the order for "${productName}". Estimated time: after ${bakingTimeInput} hours.`}
                         onConfirm={handleAcceptConfirm}
                         confirmText="Accept Order"
                     />

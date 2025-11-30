@@ -343,11 +343,11 @@ const Navbar = () => {
       {/* Logout Confirmation Modal */}
       {showLogoutModal && (
         <div className="fixed inset-0 flex items-center justify-center z-[9999] backdrop-blur-xs">
-          <div className={`rounded-xl shadow-lg w-80 p-6 text-center space-y-4 transition-colors ${isDark ? "bg-gray-800 text-white" : "bg-orange-500 text-white"}`}>
+          <div className={`rounded-xl shadow-lg w-80 p-6 text-center space-y-4 transition-colors ${isDark ? "bg-gray-800 text-white" : "bg-white text-black"}`}>
             <h2 className="text-lg font-bold text-red-500 dark:text-orange-500">
               {t("confirm_logout")}
             </h2>
-            <p className={`text-sm ${isDark ? "text-gray-300" : "text-gray-100"}`}>
+            <p className={`text-sm ${isDark ? "text-gray-300" : "text-black"}`}>
               {t("logout_message")}
             </p>
             <div className="flex justify-center gap-3 mt-4">
