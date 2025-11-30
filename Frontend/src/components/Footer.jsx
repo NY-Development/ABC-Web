@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 const Footer = () => {
     const { t } = useTranslation();
     const location = useLocation();
+    const { isDark } = useTheme(); // Use theme
 
     useEffect(() => {
         if (location.pathname) {
@@ -21,7 +22,12 @@ const Footer = () => {
             target="_blank" 
             rel="noopener noreferrer" 
             aria-label={label}
-            className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-700 text-gray-300 transition-all duration-300 hover:bg-orange-600 hover:text-white transform hover:scale-110 shadow-lg"
+            className={`
+                flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 shadow-lg transform hover:scale-110
+                ${isDark 
+                  ? "bg-gray-700 text-gray-300 hover:bg-orange-600 hover:text-white" 
+                  : "bg-gray-100 text-gray-700 hover:bg-orange-500 hover:text-white"}
+            `}
         >
             <Icon size={20} />
         </a>
@@ -31,51 +37,55 @@ const Footer = () => {
     const ContactLink = ({ Icon, text, href }) => (
         <a 
             href={href} 
-            className="flex items-center text-gray-400 hover:text-orange-500 transition-colors duration-300 group"
+            className={`
+                flex items-center transition-colors duration-300 group
+                ${isDark 
+                  ? "text-gray-300 hover:text-orange-400" 
+                  : "text-white hover:text-orange-600"}
+            `}
         >
-            <Icon size={20} className="mr-3 text-orange-500 group-hover:text-orange-400 transition-colors" />
+            <Icon size={20} className={`mr-3 ${isDark ? "text-orange-500 group-hover:text-orange-400" : "text-orange-500 group-hover:text-orange-600"} transition-colors`} />
             <span className="text-sm md:text-base">{text}</span>
         </a>
     );
 
     return (
-        <footer className="bg-gray-900 py-12 text-gray-300 font-sans shadow-inner-xl">
+        <footer className={`${isDark ? "border-t-2 border-white bg-gray-900 text-gray-300" : "bg-gradient-to-l from-orange-500 to-gray-900 bg-orange-400 text-white"} py-12 font-sans`}>
             <div className="max-w-7xl mx-auto px-6 md:px-8">
                 
                 {/* Main Grid Layout */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-gray-700 pb-10">
+                <div className={`grid grid-cols-1 md:grid-cols-3 gap-12 pb-10 border-b ${isDark ? "border-white/30" : "border-gray-300"}`}>
                     
                     {/* Column 1: Branding & Quick Links */}
                     <div className="space-y-6">
-                        <Link to='/' className="text-4xl font-extrabold text-orange-500 tracking-wider">
+                        <Link to='/' className={`text-4xl font-extrabold tracking-wider ${isDark ? "text-orange-500" : "text-white"}`}>
                             {t('footer.brand')}
                         </Link>
-                        <p className="text-gray-400 max-w-xs">
+                        <p className={isDark ? "text-gray-300 max-w-xs" : "text-gray-100 max-w-xs"}>
                             {t('footer.description')}
                         </p>
                         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                            <Link to="/about" className="hover:text-orange-500 transition-colors">{t('footer.links.about')}</Link>
-                            <Link to="/contact" className="hover:text-orange-500 transition-colors">{t('footer.links.contact')}</Link>
-                            <Link to="/privacy" className="hover:text-orange-500 transition-colors">{t('footer.links.privacy')}</Link>
-                            <Link to="/terms" className="hover:text-orange-500 transition-colors">{t('footer.links.terms')}</Link>
-                            <Link to="/EULA" className="hover:text-orange-500 transition-colors">{t('footer.links.eula')}</Link>
+                            <Link to="/about" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>{t('footer.links.about')}</Link>
+                            <Link to="/contact" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>{t('footer.links.contact')}</Link>
+                            <Link to="/privacy" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>{t('footer.links.privacy')}</Link>
+                            <Link to="/terms" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>{t('footer.links.terms')}</Link>
+                            <Link to="/EULA" className={isDark ? "hover:text-orange-400" : "hover:text-orange-500"}>{t('footer.links.eula')}</Link>
                         </nav>
                     </div>
 
                     {/* Column 2: Contact Information */}
                     <div className="space-y-4">
-                        <h3 className="text-xl font-bold text-white mb-4 border-b border-orange-500/50 pb-2 w-fit">
+                        <h3 className={`text-xl font-bold mb-4 pb-2 w-fit border-b ${isDark ? "text-white border-white/50" : "text-white border-orange-500/50"}`}>
                             {t('footer.contact.title')}
                         </h3>
-                        
                         <ContactLink 
                             Icon={MapPin} 
-                            text={t('footer.contact.address')} 
+                            text={t('footer.contact.address')}  
                             href="https://maps.app.goo.gl/your-map-link-placeholder" 
                         />
                         <ContactLink 
                             Icon={Phone} 
-                            text={t('footer.contact.phone')} 
+                            text={t('footer.contact.phone')}
                             href="tel:+251973626204" 
                         />
                         <ContactLink 
@@ -87,10 +97,10 @@ const Footer = () => {
                     
                     {/* Column 3: Social Media Links */}
                     <div className="space-y-4">
-                        <h3 className="text-xl font-bold text-white mb-4 border-b border-orange-500/50 pb-2 w-fit">
+                        <h3 className={`text-xl font-bold mb-4 pb-2 w-fit border-b ${isDark ? "text-white border-white/50" : "text-white border-orange-500/50"}`}>
                             {t('footer.social.title')}
                         </h3>
-                        <p className="text-gray-400">{t('footer.social.subtitle')}</p>
+                        <p className={isDark ? "text-gray-300" : "text-white"}>Follow our sweet journey on social media.</p>
                         <div className="flex space-x-4 pt-2">
                             <SocialIcon 
                                 Icon={FaInstagram} 
@@ -118,7 +128,7 @@ const Footer = () => {
                 
                 {/* Copyright Bar */}
                 <div className="mt-8 pt-4">
-                    <p className="text-center text-sm text-gray-500">
+                    <p className={isDark ? "text-center text-sm text-gray-400" : "text-center text-sm text-white"}>
                         &copy; {new Date().getFullYear()} {t('footer.copyright')}
                     </p>
                 </div>

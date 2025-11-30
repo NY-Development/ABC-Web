@@ -3,11 +3,13 @@ import { verifyUserOtp, resendUserOtp } from '../services/auth';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import { Mail, Key } from 'lucide-react';
+import { useTheme } from '../store/themeStore'; // Add theme
 import { useTranslation } from 'react-i18next';
 import { Trans } from 'react-i18next';
 
 const VerifyOTP = () => {
-  const { t } = useTranslation(); // Initialize translation hook
+  const { isDark } = useTheme();
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
@@ -29,78 +31,76 @@ const VerifyOTP = () => {
       }
     } catch (error) {
       console.error('Verification failed:', error);
-      setMessage(t("verify_otp.error.generic")); // Using translation
+      setMessage(t("verify_otp.error.generic"));
     } finally {
       setLoading(false);
     }
   };
 
   const handleResendOtp = async () => {
-    setResendMessage(''); // Reset previous message
+    setResendMessage('');
     setResendLoading(true);
     try {
       const response = await resendUserOtp({ email });
       if (response.success) {
-        setResendMessage(t("verify_otp.success_message")); // Using translation
-        toast.success(t("verify_otp.success_message")); // Using translation
+        setResendMessage(t("verify_otp.success_message")); 
+        toast.success(t("verify_otp.success_message")); 
       } else {
-        setResendMessage(t("verify_otp.error.generic")); // Using translation
-        toast.error(t("verify_otp.error.generic")); // Using translation
+        setResendMessage(t("verify_otp.error.generic")); 
+        toast.error(t("verify_otp.error.generic"));
       }
     } catch (error) {
-      toast.error(t("verify_otp.error.generic"), error); // Using translation
-      setResendMessage(t("verify_otp.error.generic")); // Using translation
+      toast.error(t("verify_otp.error.generic"), error); 
+      setResendMessage(t("verify_otp.error.generic")); 
     } finally {
       setResendLoading(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 sm:p-10 border border-gray-100">
+    <div className={`flex min-h-screen items-center justify-center p-4 sm:p-8 ${isDark ? 'bg-gray-900 text-white' : ''}`}>
+      <div className={`w-full max-w-md rounded-2xl shadow-2xl p-6 sm:p-10 border transition-all duration-300 ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
         
-        {/* Header */}
-        <h2 className="text-4xl font-extrabold text-gray-800 text-center mb-2">{t("verify_otp.title")}</h2>
-        <p className="text-center text-gray-500 mb-8">
+        <h2 className={`text-4xl font-extrabold text-center mb-2 ${isDark ? 'text-white' : 'text-gray-800'}`}>{t("verify_otp.title")}</h2>
+        <p className={`text-center mb-8 ${isDark ? 'text-gray-300' : 'text-gray-500'}`}>
           <Trans i18nKey="verify_otp.message" />
         </p>
 
         <form className="space-y-6" onSubmit={handleSubmit}>
-          {/* Email Input Group */}
           <div className="relative">
-            <Mail size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none" />
+            <Mail size={20} className={`absolute left-4 top-1/2 transform -translate-y-1/2 pointer-events-none ${isDark ? 'text-gray-400' : 'text-gray-400'}`} />
             <input
               type="email"
               name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={t("verify_otp.email_placeholder")} // Using translation
+              placeholder={t("verify_otp.email_placeholder")}
               required
-              className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow text-gray-700"
+              className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow ${
+                isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-700 placeholder-gray-500'
+              }`}
             />
           </div>
-          
-          {/* OTP Input Group */}
+
           <div className="relative">
-            <Key size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none" />
+            <Key size={20} className={`absolute left-4 top-1/2 transform -translate-y-1/2 pointer-events-none ${isDark ? 'text-gray-400' : 'text-gray-400'}`} />
             <input
               type="text"
               name="otp"
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
-              placeholder={t("verify_otp.otp_placeholder")} // Using translation
+              placeholder={t("verify_otp.otp_placeholder")}
               required
-              className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow text-gray-700 tracking-wider font-mono"
+              className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow tracking-wider font-mono ${
+                isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-700 placeholder-gray-500'
+              }`}
             />
           </div>
 
-          {/* Verify Button */}
           <button
             type="submit"
             className={`w-full py-4 rounded-xl text-white text-lg font-bold transition-all duration-300 transform ${
-              loading 
-              ? 'bg-orange-400 cursor-not-allowed' 
-              : 'bg-orange-600 hover:bg-orange-700 shadow-lg hover:shadow-xl shadow-orange-300'
+              loading ? 'bg-orange-400 cursor-not-allowed' : 'bg-orange-600 hover:bg-orange-700 shadow-lg hover:shadow-xl'
             }`}
             disabled={loading}
           >
@@ -115,13 +115,15 @@ const VerifyOTP = () => {
             ) : t("verify_otp.verify_button")}
           </button>
         </form>
-        
-        {/* Messages */}
-        {message && <div className="mt-4 text-center text-sm font-medium text-green-600 bg-green-50 p-3 rounded-lg border border-green-200">{message}</div>}
-        
-        <div className="mt-6 border-t border-gray-100 pt-6">
-          <p className="text-center text-sm text-gray-500 mb-3">{t("verify_otp.no_code_received")}</p>
-          {/* Resend Button */}
+
+        {message && <div className={`mt-4 text-center text-sm font-medium p-3 rounded-lg border ${
+          isDark 
+          ? 'bg-green-800 text-green-200 border-green-600' 
+          : 'bg-green-50 text-green-600 border-green-200'
+        }`}>{message}</div>}
+
+        <div className="mt-6 border-t pt-6" style={{ borderColor: isDark ? '#374151' : '#e5e7eb' }}>
+          <p className="text-center text-sm mb-3" style={{ color: isDark ? '#d1d5db' : '#6b7280' }}>{t("verify_otp.no_code_received")}</p>
           <button
             onClick={handleResendOtp}
             className={`w-full py-3 rounded-xl font-semibold transition-all duration-300 transform ${
@@ -143,7 +145,11 @@ const VerifyOTP = () => {
           </button>
         </div>
 
-        {resendMessage && <div className="mt-4 text-center text-sm font-medium text-red-600 bg-red-50 p-3 rounded-lg border border-red-200">{resendMessage}</div>}
+        {resendMessage && <div className={`mt-4 text-center text-sm font-medium p-3 rounded-lg border ${
+          isDark 
+          ? 'bg-red-800 text-red-200 border-red-600' 
+          : 'bg-red-50 text-red-600 border-red-200'
+        }`}>{resendMessage}</div>}
       </div>
     </div>
   );

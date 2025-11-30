@@ -5,6 +5,9 @@ import Product from "../models/Product.js";
 import Order from "../models/Order.js";
 import Cart from "../models/Cart.js";
 import Review from "../models/Review.js";
+import Advert from "../models/Advert.js";
+import { sendEmail } from "../utils/email.js";
+import { sendSms } from "../utils/sendSms.js";
 
 export const getAdminDashboardStats = async (req, res) => {
   try {
@@ -376,5 +379,180 @@ export const getAllPaymentsForAdmin = async (req, res) => {
   } catch (error) {
     console.error("❌ getAllPaymentsForAdmin error:", error);
     res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
+
+/* ============================================================
+   1️⃣  ADMIN: VERIFY COMPANY LICENSE (Owner)
+=============================================================== */
+export const verifyCompanyLicense = async (req, res) => {
+  try {
+    const { ownerId } = req.params;
+
+    const owner = await Owner.findById(ownerId);
+    if (!owner) return res.status(404).json({ message: "Owner not found" });
+
+    owner.companyVerified = true;
+    await owner.save();
+
+    res.status(200).json({
+      message: "Company license verified successfully.",
+      owner
+    });
+  } catch (error) {
+    console.error("verifyCompanyLicense error:", error);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
+
+/* ============================================================
+   2️⃣  ADMIN: APPROVE OR REJECT SUBSCRIPTION PAYMENT
+=============================================================== */
+export const updateSubscriptionStatus = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const { isActive } = req.body; // true = approve, false = deactivate
+
+    const user = await User.findById(userId);
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    user.subscription.isActive = isActive;
+    user.subscription.paidAt = isActive ? new Date() : null;
+
+    // Optionally extend subscription time
+    if (isActive) {
+      const now = new Date();
+      user.subscription.startDate = now;
+
+      if (user.subscription.plan === "monthly") {
+        user.subscription.endDate = new Date(now.setMonth(now.getMonth() + 1));
+      } else {
+        user.subscription.endDate = new Date(now.setFullYear(now.getFullYear() + 1));
+      }
+    } else {
+      user.subscription.endDate = null;
+    }
+
+    await user.save();
+
+    res.status(200).json({
+      message: `Subscription ${isActive ? "activated" : "deactivated"} successfully.`,
+      subscription: user.subscription,
+    });
+
+  } catch (error) {
+    console.error("updateSubscriptionStatus error:", error);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
+
+/* ============================================================
+   3️⃣  ADMIN: MARK ORDER PAYMENT AS PAID
+=============================================================== */
+export const approveOrderPayment = async (req, res) => {
+  try {
+    const { orderId } = req.params;
+
+    const order = await Order.findById(orderId);
+    if (!order) return res.status(404).json({ message: "Order not found" });
+
+    order.payment.isPaid = true;
+    order.payment.paidAt = new Date();
+    await order.save();
+
+    res.status(200).json({
+      message: "Order payment marked as paid.",
+      order,
+    });
+
+  } catch (error) {
+    console.error("approveOrderPayment error:", error);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
+
+/* ============================================================
+   4️⃣  ADMIN: SEND CUSTOM EMAIL OR SMS MESSAGE
+=============================================================== */
+export const sendCustomMessage = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const { subject, message, type } = req.body;
+    // type = "email" | "sms"
+
+    const user = await User.findById(userId);
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    if (type === "email") {
+      await sendEmail(user.email, subject, message);
+      return res.status(200).json({ message: "Email sent successfully." });
+    }
+
+    if (type === "sms") {
+      if (!user.phone) {
+        return res.status(400).json({ message: "User has no phone number." });
+      }
+      await sendSms(user.phone, message);
+      return res.status(200).json({ message: "SMS sent successfully." });
+    }
+
+    res.status(400).json({ message: "Invalid message type (email or sms required)." });
+
+  } catch (error) {
+    console.error("sendCustomMessage error:", error);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
+// ADMIN APPROVES PAYMENT FOR ADVERTISEMENT
+export const adminApproveAdvert = async (req, res) => {
+  try {
+    const { advertId } = req.params;
+
+    const advert = await Advert.findById(advertId);
+    if (!advert) return res.status(404).json({ message: "Advert not found." });
+
+    advert.adminVerified = true;
+    advert.isActive = true;
+
+    await advert.save();
+
+    return res.status(200).json({ success: true, message: "Advertisement approved.", advert });
+
+  } catch (err) {
+    console.error("adminApproveAdvert error:", err);
+    res.status(500).json({ message: "Server error." });
+  }
+};
+
+// ADMIN DECLINES ADVERTISEMENT
+export const adminDeclineAdvert = async (req, res) => {
+  try {
+    const { advertId } = req.params;
+    const { reason } = req.body; // optional decline reason
+
+    const advert = await Advert.findById(advertId);
+    if (!advert) return res.status(404).json({ message: "Advert not found." });
+
+    advert.adminVerified = false;
+    advert.isActive = false;
+    advert.status = "declined";
+    advert.declineReason = reason || "Not specified";
+
+    await advert.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Advertisement has been declined.",
+      advert
+    });
+
+  } catch (err) {
+    console.error("adminDeclineAdvert error:", err);
+    res.status(500).json({ message: "Server error." });
   }
 };

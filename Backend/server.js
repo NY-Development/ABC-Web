@@ -11,6 +11,7 @@ import cartRoutes from "./routes/cartRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import adminRoutes from './routes/adminRoutes.js'
+import advertRoutes from "./routes/advertRoutes.js";
 
 dotenv.config();
 connectDB();
@@ -47,6 +48,7 @@ app.use("/api/carts", cartRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/advert", advertRoutes);
 
 app.get("/", (req, res) => {
   res.send("API is running...");

@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { resetPassword } from '../services/auth';
 import { useNavigate } from 'react-router-dom';
 import { Mail, Key, ShieldCheck, ArrowLeft, Loader2 } from 'lucide-react';
-import { useTranslation } from 'react-i18next'; // For translations
+import { useTheme } from '../store/themeStore';
+import { useTranslation } from 'react-i18next';
 import { Trans } from "react-i18next";
 
 const ResetPassword = () => {
-  const { t } = useTranslation(); // Initialize translation hook
+  const { isDark } = useTheme();
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -17,21 +19,21 @@ const ResetPassword = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (newPassword !== confirmPassword) {
       setMessage(t("reset_password.error.passwords_do_not_match"));
       return;
     }
-    
-    if (newPassword.length < 8) { 
+
+    if (newPassword.length < 8) {
       setMessage(t("reset_password.error.short_password"));
       return;
     }
-    
+
     setLoading(true);
     try {
       const response = await resetPassword({ email, otp, newPassword });
-      
+
       if (response.message) {
         setMessage(t("reset_password.success.message"));
         setTimeout(() => {
@@ -55,12 +57,12 @@ const ResetPassword = () => {
   );
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4 sm:p-8 font-sans">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 p-8 sm:p-10 transition-all duration-300">
-        
-        <button 
-          onClick={() => navigate('/login')} 
-          className="cp flex items-center text-sm font-medium text-gray-500 hover:text-orange-600 transition-colors mb-6"
+    <div className={`flex min-h-screen items-center justify-center p-4 sm:p-8 font-sans ${isDark ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'}`}>
+      <div className={`w-full max-w-md rounded-2xl shadow-xl border p-8 sm:p-10 transition-all duration-300 ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
+
+        <button
+          onClick={() => navigate('/login')}
+          className={`cp flex items-center text-sm font-medium mb-6 transition-colors ${isDark ? 'text-gray-300 hover:text-orange-400' : 'text-gray-500 hover:text-orange-600'}`}
           aria-label="Back to Login"
         >
           <ArrowLeft size={16} className="mr-1" />
@@ -68,39 +70,40 @@ const ResetPassword = () => {
         </button>
 
         <div className="text-center mb-8">
-          <h2 className="text-4xl font-extrabold text-gray-900 mb-3">
-            {t("reset_password.title")}
-          </h2>
-          <p className="text-gray-600 italic">
+          <h2 className={`text-4xl font-extrabold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>{t("reset_password.title")}</h2>
+          <p className={`${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
             <Trans i18nKey="reset_password.instructions" />
           </p>
         </div>
 
         <form className="space-y-6" onSubmit={handleSubmit}>
-          
           <div className="relative">
             <IconWrapper><Mail size={20} /></IconWrapper>
             <input
-              type="email" 
+              type="email"
               name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={t("reset_password.email_placeholder")} // Using translation
               required
-              className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+              className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm ${
+                isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'
+              }`}
             />
           </div>
 
           <div className="relative">
             <IconWrapper><Key size={20} /></IconWrapper>
             <input
-              type="text" 
+              type="text"
               name="otp"
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
               placeholder={t("reset_password.otp_placeholder")} // Using translation
               required
-              className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+              className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm ${
+                isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'
+              }`}
             />
           </div>
 
@@ -113,7 +116,9 @@ const ResetPassword = () => {
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder={t("reset_password.new_password_placeholder")} // Using translation
               required
-              className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+              className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm ${
+                isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'
+              }`}
             />
           </div>
 
@@ -126,13 +131,17 @@ const ResetPassword = () => {
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder={t("reset_password.confirm_password_placeholder")} // Using translation
               required
-              className="w-full pl-12 pr-5 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-800 placeholder-gray-500 transition shadow-sm"
+              className={`w-full pl-12 pr-5 py-4 rounded-xl border focus:outline-none focus:ring-2 focus:ring-orange-500 transition shadow-sm ${
+                isDark ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800 placeholder-gray-500'
+              }`}
             />
           </div>
 
           <button
             type="submit"
-            className="cp w-full py-4 flex items-center justify-center rounded-xl bg-orange-600 text-white text-lg font-bold transition-all duration-300 hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-orange-300"
+            className={`cp w-full py-4 flex items-center justify-center rounded-xl text-white text-lg font-bold transition-all duration-300 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-orange-300 ${
+              loading ? 'bg-orange-400 cursor-not-allowed' : 'bg-orange-600 hover:bg-orange-700 shadow-lg'
+            }`}
             disabled={loading}
           >
             {loading ? (
@@ -143,11 +152,12 @@ const ResetPassword = () => {
           </button>
         </form>
 
-        {/* Message Display */}
         {message && (
-          <div 
-            className={`mt-6 p-4 rounded-xl text-center font-medium ${
-              message.includes('successfully') ? 'bg-green-100 text-green-700 border border-green-300' : 'bg-red-100 text-red-700 border border-red-300'
+          <div
+            className={`mt-6 p-4 rounded-xl text-center font-medium border ${
+              message.includes('successfully')
+                ? `${isDark ? 'bg-green-800 text-green-200 border-green-600' : 'bg-green-100 text-green-700 border-green-300'}`
+                : `${isDark ? 'bg-red-800 text-red-200 border-red-600' : 'bg-red-100 text-red-700 border-red-300'}`
             }`}
             role="status"
           >

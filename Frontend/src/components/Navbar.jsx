@@ -25,6 +25,7 @@ import { useTheme } from "../store/themeStore";
 import { useLanguageStore } from "../store/languageStore";
 import Profile from "./Profile";
 import { useTranslation } from "react-i18next"; // Import useTranslation
+import Logo from '../assets/ABC_Logo.png';
 
 const Navbar = () => {
   const { t } = useTranslation(); // Initialize translation hook
@@ -50,17 +51,28 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`w-full ${
-        isDark ? "bg-gray-800" : "bg-orange-400"
-      } shadow-xl sticky top-0 z-50`}
+      className={`
+        w-full shadow-xl top-0 z-50 transition-colors duration-300
+        ${isDark ? "bg-gray-800 border-b-2 border-white" : "bg-gradient-to-l from-gray-900 to-orange-400 border-b border-orange-300"}
+      `}
     >
       <div className="py-4 px-6 max-w-7xl mx-auto flex justify-between items-center">
         <Link
           to="/"
-          className="text-2xl font-bold text-white"
+          className="flex items-center text-2xl font-bold transition-colors duration-300"
           onClick={() => setIsMenuOpen(false)}
         >
-          <span className="text-gray-900">Adama</span> Bakery & Cake
+          <img
+            src={Logo}
+            alt="Adama Bakery Logo"
+            className="w-8 h-8 mr-2 rounded-2xl"
+          />
+          {/* Full Text (Desktop/Tablet) */}
+          <span className="hidden md:inline">
+            <span className={`${isDark ? "text-white" : "text-gray-900"}`}>Adama</span> Bakery & Cake
+          </span>
+          {/* Short Text (Mobile) */}
+          <span className="inline md:hidden italic text-white">ABC</span>
         </Link>
 
         {/* Right side buttons */}
@@ -84,16 +96,28 @@ const Navbar = () => {
           {user && (
             <button
               onClick={() => setIsOpen(true)}
-              className="cp flex items-center space-x-2 text-white font-medium hover:text-gray-900 transition-colors"
+              className={`cp flex items-center space-x-2 font-medium transition-colors ${
+                isDark ? 'text-white hover:text-gray-300' : 'text-white hover:text-gray-900'
+              }`}
             >
-              <User size={18} />
-              <span>{t("profile")}</span>
+              {user.image ? (
+                <img
+                  src={user.image}
+                  alt="User Profile"
+                  className="w-6 h-6 rounded-full object-cover border-2 border-white ring-1 ring-orange-200"
+                />
+              ) : (
+                <User size={20} />
+              )}
+              <span className="hidden sm:inline">{t("profile")}</span>
             </button>
           )}
 
           {/* Menu Button */}
           <button
-            className="cp text-white hover:text-gray-900 p-2 rounded-md transition-colors"
+            className={`cp p-2 rounded-md transition-colors ${
+              isDark ? 'text-white hover:text-gray-300' : 'text-white hover:text-gray-900'
+            }`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
@@ -103,18 +127,24 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`${
-          isMenuOpen ? "block" : "hidden"
-        } bg-white border-t border-orange-600 shadow-lg`}
+        className={`
+          overflow-hidden transition-all duration-700 ease-in-out
+          ${isMenuOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"}
+          ${isDark ? "bg-gray-900 border-gray-700" : "bg-white border-orange-600"} shadow-lg
+        `}
       >
         <div className="flex flex-col space-y-1 p-4">
-        {user?.role === "admin" ? (
+          {/* ADMIN LINKS */}
+          {user?.role === "admin" ? (
             <>
-              <h4 className="text-xs font-semibold uppercase text-gray-500 pt-2 pb-1 border-b mb-1">Admin Panel</h4>
+              <h4 className={`text-xs font-semibold uppercase pt-2 pb-1 border-b mb-1 ${isDark ? 'text-white border-white' : 'text-gray-500 border-gray-300'}`}>Admin Panel</h4>
               <Link
                 to="/admin"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <LayoutDashboard size={20} className="text-orange-500" />
                 <span>Dashboard</span>
@@ -122,7 +152,10 @@ const Navbar = () => {
               <Link
                 to="/admin/users"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <Users size={20} className="text-orange-500" />
                 <span>Users</span>
@@ -130,7 +163,10 @@ const Navbar = () => {
               <Link
                 to="/admin/owners"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <Store size={18} className="text-orange-500" />
                 <span>Owners</span>
@@ -138,7 +174,10 @@ const Navbar = () => {
               <Link
                 to="/admin/payments"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <DollarSign size={20} className="text-orange-500" />
                 <span>Payments</span>
@@ -146,7 +185,10 @@ const Navbar = () => {
               <Link
                 to="/contact"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <Mail size={20} className="text-orange-500" />
                 <span>Contact</span>
@@ -160,12 +202,14 @@ const Navbar = () => {
               </button>
             </>
           ) : user?.role === "customer" ? (
-            /* 🧍 CUSTOMER LINKS */
             <>
               <Link
                 to="/bakeries"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <Store size={18} className="text-orange-500" />
                 <span>{t("bakeries")}</span>
@@ -173,7 +217,10 @@ const Navbar = () => {
               <Link
                 to="/contact"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <Mail size={20} className="text-orange-500" />
                 <span>{t("contact")}</span>
@@ -181,7 +228,10 @@ const Navbar = () => {
               <Link
                 to="/clientorder"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <ShoppingCart size={20} className="text-orange-500" />
                 <span>{t("my_cart")}</span>
@@ -195,12 +245,14 @@ const Navbar = () => {
               </button>
             </>
           ) : user?.role === "owner" ? (
-            /* 🏢 OWNER LINKS */
             <>
               <Link
                 to="/contact"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <Mail size={20} className="text-orange-500" />
                 <span>{t("contact")}</span>
@@ -208,7 +260,10 @@ const Navbar = () => {
               <Link
                 to="/owner"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <Store size={18} className="text-orange-500" />
                 <span>{t("owner")}</span>
@@ -216,7 +271,10 @@ const Navbar = () => {
               <Link
                 to="/ordercenter"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-gray-300 hover:text-orange-400 hover:bg-gray-700' : 'text-gray-700 hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <ShoppingBag size={20} className="text-orange-500" />
                 <span>{t("manage_orders")}</span>
@@ -230,12 +288,14 @@ const Navbar = () => {
               </button>
             </>
           ) : (
-            /* 🌐 GUEST LINKS */
             <>
               <Link
                 to="/about"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-white hover:text-orange-400 hover:bg-gray-700' : 'text-black hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <Info size={20} className="text-orange-500" />
                 <span>{t("about")}</span>
@@ -243,7 +303,10 @@ const Navbar = () => {
               <Link
                 to="/login"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-white hover:text-orange-400 hover:bg-gray-700' : 'text-black hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <LogIn size={20} className="text-orange-500" />
                 <span>{t("login")}</span>
@@ -251,7 +314,10 @@ const Navbar = () => {
               <Link
                 to="/register"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-white hover:text-orange-400 hover:bg-gray-700' : 'text-black hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <UserPlus size={20} className="text-orange-500" />
                 <span>{t("register")}</span>
@@ -259,7 +325,10 @@ const Navbar = () => {
               <Link
                 to="/contact"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center space-x-3 text-gray-700 hover:text-orange-600 hover:bg-orange-50 p-3 rounded-lg transition-colors"
+                className={`
+                  flex items-center space-x-3 p-3 rounded-lg transition-colors
+                  ${isDark ? 'text-white hover:text-orange-400 hover:bg-gray-700' : 'text-black hover:text-orange-600 hover:bg-orange-50'}
+                `}
               >
                 <Mail size={20} className="text-orange-500" />
                 <span>{t("contact")}</span>
@@ -274,11 +343,11 @@ const Navbar = () => {
       {/* Logout Confirmation Modal */}
       {showLogoutModal && (
         <div className="fixed inset-0 flex items-center justify-center z-[9999] backdrop-blur-xs">
-          <div className="bg-orange-500 dark:bg-white rounded-xl shadow-lg w-80 p-6 text-center space-y-4">
-            <h2 className="text-lg font-bold text-white dark:text-orange-500">
+          <div className={`rounded-xl shadow-lg w-80 p-6 text-center space-y-4 transition-colors ${isDark ? "bg-gray-800 text-white" : "bg-orange-500 text-white"}`}>
+            <h2 className="text-lg font-bold text-red-500 dark:text-orange-500">
               {t("confirm_logout")}
             </h2>
-            <p className="text-sm text-gray-400 dark:text-orange-400">
+            <p className={`text-sm ${isDark ? "text-gray-300" : "text-gray-100"}`}>
               {t("logout_message")}
             </p>
             <div className="flex justify-center gap-3 mt-4">
