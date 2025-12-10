@@ -27,14 +27,11 @@ const ClientOrder = () => {
     fetchCart();
   }, [fetchCart]);
 
-  // Ensure cart is always an array
-  const safeCart = Array.isArray(cart) ? cart : [];
-
   // Merge items by product
   const mergedItems = useMemo(() => {
     const map = new Map();
 
-    safeCart.forEach((item) => {
+    cart?.items.forEach((item) => {
       const productId = item.product?._id;
       if (!productId) return;
 
@@ -57,7 +54,7 @@ const ClientOrder = () => {
     });
 
     return Array.from(map.values());
-  }, [safeCart]);
+  }, [cart]);
 
   const handlePromoApply = async () => {
     if (!promoCode.trim()) return;
