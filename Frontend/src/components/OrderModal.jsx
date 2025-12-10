@@ -3,8 +3,11 @@ import { X, Loader2, ShoppingBag } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { useOrderStore } from "../store/orderStore";
 import { useAuth } from "../context/AuthContext"; // Assuming you have an Auth context for user details
+import {useCartStore} from "../store/cartStore";
+import { useNavigate } from "react-router-dom";
 
 const OrderModal = ({ isOpen, onClose, product, ownerId }) => {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     quantity: 1,
     deliveryOption: "pickup",
@@ -13,6 +16,7 @@ const OrderModal = ({ isOpen, onClose, product, ownerId }) => {
   });
   const [loading, setLoading] = useState(false);
   const { placeOrder } = useOrderStore();
+  const {addToCart} = useCartStore();
   const { user } = useAuth(); // Get user info from Auth context
 
   if (!isOpen || !product) return null;
@@ -37,11 +41,18 @@ const OrderModal = ({ isOpen, onClose, product, ownerId }) => {
         phoneNumber: form.phoneNumber.trim(), // Phone number
       };
 
+      const cartData = {
+        productId: product._id,
+        quantity: Number(form.quantity),
+      }
+
       const res = await placeOrder(orderData);
+      await addToCart(product._id, Number(form.quantity));
       toast.success(res?.message || "Order placed successfully!");
 
       setLoading(false);
       onClose(); // Close modal
+      setTimeout(() => {navigate('/clientorder'), 10000})
     } catch (error) {
       console.error("Order creation error:", error);
       toast.error(error.response?.data?.message || "Failed to place order");

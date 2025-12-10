@@ -1,5 +1,3 @@
-// src/components/ProductCard.jsx (Updated)
-
 import { ShoppingCart, Tag, Info } from "lucide-react";
 import useOrderModalStore from "../store/orderModalStore";
 

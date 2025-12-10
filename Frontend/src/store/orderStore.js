@@ -19,7 +19,6 @@ export const useOrderStore = create((set, get) => ({
     set({ loading: true });
     try {
       const res = await createOrder(orderData);
-      toast.success(res.message || "Order placed successfully!");
       set({ loading: false });
       return res.order;
     } catch (error) {
