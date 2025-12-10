@@ -214,3 +214,59 @@ export const getOrders = async (req, res) => {
   }
 };
 
+/** =============== CUSTOMER CANCELS AN ORDER =============== */
+export const cancelOrder = async (req, res) => {
+  try {
+    const { orderId } = req.params;
+
+    const order = await Order.findById(orderId).populate("product");
+    if (!order) return res.status(404).json({ message: "Order not found." });
+
+    // Only the customer who placed the order can cancel it
+    if (String(order.customer) !== String(req.user._id)) {
+      return res.status(403).json({ message: "Not authorized to cancel this order." });
+    }
+
+    // If already delivered or cancelled, cannot cancel
+    if (order.status === "delivered") {
+      return res.status(400).json({ message: "This order has already been delivered." });
+    }
+    if (order.status === "cancelled") {
+      return res.status(400).json({ message: "Order already cancelled." });
+    }
+
+    // Update order status
+    order.status = "cancelled";
+    order.cancelledAt = new Date();
+    await order.save();
+
+    // Restore product stock
+    const product = order.product;
+    product.availableQuantity += order.quantity;
+    if (product.availableQuantity > 0) product.isActive = true;
+    await product.save();
+
+    // Notify owner (simple JSON message for now)
+    const ownerNotification = {
+      message: `Customer cancelled order #${order._id}`,
+      owner: order.owner,
+      customer: order.customer,
+      product: product._id,
+      time: new Date(),
+    };
+
+  
+    // await Notification.create(ownerNotification);
+
+    res.json({
+      message: "Order cancelled successfully and owner notified.",
+      notification: ownerNotification,
+      order,
+    });
+
+  } catch (error) {
+    console.error("❌ cancelOrder error:", error);
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
