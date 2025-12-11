@@ -3,6 +3,7 @@ import {useCartStore} from "../store/cartStore";
 import OrderRowDesktop from "../components/OrderRowDesktop";
 import OrderCardMobile from "../components/OrderCardMobile";
 import { useNavigate } from "react-router-dom";
+import { ShoppingCart } from "lucide-react";
 
 const ClientOrder = () => {
   const {
@@ -82,6 +83,53 @@ const ClientOrder = () => {
     if (!canCheckout) return;
     navigate("/checkout");
   };
+
+// EMPTY CART UI
+if (!loading && (cart?.items?.length === 0 || quant === 0)) {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-4">
+      <div className="bg-white shadow-xl rounded-2xl p-10 max-w-md text-center border border-gray-200 animate-fade-in">
+        
+        <div className="mx-auto w-24 h-24 mb-6 rounded-full bg-orange-50 flex items-center justify-center animate-bounce-slow">
+          <ShoppingCart size={60} className="text-orange-500" />
+        </div>
+
+        <h2 className="text-2xl font-bold text-gray-700 mb-2">
+          Your Cart Is Empty
+        </h2>
+
+        <p className="text-gray-500 mb-6">
+          Discover amazing products and add them to your cart.
+        </p>
+
+        <button
+          onClick={() => navigate("/bakeries")}
+          className="cp px-6 py-3 bg-orange-600 text-white rounded-lg shadow-md hover:bg-orange-700 transition-all"
+        >
+          Start Shopping
+        </button>
+      </div>
+
+      {/* ANIMATION STYLES */}
+      <style>{`
+        @keyframes bounceSlow {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-8px); }
+        }
+        .animate-bounce-slow {
+          animation: bounceSlow 2.5s infinite;
+        }
+        @keyframes fadeIn {
+          0% { opacity: 0; transform: translateY(10px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+          animation: fadeIn 0.7s ease-out;
+        }
+      `}</style>
+    </div>
+  );
+}
 
   return (
     <div className="max-w-5xl mx-auto p-4">
