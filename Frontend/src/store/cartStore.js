@@ -12,12 +12,17 @@ export const useCartStore = create((set, get) => ({
   items: [],
   loading: false,
   error: null,
+  quant: 0,
+  quantUpdater: (newQuant) => set({ quant: newQuant }),
+  increment: () => set((state) => ({ quant: state.quant + 1 })),
+  decrement: () => set((state) => ({ quant: state.quant - 1 })),
 
   /** ==================== LOAD CART ==================== */
   fetchCart: async () => {
     try {
       set({ loading: true });
       const res = await apiGetCart();
+      console.log(res)
 
       if (res.cart) {
         set({

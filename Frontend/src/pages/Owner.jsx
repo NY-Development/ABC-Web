@@ -18,7 +18,7 @@ import { useNavigate } from "react-router-dom";
 const initialFormData = {
     name: "",
     description: "",
-    category: "Cookies",
+    category: "All",
     price: "",
     availableQuantity: "",
     size: "",
@@ -46,7 +46,10 @@ const Owner = () => {
     const [isEditing, setIsEditing] = useState(false);
     const [formData, setFormData] = useState(initialFormData);
     const [deleteModal, setDeleteModal] = useState({ show: false, id: null });
-    const [filteredCategory, setFilteredCategory] = useState("All");
+
+    // const [filteredCategory, setFilteredCategory] = useState("All");
+    const [filteredCategories, setFilteredCategories] = useState([]);
+
     const [sortedProducts, setSortedProducts] = useState("default");
 
     // Advertising State
@@ -205,17 +208,33 @@ const Owner = () => {
         }
     };
 
-    const filteredProducts =
-        filteredCategory === "All"
-            ? products
-            : products.filter((p) => p.category === filteredCategory);
+    const handleCategoryChange = (e) => {
+        const options = e.target.options;
+        const selected = [];
+        for (let i = 0; i < options.length; i++) {
+            if (options[i].selected) {
+                selected.push(options[i].value);
+            }
+        }
+        setFilteredCategories(selected);
+    };
+
+    // const filteredProducts =
+    //     filteredCategory === "All"
+    //         ? products
+    //         : products.filter((p) => p.category === filteredCategory);
+    const filteredProducts = filteredCategories.length === 0 || filteredCategories.includes("All")
+        ? products
+        : products.filter((p) => filteredCategories.includes(p?.category));
 
     const productSorted = (() => {
     if (sortedProducts === "default") {
         // Return products sorted by most recent at the top
         return [...products].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     }
-
+    useEffect(() => {
+        console.log(products)
+    }, [])
     switch (sortedProducts) {
         case "alphabetical-asc":
         return [...filteredProducts].sort((a, b) => a.name.localeCompare(b.name));
@@ -278,11 +297,10 @@ const Owner = () => {
                                 closeForm();
                                 setShowForm(true);
                             }}
-                            className="cp flex items-center space-x-2 px-6 py-3 bg-orange-600 text-white rounded-full font-semibold shadow-lg hover:bg-orange-700 transition"
+                            className="cp flex font-extrabold items-center space-x-2 p-2 bg-orange-600 text-white rounded-full shadow-lg hover:bg-orange-700 scale-100 hover:scale-120 transition-all"
                             disabled={loading}
                         >
-                            <PlusCircle size={20} />
-                            <span>Add New Product</span>
+                            <PlusCircle size={25} />
                         </button>
                     )}
                 </div>
@@ -290,8 +308,9 @@ const Owner = () => {
                 {/* Category Filter */}
                 <div className="mb-6">
                     <select
-                        value={filteredCategory}
-                        onChange={(e) => setFilteredCategory(e.target.value)}
+                        value={filteredCategories}
+                        // multiple={true}
+                        onChange={handleCategoryChange}
                         className="border px-4 py-2 rounded-lg focus:ring-2 focus:ring-orange-500 bg-white"
                     >
                         <option value="All">All Categories</option>

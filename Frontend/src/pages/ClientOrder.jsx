@@ -10,8 +10,10 @@ const ClientOrder = () => {
     loading,
     error,
     fetchCart,
-    incrementItem,
-    decrementItem,
+    quant,
+    quantUpdater,
+    increment,
+    decrement,
     removeItem,
     validatePromo,
   } = useCartStore();
@@ -103,9 +105,11 @@ const ClientOrder = () => {
           <OrderRowDesktop
             key={item.key}
             item={item}
-            onIncrement={() => incrementItem(item.key)}
-            onDecrement={() => decrementItem(item.key)}
+            onIncrement={() => increment()}
+            onDecrement={() => decrement()}
             onRemove={() => removeItem(item.key)}
+            quant={quant}
+            quantityUpdater={quantUpdater}
           />
         ))}
       </div>
@@ -116,9 +120,11 @@ const ClientOrder = () => {
           <OrderCardMobile
             key={item.key}
             item={item}
-            onIncrement={() => incrementItem(item.key)}
-            onDecrement={() => decrementItem(item.key)}
+            onIncrement={() => increment()}
+            onDecrement={() => decrement()}
             onRemove={() => removeItem(item.key)}
+            quant={quant}
+            quantityUpdater={quantUpdater}
           />
         ))}
       </div>
@@ -139,7 +145,7 @@ const ClientOrder = () => {
           <button
             disabled={promoLoading}
             onClick={handlePromoApply}
-            className="cp px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:bg-gray-400"
+            className="cp px-4 py-2 bg-orange-600 text-white rounded hover:bg-orange-700 disabled:bg-gray-400"
           >
             {promoLoading ? "Validating..." : "Apply"}
           </button>

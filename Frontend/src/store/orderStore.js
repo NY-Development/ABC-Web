@@ -62,7 +62,7 @@ export const useOrderStore = create((set, get) => ({
     set({ loading: true });
     try {
       const res = await confirmOrderStatus(orderId, agreed);
-      toast.success(res.message);
+      // toast.success(res.message);
       set({
         orders: get().orders.map((o) =>
           o._id === orderId ? { ...o, status: res.order.status } : o
