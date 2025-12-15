@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuthStore } from '../sharedStores/authStore';
+import LoadingPage from '../sharedComponents/LoadingPage'
 
 const ProtectedRoute = ({ children, roles }) => {
   const { user, initialized, fetchProfile } = useAuthStore();
@@ -11,7 +12,7 @@ const ProtectedRoute = ({ children, roles }) => {
   }, [initialized, fetchProfile]);
 
   // Show loading until auth state is checked
-  if (!initialized) return <div className="text-center mt-10">Loading...</div>;
+  if (!initialized) return <LoadingPage />;
 
   // Not logged in
   if (!user) return <Navigate to="/" replace />;
