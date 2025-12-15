@@ -13,6 +13,7 @@ import p5 from "../assets/product5.png";
 import { useAuth } from "../context/AuthContext";
 import { Cake, Sparkles, ShoppingBag } from "lucide-react";
 import { useTheme } from "../store/themeStore";
+import { Trans } from "react-i18next";
 
 // Mock data for the products section now uses translation keys
 const products = [
@@ -80,7 +81,7 @@ const Home = () => {
                     <div className="md:w-1/2 md:pr-12">
                         <h1 className={`text-4xl md:text-6xl font-extrabold leading-tight ${isDark ? "text-white" : "text-gray-900"}`}>
                             {t("home.hero.title_part1")}{" "}
-                            <span className="text-orange-600">Adama</span>{t("home.hero.title_part2")}
+                            <Trans i18nKey="home.hero.title_part2" />
                         </h1>
                         <p className={`my-6 text-lg ${isDark ? "text-gray-300" : "text-gray-600"} max-w-lg`}>
                             {t("home.hero.description")}

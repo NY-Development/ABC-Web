@@ -14,6 +14,7 @@ const categories = [
   "Cupcake",
   "Dessert",
   "Snacks",
+  "Beverages"
 ];
 
 const OwnerProducts = () => {
