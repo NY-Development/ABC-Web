@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   Menu,
   X,
@@ -26,16 +26,17 @@ import { useLanguageStore } from "../store/languageStore";
 import Profile from "./Profile";
 import { useTranslation } from "react-i18next"; // Import useTranslation
 import Logo from '../assets/ABC_Logo.png';
+import { useScrollDirection } from "../hooks/useScrollDirection";
 
 const Navbar = () => {
   const { t } = useTranslation(); // Initialize translation hook
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const visible = useScrollDirection(8);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { isOpen, setIsOpen } = useProfileModalStore();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const { isDark, toggleTheme } = useTheme();
-  // Changed import/destructuring to match the refactored useLanguageStore
   const { language, toggleLanguage } = useLanguageStore();
 
   const handleLogout = () => {
@@ -52,12 +53,13 @@ const Navbar = () => {
   return (
     <nav
       className={`
-        w-full shadow-xl top-0 z-50 transition-colors duration-300
+        fixed top-0 left-0 w-full shadow-xl z-50 transition-all duration-300
         ${isDark ? "bg-gray-800 border-b-2 border-white" : "bg-gradient-to-l from-gray-900 to-orange-400 border-b border-orange-300"}
+        ${visible ? 'translate-y-0' : '-translate-y-full'} transition-transform duration-300
       `}
     >
       <div className="py-4 px-6 max-w-7xl mx-auto flex justify-between items-center">
-        <Link
+        <NavLink
           to="/"
           className="flex items-center text-2xl font-bold transition-colors duration-300"
           onClick={() => setIsMenuOpen(false)}
@@ -67,24 +69,18 @@ const Navbar = () => {
             alt="Adama Bakery Logo"
             className="w-8 h-8 mr-2 rounded-2xl"
           />
-          {/* Full Text (Desktop/Tablet) */}
           <span className="hidden md:inline">
             <span className={`${isDark ? "text-white" : "text-gray-900"}`}>Adama</span> Bakery & Cake
           </span>
-          {/* Short Text (Mobile) */}
           <span className="inline md:hidden italic text-white">ABC</span>
-        </Link>
+        </NavLink>
 
-        {/* Right side buttons */}
         <div className="flex items-center space-x-4">
-          {/* Theme Toggle */}
           <button onClick={toggleTheme} className="cp text-white">
             {isDark ? <Sun size={20} /> : <Moon size={20} />}
           </button>
 
-          {/* Language Toggle */}
           <button
-            // toggleLanguage is now correctly implemented in the store
             onClick={toggleLanguage}
             className="cp text-white hover:text-gray-900 transition-colors flex items-center gap-1"
           >
@@ -92,7 +88,6 @@ const Navbar = () => {
             <span className="text-sm uppercase">{language}</span>
           </button>
 
-          {/* Profile Button */}
           {user && (
             <button
               onClick={() => setIsOpen(true)}
@@ -113,7 +108,6 @@ const Navbar = () => {
             </button>
           )}
 
-          {/* Menu Button */}
           <button
             className={`cp p-2 rounded-md transition-colors ${
               isDark ? 'text-white hover:text-gray-300' : 'text-white hover:text-gray-900'
@@ -125,7 +119,6 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       <div
         className={`
           overflow-hidden transition-all duration-700 ease-in-out
@@ -134,11 +127,10 @@ const Navbar = () => {
         `}
       >
         <div className="flex flex-col space-y-1 p-4">
-          {/* ADMIN LINKS */}
           {user?.role === "admin" ? (
             <>
               <h4 className={`text-xs font-semibold uppercase pt-2 pb-1 border-b mb-1 ${isDark ? 'text-white border-white' : 'text-gray-500 border-gray-300'}`}>Admin Panel</h4>
-              <Link
+              <NavLink
                 to="/admin"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -148,8 +140,8 @@ const Navbar = () => {
               >
                 <LayoutDashboard size={20} className="text-orange-500" />
                 <span>Dashboard</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/admin/users"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -159,8 +151,8 @@ const Navbar = () => {
               >
                 <Users size={20} className="text-orange-500" />
                 <span>Users</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/admin/owners"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -170,8 +162,8 @@ const Navbar = () => {
               >
                 <Store size={18} className="text-orange-500" />
                 <span>Owners</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/admin/payments"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -181,8 +173,8 @@ const Navbar = () => {
               >
                 <DollarSign size={20} className="text-orange-500" />
                 <span>Payments</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/contact"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -192,7 +184,7 @@ const Navbar = () => {
               >
                 <Mail size={20} className="text-orange-500" />
                 <span>Contact</span>
-              </Link>
+              </NavLink>
               <button
                 onClick={handleLogout}
                 className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"
@@ -203,7 +195,7 @@ const Navbar = () => {
             </>
           ) : user?.role === "customer" ? (
             <>
-              <Link
+              <NavLink
                 to="/bakeries"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -213,8 +205,8 @@ const Navbar = () => {
               >
                 <Store size={18} className="text-orange-500" />
                 <span>{t("bakeries")}</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/contact"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -224,8 +216,8 @@ const Navbar = () => {
               >
                 <Mail size={20} className="text-orange-500" />
                 <span>{t("contact")}</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/clientorder"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -235,7 +227,7 @@ const Navbar = () => {
               >
                 <ShoppingCart size={20} className="text-orange-500" />
                 <span>{t("my_cart")}</span>
-              </Link>
+              </NavLink>
               <button
                 onClick={handleLogout}
                 className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"
@@ -246,7 +238,7 @@ const Navbar = () => {
             </>
           ) : user?.role === "owner" ? (
             <>
-              <Link
+              <NavLink
                 to="/contact"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -256,8 +248,8 @@ const Navbar = () => {
               >
                 <Mail size={20} className="text-orange-500" />
                 <span>{t("contact")}</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/owner"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -267,8 +259,8 @@ const Navbar = () => {
               >
                 <Store size={18} className="text-orange-500" />
                 <span>{t("owner")}</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/ordercenter"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -278,7 +270,7 @@ const Navbar = () => {
               >
                 <ShoppingBag size={20} className="text-orange-500" />
                 <span>{t("manage_orders")}</span>
-              </Link>
+              </NavLink>
               <button
                 onClick={handleLogout}
                 className="cp w-full text-left flex items-center space-x-3 text-red-500 hover:bg-red-50 p-3 rounded-lg transition-colors"
@@ -289,7 +281,7 @@ const Navbar = () => {
             </>
           ) : (
             <>
-              <Link
+              <NavLink
                 to="/about"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -299,8 +291,8 @@ const Navbar = () => {
               >
                 <Info size={20} className="text-orange-500" />
                 <span>{t("about")}</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/login"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -310,8 +302,8 @@ const Navbar = () => {
               >
                 <LogIn size={20} className="text-orange-500" />
                 <span>{t("login")}</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/register"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -321,8 +313,8 @@ const Navbar = () => {
               >
                 <UserPlus size={20} className="text-orange-500" />
                 <span>{t("register")}</span>
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/contact"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
@@ -332,7 +324,7 @@ const Navbar = () => {
               >
                 <Mail size={20} className="text-orange-500" />
                 <span>{t("contact")}</span>
-              </Link>
+              </NavLink>
             </>
           )}
         </div>

@@ -44,7 +44,7 @@ const App = () => {
         <div className="min-h-screen bg-gray-50 flex flex-col">
           {/* <Analytics /> */}
           <Navbar />
-          <main className="flex-grow">
+          <main className="flex-grow pt-15">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
