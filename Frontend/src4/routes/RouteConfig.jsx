@@ -37,7 +37,6 @@ const routes = {
     { path: "/forgot", element: ForgotPassword },
     { path: "/reset", element: ResetPassword },
     { path: "/verify-otp", element: VerifyOTP },
-    { path: "/oauth-success", element: OAuthSuccess },
   ],
   protected: [
     // Admin
@@ -52,6 +51,7 @@ const routes = {
     { path: "/ownerproducts", element: OwnerProducts, roles: ["owner"] },
     { path: "/orderForm", element: OrderForm, roles: ["owner"] },
     { path: "/ordercenter", element: OrderCenter, roles: ["owner"] },
+    { path: "/oauth-success", element: OAuthSuccess },
 
     // Client
     { path: "/clientorder", element: ClientOrder, roles: ["client"] },

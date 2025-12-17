@@ -23,7 +23,6 @@ import { useAuth } from "../context/AuthContext";
 import { useProfileModalStore } from "../store/profileModalStore";
 import { useTheme } from "../store/themeStore";
 import { useLanguageStore } from "../store/languageStore";
-import Profile from "./Profile";
 import { useTranslation } from "react-i18next"; // Import useTranslation
 import Logo from '../assets/ABC_Logo.png';
 import { useScrollDirection } from "../hooks/useScrollDirection";
@@ -90,7 +89,8 @@ const Navbar = () => {
 
           {user && (
             <button
-              onClick={() => setIsOpen(true)}
+              // onClick={() => setIsOpen(true)}
+              onClick={() => navigate('/profile')}
               className={`cp flex items-center space-x-2 font-medium transition-colors ${
                 isDark ? 'text-white hover:text-gray-300' : 'text-white hover:text-gray-900'
               }`}
@@ -330,7 +330,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      {isOpen && <Profile onClose={() => setIsOpen(false)} user={user} />}
+      {/* {isOpen && <Profile onClose={() => setIsOpen(false)} user={user} />} */}
 
       {/* Logout Confirmation Modal */}
       {showLogoutModal && (

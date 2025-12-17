@@ -1,225 +1,124 @@
-import React, { useState } from "react";
-import { uploadProfileImage } from "../services/auth";
-import toast from "react-hot-toast";
-import { Camera, Loader2, X, User, Phone, Mail, Award } from "lucide-react";
+import { useContext, useState } from "react";
+// Assuming you have a way to import icons, for this example, I'll use placeholders
+import { User, Heart, ShoppingBag, CreditCard, Lock, Settings as SettingsIcon, ShoppingCart, LogOut } from 'lucide-react'; 
 
-const Profile = ({ onClose, user }) => {
-  const [image, setImage] = useState(user?.image || "");
-  const [file, setFile] = useState(null);
-  const [name, setName] = useState(user?.name || "");
-  const [phone, setPhone] = useState(user?.phone || "");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+import MyProfile from "./Profile/MyProfile";
+import Wishlist from "./Profile/Wishlist";
+import MyOrder from "./Profile/MyOrder";
+import MyPayment from "./Profile/MyPayment";
+import Security from "./Profile/Security";
+import Settings from "./Profile/Settings";
+import MyCart from "./Profile/MyCart"
+import GoBack from "./Goback";
+import { useAuth } from "../context/AuthContext";
 
-  const handleImageChange = (e) => {
-    const selectedFile = e.target.files[0];
-    if (selectedFile) {
-      const reader = new FileReader();
-      reader.onloadend = () => setImage(reader.result);
-      setFile(selectedFile);
-      reader.readAsDataURL(selectedFile);
-    }
-  };
+// Define the icons for each tab
+const tabIcons = {
+  profile: User,
+  wishlist: Heart,
+  orders: ShoppingBag,
+  cart: ShoppingCart,
+  payments: CreditCard,
+  security: Lock,
+  settings: SettingsIcon,
+  logout: LogOut, // Added a placeholder logout button for a common pattern
+};
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
+const Profile = () => {
+  const {user} = useAuth();
+  const tabs = [
+    { key: "profile", label: "Profile" },
+    { key: "wishlist", label: "Wishlist" },
+    { key: "orders", label: "Orders" },
+    { key: "cart", label: "Cart" },
+    { key: "payments", label: "Payments" },
+    { key: "security", label: "Security" },
+    { key: "settings", label: "Settings" },
+    // { key: "logout", label: "Logout", isAction: true }, // Example action tab
+  ];
 
-    const formData = new FormData();
-    formData.append("name", name);
-    formData.append("phone", phone);
-    if (file) formData.append("image", file);
+  const [activeTab, setActiveTab] = useState("profile");
 
-    try {
-      await uploadProfileImage(formData); 
-      toast.success("Profile updated successfully!");
-      onClose();
-    } catch (err) {
-      console.error(err);
-      const errorMessage = err.response?.data?.message || err.message || "Error updating profile.";
-      toast.error(errorMessage);
-      setError(errorMessage);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const getRoleColor = (role) => {
-    switch (role) {
-      case 'admin':
-        return 'bg-red-500 text-white';
-      case 'owner':
-        return 'bg-orange-500 text-white';
-      case 'customer':
+  const renderSection = () => {
+    switch (activeTab) {
+      case "profile":
+        return <MyProfile user={user} />;
+      case "wishlist":
+        return <Wishlist />;
+      case "orders":
+        return <MyOrder />;
+      case "cart":
+        return <MyCart />;
+      case "payments":
+        return <MyPayment />;
+      case "security":
+        return <Security />;
+      case "settings":
+        return <Settings />;
       default:
-        return 'bg-blue-500 text-white';
+        return null;
     }
   };
 
   return (
-    <div className="pt-60 fixed inset-0 flex items-center justify-center backdrop-blur-xs z-[9999] p-4 overflow-y-auto">
-      <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-2xl w-full max-w-lg transform transition-all duration-300 scale-100 relative my-8">
+    // Outer container now uses min-h-screen and removes max-width constraints
+    <div className="flex min-h-screen bg-gray-100">
+      {/* 1. Sidebar/Tabs (Vertical Navigation) */}
+      <div className="w-64 bg-white shadow-xl flex flex-col justify-between border-r border-gray-200 p-4">
         
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-900 p-2 rounded-full transition bg-gray-50 hover:bg-gray-100"
-          aria-label="Close"
-        >
-          <X size={20} />
-        </button>
-
-        <h2 className="text-3xl font-extrabold mb-1 text-gray-900">
-          Your Profile
-        </h2>
-        <p className="text-gray-500 mb-6">
-          Update your personal information and preferences.
-        </p>
-
-        {error && (
-          <div className="text-red-700 bg-red-100 border border-red-300 p-3 rounded-xl mb-6 text-sm font-medium flex items-center">
-            <X size={16} className="mr-2 flex-shrink-0" />
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-6">
-          
-          {/* Image Upload Section */}
-          <div className="flex flex-col items-center space-y-4">
-            <div className="relative">
-              <label
-                htmlFor="file-input"
-                className="w-36 h-36 rounded-full bg-gray-100 cursor-pointer overflow-hidden flex items-center justify-center relative group border-4 border-orange-500 ring-4 ring-orange-100 shadow-xl"
-              >
-                {image ? (
-                  <img
-                    src={image}
-                    alt="Profile"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="flex flex-col items-center text-gray-500 p-4">
-                    <User size={36} />
-                    <span className="text-xs mt-2 font-medium">Add Photo</span>
-                  </div>
-                )}
-                {/* Overlay for interaction */}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition flex items-center justify-center">
-                  <Camera
-                    size={32}
-                    className="text-white opacity-0 group-hover:opacity-100 transition"
-                  />
-                </div>
-              </label>
-              <input
-                type="file"
-                id="file-input"
-                className="hidden"
-                onChange={handleImageChange}
-                accept="image/*"
-              />
-              {/* Role Badge */}
-              <span className={`absolute bottom-0 right-0 px-3 py-1 text-xs font-semibold rounded-full shadow-md ${getRoleColor(user?.role)}`}>
-                {user?.role.toUpperCase()}
-              </span>
-            </div>
-            <p className="text-sm text-gray-500 font-medium">Click to change profile picture</p>
-          </div>
-
-          {/* Editable Fields */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Navigation Links */}
+        <nav className="space-y-2 pt-4">
+          <GoBack to="/bakeries"/>
+          <h2 className="text-lg font-bold text-gray-800 mb-4 px-3">My Account</h2>
+          {tabs.map((tab) => {
+            const Icon = tabIcons[tab.key];
+            const isActive = activeTab === tab.key;
             
-            {/* Name */}
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                <User size={14} className="inline mr-1 text-orange-500" /> Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition duration-150"
-                placeholder={user?.name || 'Enter your Name'}
-              />
-            </div>
+            return (
+              <button
+                key={tab.key}
+                onClick={() => setActiveTab(tab.key)}
+                className={`flex items-center w-full px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200 
+                  ${
+                    isActive
+                      ? "bg-orange-500 text-white shadow-md hover:bg-orange-600"
+                      : "text-gray-700 hover:bg-gray-100 hover:text-orange-500"
+                  }`}
+              >
+                {Icon && <Icon className="h-5 w-5 mr-3" />}
+                {tab.label}
+              </button>
+            );
+          })}
+        </nav>
+        
+        {/* Optional: Placeholder for a logout button */}
+        <div className="mt-8 pt-4 border-t border-gray-200">
+             <button
+                // onClick={() => handleLogout()} // Example handler
+                className="flex items-center w-full px-3 py-2 text-sm font-medium rounded-lg text-red-500 hover:bg-red-50 hover:text-red-700 transition-colors duration-200"
+              >
+                <LogOut className="h-5 w-5 mr-3" />
+                Logout
+              </button>
+        </div>
+      </div>
 
-            {/* Phone */}
-            <div>
-              <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-                <Phone size={14} className="inline mr-1 text-orange-500" /> Phone
-              </label>
-              <input
-                type="text"
-                id="phone"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition duration-150"
-                placeholder={user?.phone || "Enter your phone number"}
-              />
-            </div>
-
-            {/* Read-Only Email */}
-            <div className="col-span-1 sm:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                <Mail size={14} className="inline mr-1 text-orange-500" /> Email
-              </label>
-              <input
-                type="email"
-                value={user?.email || "N/A"}
-                readOnly
-                className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-gray-50 text-gray-500 cursor-not-allowed"
-              />
-            </div>
-
-            {/* Read-Only Subscription */}
-            <div className="col-span-1 sm:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                <Award size={14} className="inline mr-1 text-orange-500" /> Subscription Status
-              </label>
-              <input
-                type="text"
-                value={
-                  user?.subscription?.isActive
-                    ? `Active: ${user.subscription.plan}`
-                    : "No Active Subscription"
-                }
-                readOnly
-                className={`w-full px-4 py-3 border rounded-xl bg-gray-50 text-sm font-semibold ${
-                    user?.subscription?.isActive ? 'text-green-600 border-green-200' : 'text-gray-500 border-gray-200'
-                } cursor-not-allowed`}
-              />
-            </div>
-          </div>
-
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 pt-4">
-            <button
-              type="submit"
-              disabled={loading}
-              className="cp flex-1 w-full flex items-center justify-center bg-orange-600 text-white px-6 py-3 rounded-xl font-bold text-lg shadow-md shadow-orange-300 hover:bg-orange-700 disabled:opacity-70 disabled:cursor-not-allowed transition duration-150"
-            >
-              {loading ? (
-                <>
-                  <Loader2 size={20} className="animate-spin mr-2" />
-                  Saving...
-                </>
-              ) : (
-                "Save Changes"
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={loading}
-              className="cp flex-1 w-full bg-gray-100 text-gray-700 px-6 py-3 rounded-xl font-medium text-lg hover:bg-gray-200 disabled:opacity-50 transition duration-150"
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
+      {/* 2. Content Area */}
+      {/* This area expands to fill the remaining space (flex-1) */}
+      <div className="flex-1 p-8 bg-white overflow-y-auto">
+        <header className="mb-8 border-b pb-4">
+          {/* Dynamically display the current active section title */}
+          <h1 className="text-3xl font-bold text-gray-900 capitalize">
+            {tabs.find(t => t.key === activeTab)?.label}
+          </h1>
+          <p className="text-gray-500 mt-1">
+            View and update your {tabs.find(t => t.key === activeTab)?.label.toLowerCase()} information.
+          </p>
+        </header>
+        
+        {/* Rendered Component Fills the Content Area */}
+        {renderSection()}
       </div>
     </div>
   );

@@ -15,7 +15,7 @@
   "logout_message": "ከመለያዎ መውጣት እርግጠኛ ነዎት?",
   "cancel": "ይቅር",
   "log_out_btn": "ውጣ",
-  "home.hero.title_part1": "<span class='text-orange-600'>በአዳማ</span> ከተማ ውስጥ",
+  "home.hero.title_part1": "<span className='text-orange-600'>በአዳማ</span> ከተማ ውስጥ",
   "home.hero.title_part2": "ጣፋጭ ምግቦች ይደሰቱ!",
   "home.hero.description": "በአዳማ ውስጥ ምርጥ የሆኑ ቤከሪዎችን እና ኬኮችን ያስሱ። ከአዲስ ከተጋገሩ ዳቦዎች እና መጋገሪያዎች እስከ ለየት ያሉ ዝግጅቶችዎ የሚዘጋጁ ኬኮች ድረስ፣ ቀኑን ጣፋጭ ለማድረግ የሚያስፈልጉዎትን ሁሉ አለን።",
   "home.hero.discover_btn": "ኤቢሲን ያግኙ",

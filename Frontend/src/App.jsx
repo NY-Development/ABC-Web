@@ -30,6 +30,7 @@ import TermsPage from "./pages/TermsPage";
 import EULA from "./pages/EULA";
 import Payment from "./pages/Payment"
 import Screenshot from "./pages/Screenshot"
+import Profile from "./components/Profile";
 // import {Analytics} from "@vercel/analytics/react"
 
 // const {user} = useAuth();
@@ -74,6 +75,7 @@ const App = () => {
               <Route path="/eula" element={<EULA />} />
               <Route path="/payment/success" element={<Payment />} />
               <Route path="/screenshot" element={<Screenshot />} />
+              <Route path="/profile" element={<Profile />} />
               {/* <Route path="/order" element={<Order />} /> */}
               {/* <Route path="/notification" element={<Orders />} /> */}
 
